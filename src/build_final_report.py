@@ -69,13 +69,20 @@ def footer(c,d):
     c.setStrokeColor(colors.HexColor('#d8d9e5'));c.line(44,40,551,40);c.setFont('Helvetica',8);c.drawString(44,27,'SkyGraph | AI3001 | Consolidated Iterations 1 and 2');c.drawRightString(551,27,str(d.page))
 def main():
     meta=load('Report/submission_metadata.json')
-    commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip())
+    try:
+        commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
+        dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip())
+    except (OSError, subprocess.CalledProcessError):
+        revision=ROOT/'SOURCE_REVISION.txt'
+        commit=revision.read_text(encoding='utf-8').strip() if revision.exists() else ''
+        dirty=False
     para('SKYGRAPH','Title');para('Knowledge-grounded flight dispatch','Title');para('AI3001 Knowledge Representation and Reasoning','Heading2');para('Consolidated project report: Iteration 1 + Iteration 2')
     para('Huzaifa Mudassar 24i-0050 | Abdul Samad 24i-0095 | Shaheed Khan 24i-0037')
     para('Submission deadline: 29 November 2026, 11:55 PM Pakistan time')
     para('REVIEW COPY: live Anthropic measurements, team attestation, instructor invitation and external demo link must be completed where marked PENDING.')
-    link('Complete project repository',meta['repository']);link('Recorded source revision',meta['repository']+'/tree/'+commit);para('Source commit: '+commit)
+    link('Complete project repository',meta['repository'])
+    if commit: link('Recorded source revision',meta['repository']+'/tree/'+commit)
+    para('Source commit: '+(commit or 'PENDING: build from a Git checkout or a package containing SOURCE_REVISION.txt'))
     if dirty:para('Build warning: working tree contains changes beyond this commit. Commit source changes and regenerate before submission.')
     para('Instructor account: '+meta['instructor_github']+'; invitation '+('recorded as sent (team attestation)' if meta['instructor_invitation_sent'] else 'PENDING owner action'))
     if meta['demo_video_url']:link('External 3-5 minute demo',meta['demo_video_url'])
