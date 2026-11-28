@@ -80,3 +80,5 @@ Current report: [Report/ITERATION_2_IMPLEMENTATION.md](Report/ITERATION_2_IMPLEM
 - [ ] Configure Anthropic and run/review twenty actual responses; capture Evidence/13_anthropic_comparison.jpg; review CQ4/CQ5/CQ10 generated explanations and paired discussion.
 - [ ] Owner sends instructor collaborator invitation; enter actual external demo URL/duration, confirm genuine team contributions and provide Shaheed's username when available.
 - [ ] Commit final human-completed metadata/results, regenerate PDF against that source hash, check links/access, and upload ONLY the PDF. Do not submit the backup ZIP to Classroom.
+
+Publication checkpoint: the implementation branch `codex/iteration-2` was successfully pushed to origin on 28 November 2026. Main was not merged. Screenshot viewport capture was corrected for GraphDB 07/08 to retain visible results; complete endpoint CSVs remain the primary query evidence. The consolidated PDF remains a review copy pending the six external readiness items.
