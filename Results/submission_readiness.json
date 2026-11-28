@@ -1,0 +1,195 @@
+{
+  "checked_at_utc": "2026-11-28T18:44:26.158186+00:00",
+  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
+  "ready": false,
+  "passed": 31,
+  "total": 37,
+  "items": [
+    {
+      "item": "README.md",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "COMPLETION_GUIDE.md",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "DEMO_AND_VIVA.md",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "requirements.txt",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Start_Dashboard.cmd",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Dashboard/index.html",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Dashboard/app.js",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Dashboard/styles.css",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Dashboard/assets/world.geojson",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Report/ITERATION_2_IMPLEMENTATION.md",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Results/phase2_embedding_results.json",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Results/models/transe.npz",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Results/sparql/verification.json",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Results/source_audit.json",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Results/protege_combined.ttl",
+      "passed": true,
+      "detail": "Required project artifact present"
+    },
+    {
+      "item": "Offline verification",
+      "passed": true,
+      "detail": "Last recorded suite: 62 tests; fingerprint must match current sources"
+    },
+    {
+      "item": "Actual local SPARQL parity",
+      "passed": true,
+      "detail": "Actual 16-query execution and rule parity for this dataset"
+    },
+    {
+      "item": "Real ten-CQ Anthropic experiment",
+      "passed": false,
+      "detail": "No complete matching real model run; prepared data is excluded"
+    },
+    {
+      "item": "Actual GraphDB query run",
+      "passed": true,
+      "detail": "Requires real endpoint results; local RDFLib verification alone does not satisfy this evidence item"
+    },
+    {
+      "item": "Screenshot 01_dashboard_operations",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 02_dashboard_knowledge",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 03_dashboard_hybrid",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 04_dashboard_evaluation",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 05_graphdb_repository",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 06_graphdb_import",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 07_graphdb_query_q09",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 08_graphdb_inference",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 09_graphdb_visual_graph",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 10_protege_hierarchy",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 11_protege_properties",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 12_protege_reasoner",
+      "passed": true,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 13_anthropic_comparison",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Consolidated PDF",
+      "passed": true,
+      "detail": "Upload only this PDF to Classroom, not the ZIP"
+    },
+    {
+      "item": "Instructor invitation recorded",
+      "passed": false,
+      "detail": "Owner must invite mehreenjavaid75-collab before 29 November 2026 23:55 PKT; self-attestation only"
+    },
+    {
+      "item": "External 3-5 minute demo",
+      "passed": false,
+      "detail": "Check instructor viewing access manually"
+    },
+    {
+      "item": "All GitHub usernames",
+      "passed": false,
+      "detail": "Shaheed username intentionally pending until supplied"
+    },
+    {
+      "item": "Team-confirmed contributions",
+      "passed": false,
+      "detail": "Self-attestation only; all three members must confirm actual work and understand the viva"
+    }
+  ],
+  "limitations": "Artifact presence and recorded outcomes are checked; screenshot authenticity, personal understanding, submission upload and external source authority are not certified."
+}

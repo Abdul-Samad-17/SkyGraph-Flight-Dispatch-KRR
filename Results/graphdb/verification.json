@@ -1,0 +1,120 @@
+{
+  "endpoint": "http://localhost:7200/repositories/flightdispatch",
+  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
+  "queries": [
+    {
+      "query": "q01_airports_in_pakistan.rq",
+      "passed": true,
+      "rows": 10,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q02_long_runways_filter.rq",
+      "passed": true,
+      "rows": 37,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q03_active_hazards_optional.rq",
+      "passed": true,
+      "rows": 32,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q04_neighbours_union.rq",
+      "passed": true,
+      "rows": 23,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q05_airports_per_country_aggregation.rq",
+      "passed": true,
+      "rows": 21,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q06_blocked_segments_per_cause.rq",
+      "passed": true,
+      "rows": 5,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q07_countries_behind_hazard_multihop.rq",
+      "passed": true,
+      "rows": 14,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q08_reachability_property_path.rq",
+      "passed": true,
+      "rows": 37,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q09_two_leg_feasible_routes.rq",
+      "passed": true,
+      "rows": 12,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q10_diversion_candidates_s1.rq",
+      "passed": true,
+      "rows": 18,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q11_atr_only_airports.rq",
+      "passed": true,
+      "rows": 2,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q12_suitable_airports_per_aircraft.rq",
+      "passed": true,
+      "rows": 6,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q13_ask_direct_feasibility.rq",
+      "passed": true,
+      "rows": 1,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q14_explain_blocked_segment.rq",
+      "passed": true,
+      "rows": 1,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q15_two_hop_suitable_airports.rq",
+      "passed": true,
+      "rows": 32,
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "query": "q16_hub_airports.rq",
+      "passed": true,
+      "rows": 5,
+      "missing": [],
+      "unexpected": []
+    }
+  ],
+  "passed": true,
+  "source": "Actual responses from the specified GraphDB endpoint"
+}

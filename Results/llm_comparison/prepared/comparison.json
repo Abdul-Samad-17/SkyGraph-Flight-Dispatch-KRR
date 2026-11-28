@@ -497,7 +497,7 @@
           "kind": "query_result",
           "row": [
             "IKA",
-            "11R/29L",
+            "11L/29R",
             "4.2E+3"
           ]
         },
@@ -506,7 +506,7 @@
           "kind": "query_result",
           "row": [
             "IKA",
-            "11L/29R",
+            "11R/29L",
             "4.2E+3"
           ]
         },
@@ -524,7 +524,7 @@
           "kind": "query_result",
           "row": [
             "AUH",
-            "13L/31R",
+            "13R/31L",
             "4.1E+3"
           ]
         },
@@ -533,7 +533,7 @@
           "kind": "query_result",
           "row": [
             "AUH",
-            "13R/31L",
+            "13L/31R",
             "4.1E+3"
           ]
         },
@@ -569,7 +569,7 @@
           "kind": "query_result",
           "row": [
             "DMM",
-            "16R/34L",
+            "16L/34R",
             "4E+3"
           ]
         },
@@ -578,7 +578,7 @@
           "kind": "query_result",
           "row": [
             "DMM",
-            "16L/34R",
+            "16R/34L",
             "4E+3"
           ]
         },
@@ -784,7 +784,7 @@
           "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
-        "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"37 result rows from q02_long_runways_filter.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16R/34L\", \"4.85E+3\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12L/30R\", \"4447\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"11/29\", \"4.43E+3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16L/34R\", \"4.25E+3\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"CDG\", \"08R/26L\", \"4215\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15R/33L\", \"4205\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15L/33R\", \"4205\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11R/29L\", \"4.2E+3\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11L/29R\", \"4.2E+3\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14L/32R\", \"4124\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13L/31R\", \"4.1E+3\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13R/31L\", \"4.1E+3\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"IST\", \"16L/34R\", \"4.1E+3\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"12/30\", \"4.06E+3\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01L/19R\", \"4E+3\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16R/34L\", \"4E+3\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12R/30L\", \"4E+3\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"FRA\", \"07C/25C\", \"4E+3\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14R/32L\", \"4E+3\"]}, {\"id\": \"E22\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"08R/26L\", \"4E+3\"]}, {\"id\": \"E23\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02C/20C\", \"4E+3\"]}, {\"id\": \"E24\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02L/20R\", \"4E+3\"]}, {\"id\": \"E25\", \"kind\": \"query_result\", \"row\": [\"TAS\", \"08L/26R\", \"4E+3\"]}, {\"id\": \"E26\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"12R/30L\", \"3964\"]}, {\"id\": \"E27\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09L/27R\", \"3902\"]}, {\"id\": \"E28\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"09/27\", \"3.81E+3\"]}, {\"id\": \"E29\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"10/28\", \"3.81E+3\"]}, {\"id\": \"E30\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16R/34L\", \"3.8E+3\"]}, {\"id\": \"E31\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"01/19\", \"3.8E+3\"]}, {\"id\": \"E32\", \"kind\": \"query_result\", \"row\": [\"IST\", \"17R/35L\", \"3.75E+3\"]}, {\"id\": \"E33\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01R/19L\", \"3.7E+3\"]}, {\"id\": \"E34\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09R/27L\", \"3.66E+3\"]}, {\"id\": \"E35\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"16/34\", \"3658\"]}, {\"id\": \"E36\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"15/33\", \"3658\"]}, {\"id\": \"E37\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"05/23\", \"3505\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ2 | FILTER | Which runways are longer than 3,500 m, and at which airport?\nSELECT ?iata ?designator ?length\nWHERE {\n  ?a fd:hasRunway ?r ;\n     fd:iataCode ?iata .\n  ?r fd:designator ?designator ;\n     fd:runwayLengthM ?length .\n  FILTER (?length > 3500)\n}\nORDER BY DESC(?length) ?iata\n",
+        "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"37 result rows from q02_long_runways_filter.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16R/34L\", \"4.85E+3\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12L/30R\", \"4447\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"11/29\", \"4.43E+3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16L/34R\", \"4.25E+3\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"CDG\", \"08R/26L\", \"4215\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15R/33L\", \"4205\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15L/33R\", \"4205\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11L/29R\", \"4.2E+3\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11R/29L\", \"4.2E+3\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14L/32R\", \"4124\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13R/31L\", \"4.1E+3\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13L/31R\", \"4.1E+3\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"IST\", \"16L/34R\", \"4.1E+3\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"12/30\", \"4.06E+3\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01L/19R\", \"4E+3\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16R/34L\", \"4E+3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12R/30L\", \"4E+3\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"FRA\", \"07C/25C\", \"4E+3\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14R/32L\", \"4E+3\"]}, {\"id\": \"E22\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"08R/26L\", \"4E+3\"]}, {\"id\": \"E23\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02C/20C\", \"4E+3\"]}, {\"id\": \"E24\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02L/20R\", \"4E+3\"]}, {\"id\": \"E25\", \"kind\": \"query_result\", \"row\": [\"TAS\", \"08L/26R\", \"4E+3\"]}, {\"id\": \"E26\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"12R/30L\", \"3964\"]}, {\"id\": \"E27\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09L/27R\", \"3902\"]}, {\"id\": \"E28\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"09/27\", \"3.81E+3\"]}, {\"id\": \"E29\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"10/28\", \"3.81E+3\"]}, {\"id\": \"E30\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16R/34L\", \"3.8E+3\"]}, {\"id\": \"E31\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"01/19\", \"3.8E+3\"]}, {\"id\": \"E32\", \"kind\": \"query_result\", \"row\": [\"IST\", \"17R/35L\", \"3.75E+3\"]}, {\"id\": \"E33\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01R/19L\", \"3.7E+3\"]}, {\"id\": \"E34\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09R/27L\", \"3.66E+3\"]}, {\"id\": \"E35\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"16/34\", \"3658\"]}, {\"id\": \"E36\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"15/33\", \"3658\"]}, {\"id\": \"E37\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"05/23\", \"3505\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ2 | FILTER | Which runways are longer than 3,500 m, and at which airport?\nSELECT ?iata ?designator ?length\nWHERE {\n  ?a fd:hasRunway ?r ;\n     fd:iataCode ?iata .\n  ?r fd:designator ?designator ;\n     fd:runwayLengthM ?length .\n  FILTER (?length > 3500)\n}\nORDER BY DESC(?length) ?iata\n",
         "score": null,
         "evidence_available": true
       }

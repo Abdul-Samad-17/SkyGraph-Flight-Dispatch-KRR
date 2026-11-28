@@ -6,11 +6,27 @@ Team: Huzaifa Mudassar (24i-0050), Abdul Samad (24i-0095), Shaheed Khan (24i-003
 
 Start with the [progress log](ITERATION_2_PROGRESS.md), [source audit and requirements](REVIEW_AND_REQUIREMENTS.md), and [current implementation report](Report/ITERATION_2_IMPLEMENTATION.md). The original Word/PDF/LaTeX reports and master handbook document earlier work.
 
+## Final report and personal completion
+
+The 29 November brief requires **only one consolidated PDF in Classroom**, due 29 November 2026 at 11:55 PM PKT. Full source and artifacts belong on GitHub. Start with [COMPLETION_GUIDE.md](COMPLETION_GUIDE.md) for API setup, instructor invitation to `mehreenjavaid75-collab`, the 3–5 minute external demo and genuine team confirmation.
+
+Actual GraphDB 11.5.1 endpoint verification now passes all sixteen queries. Protégé 5.6.9 HermiT classification and application screenshots are recorded in Evidence/. Live Anthropic measurements are still pending credentials.
+
+Generate the consolidated PDF after committing the source revision:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-report.txt
+.\.venv\Scripts\python.exe src/build_final_report.py
+.\.venv\Scripts\python.exe src/submission_check.py
+```
+
+The PDF is written to `outputs/SkyGraph_Consolidated_Report.pdf`. It identifies the current source commit and incorporates actual matching live comparison artifacts when available. The portable ZIP is a backup, not the Classroom submission. Review all pending items before uploading.
+
 ## Current evidence
 
 - 2,105 explicit instance triples, 259 schema triples and 3,048 materialised inferences.
 - All 16 actual SPARQL queries match the corrected reference on two materialisation paths; SPARQL Update rules match the Python rules and are idempotent.
-- 44 automated tests pass; the deterministic dispatcher answers 12/12 benchmark requests correctly.
+- 62 automated tests pass; the deterministic dispatcher answers 12/12 benchmark requests correctly.
 - TransE test MRR across seeds 7/17/27: **0.346 ± 0.032**. Degree popularity scores **0.503**, random **0.200**. These are small curated-graph results, not evidence that TransE is the strongest predictor.
 - Rules reject **692/1128 (61.35%)** raw top-five novel proposals. Accepted predictions remain hypotheses outside the routing graph.
 - The ten-CQ paired Anthropic experiment is **implemented and prepared, not measured**. No API key or model was configured during this build.

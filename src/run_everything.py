@@ -17,7 +17,7 @@ def main():
     steps = [["build_kg.py"], ["reasoner.py"], ["expected_results.py"], ["generate_reports.py"], ["sparql_verify.py"]]
     if not args.skip_training:
         steps.append(["embeddings.py"])
-    steps += [["evaluate.py"], ["demo_transcripts.py"], ["grounded_qa.py", "--compare"]]
+    steps += [["evaluate.py"], ["demo_transcripts.py"], ["grounded_qa.py", "--compare"], ["prepare_protege.py"]]
     if args.visuals:
         steps.extend([["make_visuals.py"], ["plot_phase2.py"]])
     results = []

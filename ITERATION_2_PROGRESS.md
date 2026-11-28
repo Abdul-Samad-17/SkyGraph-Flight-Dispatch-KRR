@@ -68,3 +68,15 @@ Implementation and offline verification are complete. The post-Iteration-1 work 
 - [ ] Confirm actual individual contributions, acknowledge AI-assisted work under the course brief, and prepare the live demo/viva.
 
 Current report: [Report/ITERATION_2_IMPLEMENTATION.md](Report/ITERATION_2_IMPLEMENTATION.md). Setup/demo: [README.md](README.md). Detailed source findings: [REVIEW_AND_REQUIREMENTS.md](REVIEW_AND_REQUIREMENTS.md). No real LLM performance, grade or submission acceptance is asserted.
+
+
+## Finalisation checkpoint: actual tools and consolidated submission
+
+- [x] Actual GraphDB 11.5.1 flightdispatch repository created with OWL2-RL Optimized; schema and ABox imported; custom Update added 1,052 statements. All 16 real endpoint queries pass; CSVs and JSON saved.
+- [x] Actual Protégé 5.6.9 + HermiT classification completed; hierarchy/property/reasoner evidence captured. GraphDB and dashboard screenshots captured. Only screenshot 13 depends on the actual Anthropic run.
+- [x] Full offline core rebuild and 62 tests pass; existing trained model remains current. Added unseen entity-neighbourhood SPARQL QA with bounded context and explicitly unverified model interpretation.
+- [x] Added consolidated PDF builder covering both iterations, 15 CQs/mapping, research citations, eight complete query listings/outputs, actual tool screenshots and ten actual-or-pending comparison pairs.
+- [x] Added PDF-only submission guide, 3–5 minute recording script, metadata and conservative readiness checks. Instructor account is mehreenjavaid75-collab. Deadline: 29 November 2026, 23:55 PKT.
+- [ ] Configure Anthropic and run/review twenty actual responses; capture Evidence/13_anthropic_comparison.jpg; review CQ4/CQ5/CQ10 generated explanations and paired discussion.
+- [ ] Owner sends instructor collaborator invitation; enter actual external demo URL/duration, confirm genuine team contributions and provide Shaheed's username when available.
+- [ ] Commit final human-completed metadata/results, regenerate PDF against that source hash, check links/access, and upload ONLY the PDF. Do not submit the backup ZIP to Classroom.

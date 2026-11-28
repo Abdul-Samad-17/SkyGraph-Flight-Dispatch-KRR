@@ -1,6 +1,6 @@
 # SkyGraph Iteration 2 implementation report
 
-This iteration extends the submitted flight-dispatch knowledge graph with reproducible hybrid link prediction, executed SPARQL verification and a knowledge-grounded Anthropic application. The offline pipeline is executable; the real LLM-only versus grounded experiment remains pending until a model and credentials are configured.
+This iteration extends the submitted flight-dispatch knowledge graph with reproducible hybrid link prediction, executed SPARQL verification, a visual dashboard and a knowledge-grounded Anthropic application. The real LLM-only versus grounded experiment remains pending or incomplete until twenty actual responses are recorded with a configured model and credentials.
 
 ## Scope and retained foundation
 
@@ -31,7 +31,7 @@ Model arrays, vocabulary, splits, configuration and fingerprint are saved in Res
 
 ## Symbolic verification and corrections
 
-RDFLib executes all 16 query files on both Python materialisation and a separate graph built with OWL-RL closure plus the actual SPARQL Update rules. Result multisets match the corrected Python reference, and all dispatch predicates agree. Update execution is idempotent. This validates the local engines for this snapshot, not an unobserved GraphDB GUI session.
+RDFLib executes all 16 query files on both Python materialisation and a separate graph built with OWL-RL closure plus the actual SPARQL Update rules. Result multisets match the corrected Python reference, and all dispatch predicates agree. Update execution is idempotent. This validates the local engines for this snapshot. A separate actual GraphDB endpoint run now also passes all sixteen queries; see Results/graphdb/verification.json.
 
 SPARQL verification passed: **True**. Query files checked: **16**. Dispatcher benchmark: **12/12**.
 
@@ -47,20 +47,32 @@ Prepared question pairs: **10**. Prepared artifact contains completed real model
 
 No measured LLM improvement, hallucination rate or model accuracy is asserted. LLM-only abstention is reasonable for an unavailable fictional snapshot. Citation-ID checking is not semantic verification of generated prose. Successful API calls with malformed/truncated output fail the structured answer check; transport failures are excluded from model accuracy denominators.
 
+## Visual dashboard
+
+The local dashboard serves the actual Python reasoning engine through a loopback HTTP API. Operations offers aircraft-specific route planning, additional avoidance constraints, a geographic network map and leg-by-leg explanations. Knowledge explorer executes the CQ and SPARQL catalogs and distinguishes explicit from inferred airport facts. Hybrid reasoning ranks saved-model hypotheses with symbolic rejection causes. Evaluation studio shows measured baselines and actual versus pending model results. Completion center lists the user's remaining external tasks and detects evidence file presence without claiming its contents are verified.
+
+The UI is responsive, keyboard-operable, uses local map/font assets and requires no CDN or map account. Requests are limited to catalog queries; arbitrary SPARQL updates, remote SERVICE clauses and credential entry are not exposed. Local Host/Origin checks and a per-process request token protect actions; API keys stay in the server environment. The server is an academic local development tool, not an Internet-facing production deployment.
+
+## Public-source consistency audit
+
+The source audit covers 38 airports, 60 local runway designators and 6 aircraft references. Provider sources are pinned by revision and hash. Results are comparisons, not certified aviation truth. No submitted dataset values are silently replaced.
+
+The audit records 23 airport records agreeing within declared educational tolerances and 15 requiring review; 28 runway-designator comparisons are within 50 m, 23 differ and nine are unmatched or ambiguous. Five exact OpenAP model files are available; a separately identified ATR manufacturer brochure contextualizes the sixth aircraft. Model cruise range, maximum dispatch range, take-off field length and a generic runway threshold have different meanings. The project's fixed ranges/speeds/minima remain simplified assumptions, and weather/network/closure data remain fictional or curated.
+
 ## Explainability
 
 Three answer derivations are exported for suitability (CQ4), blocked segments (CQ5) and scenario diversion (CQ10). Recursive records distinguish explicit RDF leaves from rule-derived nodes. Provenance now includes airport/runway membership, position-distance/scenario links and full hub-count premises. These are separate from generated model text. R4 also relies on closed-world absence checks; those are application rules, not OWL open-world deductions.
 
 ## Validation and reproduction
 
-Last offline verification passed: **True**. Test count: **44**.
+Last offline verification passed: **True**. Test count: **62**.
 
-The regression suite covers directed leakage from held-out edges, static feature exclusion, typed negatives, rank ties, saved-model equivalence, stale-model rejection, novel edge exclusion, nonmutation of the routing graph, changed CSV values, real SPARQL/rule parity, malformed LLM claims/citations, failed calls and guard bypasses. CI runs the same offline rebuild without secrets. Setup and demo commands are in [README.md](../README.md).
+The regression suite covers directed leakage from held-out edges, static feature exclusion, typed negatives, rank ties, saved-model equivalence, stale-model rejection, novel edge exclusion, nonmutation of the routing graph, changed CSV values, real SPARQL/rule parity, malformed LLM claims/citations, failed calls, guard bypasses, real dashboard HTTP actions, request isolation, file access restrictions, a GraphDB-client contract fixture, conservative submission gates and secret-free package verification. CI is configured to run the same offline rebuild without secrets; a remote Actions execution is not asserted. Setup and demo commands are in [README.md](../README.md).
 
 ## Remaining work and limits
 
 - Configure ANTHROPIC_API_KEY and an available LLM_MODEL, run the twenty real calls with --compare --live, review raw explanations and discuss the actual paired outcomes.
-- Capture real GraphDB/Protege screenshots if required by the instructor; confirm actual individual contributions and prepare the live viva.
+- Actual GraphDB 16-query endpoint verification and Protégé HermiT screenshots are recorded. Complete live Anthropic evidence, external demo URL, instructor invitation and genuine contribution confirmations before PDF submission.
 - Verify curated aviation values against authoritative sources before claiming real-data accuracy. The model omits payload, fuel reserves, wind, altitude/time, NOTAMs, ETOPS and operational dispatch certification.
 - The tiny transductive graph is not evidence of generalization to new airports. New predicted links have no external ground-truth validation. Straight lon/lat intersection geometry is a simplification.
 - Future GNN, live feeds, airways/waypoints, ETOPS/MEL, 4D trajectories and geospatial UI require separate data and scope; none is represented as completed here.

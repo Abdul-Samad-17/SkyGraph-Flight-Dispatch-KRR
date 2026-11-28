@@ -1,0 +1,2808 @@
+@prefix fd: <https://krr.example.org/fd/ontology#> .
+@prefix fdr: <https://krr.example.org/fd/data/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fdr:aircraft-B777-300ER a fd:WidebodyAircraft ;
+    rdfs:label "Boeing 777-300ER" ;
+    fd:cruiseSpeedKmh 905 ;
+    fd:icaoTypeCode "B77W" ;
+    fd:minRunwayM 3050 ;
+    fd:rangeKm 13650 .
+
+fdr:dist-S1-OAKB a fd:PositionDistance ;
+    fd:distanceKm 1176.1 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OAKB .
+
+fdr:dist-S1-OBBI a fd:PositionDistance ;
+    fd:distanceKm 1346.8 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OBBI .
+
+fdr:dist-S1-OEDF a fd:PositionDistance ;
+    fd:distanceKm 1431.2 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OEDF .
+
+fdr:dist-S1-OERK a fd:PositionDistance ;
+    fd:distanceKm 1742.7 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OERK .
+
+fdr:dist-S1-OIIE a fd:PositionDistance ;
+    fd:distanceKm 1689.9 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OIIE .
+
+fdr:dist-S1-OKBK a fd:PositionDistance ;
+    fd:distanceKm 1653.2 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OKBK .
+
+fdr:dist-S1-OMAA a fd:PositionDistance ;
+    fd:distanceKm 946.2 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OMAA .
+
+fdr:dist-S1-OMDB a fd:PositionDistance ;
+    fd:distanceKm 869.7 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OMDB .
+
+fdr:dist-S1-OMSJ a fd:PositionDistance ;
+    fd:distanceKm 854.4 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OMSJ .
+
+fdr:dist-S1-OOMS a fd:PositionDistance ;
+    fd:distanceKm 599.9 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OOMS .
+
+fdr:dist-S1-OPCH a fd:PositionDistance ;
+    fd:distanceKm 1421.6 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPCH .
+
+fdr:dist-S1-OPFA a fd:PositionDistance ;
+    fd:distanceKm 1129.7 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPFA .
+
+fdr:dist-S1-OPGT a fd:PositionDistance ;
+    fd:distanceKm 1564.7 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPGT .
+
+fdr:dist-S1-OPIS a fd:PositionDistance ;
+    fd:distanceKm 1280.7 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPIS .
+
+fdr:dist-S1-OPKC a fd:PositionDistance ;
+    fd:distanceKm 318.8 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPKC .
+
+fdr:dist-S1-OPLA a fd:PositionDistance ;
+    fd:distanceKm 1249.5 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPLA .
+
+fdr:dist-S1-OPMT a fd:PositionDistance ;
+    fd:distanceKm 931.9 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPMT .
+
+fdr:dist-S1-OPPS a fd:PositionDistance ;
+    fd:distanceKm 1235.6 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPPS .
+
+fdr:dist-S1-OPQT a fd:PositionDistance ;
+    fd:distanceKm 651.6 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPQT .
+
+fdr:dist-S1-OPSD a fd:PositionDistance ;
+    fd:distanceKm 1594.6 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OPSD .
+
+fdr:dist-S1-OTHH a fd:PositionDistance ;
+    fd:distanceKm 1247.4 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-OTHH .
+
+fdr:dist-S1-UTTT a fd:PositionDistance ;
+    fd:distanceKm 1872.5 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-UTTT .
+
+fdr:dist-S1-VAAH a fd:PositionDistance ;
+    fd:distanceKm 902.4 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-VAAH .
+
+fdr:dist-S1-VABB a fd:PositionDistance ;
+    fd:distanceKm 1125.2 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-VABB .
+
+fdr:dist-S1-VIAR a fd:PositionDistance ;
+    fd:distanceKm 1292.2 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-VIAR .
+
+fdr:dist-S1-VIDP a fd:PositionDistance ;
+    fd:distanceKm 1358.3 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-VIDP .
+
+fdr:dist-S1-VIJP a fd:PositionDistance ;
+    fd:distanceKm 1198.2 ;
+    fd:ofScenario fdr:scenario-S1 ;
+    fd:toAirport fdr:airport-VIJP .
+
+fdr:dist-S2-OAKB a fd:PositionDistance ;
+    fd:distanceKm 291.2 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OAKB .
+
+fdr:dist-S2-OPCH a fd:PositionDistance ;
+    fd:distanceKm 56.1 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPCH .
+
+fdr:dist-S2-OPFA a fd:PositionDistance ;
+    fd:distanceKm 465.7 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPFA .
+
+fdr:dist-S2-OPGT a fd:PositionDistance ;
+    fd:distanceKm 198.2 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPGT .
+
+fdr:dist-S2-OPIS a fd:PositionDistance ;
+    fd:distanceKm 223.7 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPIS .
+
+fdr:dist-S2-OPLA a fd:PositionDistance ;
+    fd:distanceKm 487.2 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPLA .
+
+fdr:dist-S2-OPMT a fd:PositionDistance ;
+    fd:distanceKm 593.5 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPMT .
+
+fdr:dist-S2-OPPS a fd:PositionDistance ;
+    fd:distanceKm 178.8 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPPS .
+
+fdr:dist-S2-OPSD a fd:PositionDistance ;
+    fd:distanceKm 302.8 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-OPSD .
+
+fdr:dist-S2-UTTT a fd:PositionDistance ;
+    fd:distanceKm 688.8 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-UTTT .
+
+fdr:dist-S2-VIAR a fd:PositionDistance ;
+    fd:distanceKm 485.2 ;
+    fd:ofScenario fdr:scenario-S2 ;
+    fd:toAirport fdr:airport-VIAR .
+
+fdr:dist-S3-OBBI a fd:PositionDistance ;
+    fd:distanceKm 137.7 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OBBI .
+
+fdr:dist-S3-OEDF a fd:PositionDistance ;
+    fd:distanceKm 151.5 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OEDF .
+
+fdr:dist-S3-OEJN a fd:PositionDistance ;
+    fd:distanceKm 1342.4 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OEJN .
+
+fdr:dist-S3-OERK a fd:PositionDistance ;
+    fd:distanceKm 497.2 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OERK .
+
+fdr:dist-S3-OIIE a fd:PositionDistance ;
+    fd:distanceKm 880.9 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OIIE .
+
+fdr:dist-S3-OKBK a fd:PositionDistance ;
+    fd:distanceKm 337.0 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OKBK .
+
+fdr:dist-S3-OMAA a fd:PositionDistance ;
+    fd:distanceKm 514.3 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OMAA .
+
+fdr:dist-S3-OMDB a fd:PositionDistance ;
+    fd:distanceKm 518.8 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OMDB .
+
+fdr:dist-S3-OMSJ a fd:PositionDistance ;
+    fd:distanceKm 528.1 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OMSJ .
+
+fdr:dist-S3-OOMS a fd:PositionDistance ;
+    fd:distanceKm 867.2 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OOMS .
+
+fdr:dist-S3-OPKC a fd:PositionDistance ;
+    fd:distanceKm 1656.3 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OPKC .
+
+fdr:dist-S3-OPQT a fd:PositionDistance ;
+    fd:distanceKm 1599.4 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OPQT .
+
+fdr:dist-S3-OTHH a fd:PositionDistance ;
+    fd:distanceKm 260.4 ;
+    fd:ofScenario fdr:scenario-S3 ;
+    fd:toAirport fdr:airport-OTHH .
+
+fdr:dist-S4-LTFM a fd:PositionDistance ;
+    fd:distanceKm 1007.2 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-LTFM .
+
+fdr:dist-S4-OBBI a fd:PositionDistance ;
+    fd:distanceKm 1684.3 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OBBI .
+
+fdr:dist-S4-OEDF a fd:PositionDistance ;
+    fd:distanceKm 1620.5 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OEDF .
+
+fdr:dist-S4-OEJN a fd:PositionDistance ;
+    fd:distanceKm 1872.1 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OEJN .
+
+fdr:dist-S4-OERK a fd:PositionDistance ;
+    fd:distanceKm 1632.4 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OERK .
+
+fdr:dist-S4-OIIE a fd:PositionDistance ;
+    fd:distanceKm 1047.7 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OIIE .
+
+fdr:dist-S4-OKBK a fd:PositionDistance ;
+    fd:distanceKm 1265.5 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OKBK .
+
+fdr:dist-S4-OMAA a fd:PositionDistance ;
+    fd:distanceKm 2086.6 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OMAA .
+
+fdr:dist-S4-OMDB a fd:PositionDistance ;
+    fd:distanceKm 2061.7 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OMDB .
+
+fdr:dist-S4-OMSJ a fd:PositionDistance ;
+    fd:distanceKm 2065.4 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OMSJ .
+
+fdr:dist-S4-OTHH a fd:PositionDistance ;
+    fd:distanceKm 1830.7 ;
+    fd:ofScenario fdr:scenario-S4 ;
+    fd:toAirport fdr:airport-OTHH .
+
+fdr:dist-S5-LTFM a fd:PositionDistance ;
+    fd:distanceKm 3077.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-LTFM .
+
+fdr:dist-S5-OAKB a fd:PositionDistance ;
+    fd:distanceKm 569.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OAKB .
+
+fdr:dist-S5-OBBI a fd:PositionDistance ;
+    fd:distanceKm 1496.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OBBI .
+
+fdr:dist-S5-OEDF a fd:PositionDistance ;
+    fd:distanceKm 1546.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OEDF .
+
+fdr:dist-S5-OEJN a fd:PositionDistance ;
+    fd:distanceKm 2728.1 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OEJN .
+
+fdr:dist-S5-OERK a fd:PositionDistance ;
+    fd:distanceKm 1894.2 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OERK .
+
+fdr:dist-S5-OIIE a fd:PositionDistance ;
+    fd:distanceKm 1083.9 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OIIE .
+
+fdr:dist-S5-OKBK a fd:PositionDistance ;
+    fd:distanceKm 1533.8 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OKBK .
+
+fdr:dist-S5-OMAA a fd:PositionDistance ;
+    fd:distanceKm 1379.4 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OMAA .
+
+fdr:dist-S5-OMDB a fd:PositionDistance ;
+    fd:distanceKm 1263.6 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OMDB .
+
+fdr:dist-S5-OMSJ a fd:PositionDistance ;
+    fd:distanceKm 1248.1 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OMSJ .
+
+fdr:dist-S5-OOMS a fd:PositionDistance ;
+    fd:distanceKm 1296.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OOMS .
+
+fdr:dist-S5-OPCH a fd:PositionDistance ;
+    fd:distanceKm 814.1 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPCH .
+
+fdr:dist-S5-OPFA a fd:PositionDistance ;
+    fd:distanceKm 995.2 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPFA .
+
+fdr:dist-S5-OPGT a fd:PositionDistance ;
+    fd:distanceKm 1041.1 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPGT .
+
+fdr:dist-S5-OPIS a fd:PositionDistance ;
+    fd:distanceKm 913.5 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPIS .
+
+fdr:dist-S5-OPKC a fd:PositionDistance ;
+    fd:distanceKm 1139.6 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPKC .
+
+fdr:dist-S5-OPLA a fd:PositionDistance ;
+    fd:distanceKm 1112.9 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPLA .
+
+fdr:dist-S5-OPMT a fd:PositionDistance ;
+    fd:distanceKm 923.4 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPMT .
+
+fdr:dist-S5-OPPS a fd:PositionDistance ;
+    fd:distanceKm 784.4 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPPS .
+
+fdr:dist-S5-OPQT a fd:PositionDistance ;
+    fd:distanceKm 599.8 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPQT .
+
+fdr:dist-S5-OPSD a fd:PositionDistance ;
+    fd:distanceKm 1146.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OPSD .
+
+fdr:dist-S5-OTHH a fd:PositionDistance ;
+    fd:distanceKm 1500.9 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-OTHH .
+
+fdr:dist-S5-UTTT a fd:PositionDistance ;
+    fd:distanceKm 931.4 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-UTTT .
+
+fdr:dist-S5-VAAH a fd:PositionDistance ;
+    fd:distanceKm 1577.6 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VAAH .
+
+fdr:dist-S5-VABB a fd:PositionDistance ;
+    fd:distanceKm 1971.1 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VABB .
+
+fdr:dist-S5-VCBI a fd:PositionDistance ;
+    fd:distanceKm 3495.6 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VCBI .
+
+fdr:dist-S5-VGHS a fd:PositionDistance ;
+    fd:distanceKm 2899.7 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VGHS .
+
+fdr:dist-S5-VIAR a fd:PositionDistance ;
+    fd:distanceKm 1141.0 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VIAR .
+
+fdr:dist-S5-VIDP a fd:PositionDistance ;
+    fd:distanceKm 1488.9 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VIDP .
+
+fdr:dist-S5-VIJP a fd:PositionDistance ;
+    fd:distanceKm 1491.3 ;
+    fd:ofScenario fdr:scenario-S5 ;
+    fd:toAirport fdr:airport-VIJP .
+
+fdr:dist-S6-OPKC a fd:PositionDistance ;
+    fd:distanceKm 344.2 ;
+    fd:ofScenario fdr:scenario-S6 ;
+    fd:toAirport fdr:airport-OPKC .
+
+fdr:segment-EDDF-LFPG a fd:RouteSegment ;
+    rdfs:label "FRA-CDG" ;
+    fd:connectsFrom fdr:airport-EDDF ;
+    fd:connectsTo fdr:airport-LFPG ;
+    fd:distanceKm 448.8 .
+
+fdr:segment-EGLL-EDDF a fd:RouteSegment ;
+    rdfs:label "LHR-FRA" ;
+    fd:connectsFrom fdr:airport-EGLL ;
+    fd:connectsTo fdr:airport-EDDF ;
+    fd:distanceKm 653.5 .
+
+fdr:segment-EGLL-LFPG a fd:RouteSegment ;
+    rdfs:label "LHR-CDG" ;
+    fd:connectsFrom fdr:airport-EGLL ;
+    fd:connectsTo fdr:airport-LFPG ;
+    fd:distanceKm 347.0 .
+
+fdr:segment-LTFM-EDDF a fd:RouteSegment ;
+    rdfs:label "IST-FRA" ;
+    fd:connectsFrom fdr:airport-LTFM ;
+    fd:connectsTo fdr:airport-EDDF ;
+    fd:distanceKm 1838.1 .
+
+fdr:segment-LTFM-EGLL a fd:RouteSegment ;
+    rdfs:label "IST-LHR" ;
+    fd:connectsFrom fdr:airport-LTFM ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:distanceKm 2488.3 .
+
+fdr:segment-LTFM-LFPG a fd:RouteSegment ;
+    rdfs:label "IST-CDG" ;
+    fd:connectsFrom fdr:airport-LTFM ;
+    fd:connectsTo fdr:airport-LFPG ;
+    fd:distanceKm 2213.7 .
+
+fdr:segment-OAKB-OIIE a fd:RouteSegment ;
+    rdfs:label "KBL-IKA" ;
+    fd:connectsFrom fdr:airport-OAKB ;
+    fd:connectsTo fdr:airport-OIIE ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 1645.6 .
+
+fdr:segment-OAKB-OMDB a fd:RouteSegment ;
+    rdfs:label "KBL-DXB" ;
+    fd:connectsFrom fdr:airport-OAKB ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1686.4 .
+
+fdr:segment-OAKB-UTTT a fd:RouteSegment ;
+    rdfs:label "KBL-TAS" ;
+    fd:connectsFrom fdr:airport-OAKB ;
+    fd:connectsTo fdr:airport-UTTT ;
+    fd:distanceKm 744.1 .
+
+fdr:segment-OBBI-OEDF a fd:RouteSegment ;
+    rdfs:label "BAH-DMM" ;
+    fd:connectsFrom fdr:airport-OBBI ;
+    fd:connectsTo fdr:airport-OEDF ;
+    fd:distanceKm 86.2 .
+
+fdr:segment-OBBI-OKBK a fd:RouteSegment ;
+    rdfs:label "BAH-KWI" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OBBI ;
+    fd:connectsTo fdr:airport-OKBK ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 420.4 .
+
+fdr:segment-OEJN-LTFM a fd:RouteSegment ;
+    rdfs:label "JED-IST" ;
+    fd:connectsFrom fdr:airport-OEJN ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:distanceKm 2387.5 .
+
+fdr:segment-OERK-OEDF a fd:RouteSegment ;
+    rdfs:label "RUH-DMM" ;
+    fd:connectsFrom fdr:airport-OERK ;
+    fd:connectsTo fdr:airport-OEDF ;
+    fd:distanceKm 353.1 .
+
+fdr:segment-OERK-OEJN a fd:RouteSegment ;
+    rdfs:label "RUH-JED" ;
+    fd:connectsFrom fdr:airport-OERK ;
+    fd:connectsTo fdr:airport-OEJN ;
+    fd:distanceKm 851.8 .
+
+fdr:segment-OIIE-LTFM a fd:RouteSegment ;
+    rdfs:label "IKA-IST" ;
+    fd:connectsFrom fdr:airport-OIIE ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:distanceKm 2052.4 .
+
+fdr:segment-OIIE-OKBK a fd:RouteSegment ;
+    rdfs:label "IKA-KWI" ;
+    fd:connectsFrom fdr:airport-OIIE ;
+    fd:connectsTo fdr:airport-OKBK ;
+    fd:distanceKm 750.3 .
+
+fdr:segment-OIIE-OMDB a fd:RouteSegment ;
+    rdfs:label "IKA-DXB" ;
+    fd:connectsFrom fdr:airport-OIIE ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1199.9 .
+
+fdr:segment-OIIE-OTHH a fd:RouteSegment ;
+    rdfs:label "IKA-DOH" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OIIE ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 1128.7 .
+
+fdr:segment-OIIE-UTTT a fd:RouteSegment ;
+    rdfs:label "IKA-TAS" ;
+    fd:connectsFrom fdr:airport-OIIE ;
+    fd:connectsTo fdr:airport-UTTT ;
+    fd:distanceKm 1705.2 .
+
+fdr:segment-OKBK-LTFM a fd:RouteSegment ;
+    rdfs:label "KWI-IST" ;
+    fd:connectsFrom fdr:airport-OKBK ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:distanceKm 2191.4 .
+
+fdr:segment-OKBK-OEDF a fd:RouteSegment ;
+    rdfs:label "KWI-DMM" ;
+    fd:connectsFrom fdr:airport-OKBK ;
+    fd:connectsTo fdr:airport-OEDF ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 355.2 .
+
+fdr:segment-OKBK-OERK a fd:RouteSegment ;
+    rdfs:label "KWI-RUH" ;
+    fd:connectsFrom fdr:airport-OKBK ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:distanceKm 491.0 .
+
+fdr:segment-OMAA-EGLL a fd:RouteSegment ;
+    rdfs:label "AUH-LHR" ;
+    fd:connectsFrom fdr:airport-OMAA ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 5516.1 .
+
+fdr:segment-OMAA-OERK a fd:RouteSegment ;
+    rdfs:label "AUH-RUH" ;
+    fd:connectsFrom fdr:airport-OMAA ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:distanceKm 805.4 .
+
+fdr:segment-OMAA-OOMS a fd:RouteSegment ;
+    rdfs:label "AUH-MCT" ;
+    fd:connectsFrom fdr:airport-OMAA ;
+    fd:connectsTo fdr:airport-OOMS ;
+    fd:distanceKm 380.7 .
+
+fdr:segment-OMAA-OTHH a fd:RouteSegment ;
+    rdfs:label "AUH-DOH" ;
+    fd:connectsFrom fdr:airport-OMAA ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:distanceKm 320.9 .
+
+fdr:segment-OMDB-EDDF a fd:RouteSegment ;
+    rdfs:label "DXB-FRA" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-EDDF ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 4843.9 .
+
+fdr:segment-OMDB-EGLL a fd:RouteSegment ;
+    rdfs:label "DXB-LHR" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 5497.4 .
+
+fdr:segment-OMDB-LFPG a fd:RouteSegment ;
+    rdfs:label "DXB-CDG" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-LFPG ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 5238.7 .
+
+fdr:segment-OMDB-LTFM a fd:RouteSegment ;
+    rdfs:label "DXB-IST" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 3028.3 .
+
+fdr:segment-OMDB-OBBI a fd:RouteSegment ;
+    rdfs:label "DXB-BAH" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OBBI ;
+    fd:distanceKm 487.1 .
+
+fdr:segment-OMDB-OEDF a fd:RouteSegment ;
+    rdfs:label "DXB-DMM" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OEDF ;
+    fd:distanceKm 573.2 .
+
+fdr:segment-OMDB-OEJN a fd:RouteSegment ;
+    rdfs:label "DXB-JED" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OEJN ;
+    fd:distanceKm 1699.0 .
+
+fdr:segment-OMDB-OERK a fd:RouteSegment ;
+    rdfs:label "DXB-RUH" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:distanceKm 873.0 .
+
+fdr:segment-OMDB-OKBK a fd:RouteSegment ;
+    rdfs:label "DXB-KWI" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OKBK ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 854.0 .
+
+fdr:segment-OMDB-OMAA a fd:RouteSegment ;
+    rdfs:label "DXB-AUH" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OMAA ;
+    fd:distanceKm 116.1 .
+
+fdr:segment-OMDB-OMSJ a fd:RouteSegment ;
+    rdfs:label "DXB-SHJ" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:distanceKm 17.5 .
+
+fdr:segment-OMDB-OOMS a fd:RouteSegment ;
+    rdfs:label "DXB-MCT" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OOMS ;
+    fd:distanceKm 348.5 .
+
+fdr:segment-OMDB-OTHH a fd:RouteSegment ;
+    rdfs:label "DXB-DOH" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:distanceKm 377.7 .
+
+fdr:segment-OMDB-VCBI a fd:RouteSegment ;
+    rdfs:label "DXB-CMB" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-VCBI ;
+    fd:distanceKm 3288.2 .
+
+fdr:segment-OMDB-VGHS a fd:RouteSegment ;
+    rdfs:label "DXB-DAC" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-VGHS ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 3536.9 .
+
+fdr:segment-OMDB-VTBS a fd:RouteSegment ;
+    rdfs:label "DXB-BKK" ;
+    fd:affectedByHazard fdr:hazard-ASH-4 ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-VTBS ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 4903.6 .
+
+fdr:segment-OMDB-WMKK a fd:RouteSegment ;
+    rdfs:label "DXB-KUL" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-WMKK ;
+    fd:distanceKm 5549.2 .
+
+fdr:segment-OMDB-WSSS a fd:RouteSegment ;
+    rdfs:label "DXB-SIN" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-WSSS ;
+    fd:distanceKm 5845.6 .
+
+fdr:segment-OMDB-ZBAA a fd:RouteSegment ;
+    rdfs:label "DXB-PEK" ;
+    fd:connectsFrom fdr:airport-OMDB ;
+    fd:connectsTo fdr:airport-ZBAA ;
+    fd:distanceKm 5846.6 .
+
+fdr:segment-OPFA-OMDB a fd:RouteSegment ;
+    rdfs:label "FSD-DXB" ;
+    fd:connectsFrom fdr:airport-OPFA ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1852.1 .
+
+fdr:segment-OPFA-OMSJ a fd:RouteSegment ;
+    rdfs:label "FSD-SHJ" ;
+    fd:connectsFrom fdr:airport-OPFA ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:distanceKm 1834.6 .
+
+fdr:segment-OPIS-EGLL a fd:RouteSegment ;
+    rdfs:label "ISB-LHR" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 6053.3 .
+
+fdr:segment-OPIS-LTFM a fd:RouteSegment ;
+    rdfs:label "ISB-IST" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 3944.0 .
+
+fdr:segment-OPIS-OAKB a fd:RouteSegment ;
+    rdfs:label "ISB-KBL" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OAKB ;
+    fd:distanceKm 353.4 .
+
+fdr:segment-OPIS-OEJN a fd:RouteSegment ;
+    rdfs:label "ISB-JED" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OEJN ;
+    fd:distanceKm 3553.0 .
+
+fdr:segment-OPIS-OERK a fd:RouteSegment ;
+    rdfs:label "ISB-RUH" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 2702.0 .
+
+fdr:segment-OPIS-OMAA a fd:RouteSegment ;
+    rdfs:label "ISB-AUH" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OMAA ;
+    fd:distanceKm 2035.8 .
+
+fdr:segment-OPIS-OMDB a fd:RouteSegment ;
+    rdfs:label "ISB-DXB" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1925.5 .
+
+fdr:segment-OPIS-OMSJ a fd:RouteSegment ;
+    rdfs:label "ISB-SHJ" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:distanceKm 1908.0 .
+
+fdr:segment-OPIS-OOMS a fd:RouteSegment ;
+    rdfs:label "ISB-MCT" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OOMS ;
+    fd:distanceKm 1799.9 .
+
+fdr:segment-OPIS-OPCH a fd:RouteSegment ;
+    rdfs:label "ISB-CJL" ;
+    fd:affectedByHazard fdr:hazard-ICE-5 ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPCH ;
+    fd:distanceKm 275.9 .
+
+fdr:segment-OPIS-OPFA a fd:RouteSegment ;
+    rdfs:label "ISB-FSD" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPFA ;
+    fd:distanceKm 244.5 .
+
+fdr:segment-OPIS-OPGT a fd:RouteSegment ;
+    rdfs:label "ISB-GIL" ;
+    fd:affectedByHazard fdr:hazard-TURB-3 ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPGT ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 295.1 .
+
+fdr:segment-OPIS-OPKC a fd:RouteSegment ;
+    rdfs:label "ISB-KHI" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPKC ;
+    fd:distanceKm 1108.9 .
+
+fdr:segment-OPIS-OPLA a fd:RouteSegment ;
+    rdfs:label "ISB-LHE" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPLA ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 269.4 .
+
+fdr:segment-OPIS-OPMT a fd:RouteSegment ;
+    rdfs:label "ISB-MUX" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPMT ;
+    fd:distanceKm 397.1 .
+
+fdr:segment-OPIS-OPPS a fd:RouteSegment ;
+    rdfs:label "ISB-PEW" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPPS ;
+    fd:distanceKm 132.6 .
+
+fdr:segment-OPIS-OPQT a fd:RouteSegment ;
+    rdfs:label "ISB-UET" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPQT ;
+    fd:distanceKm 668.4 .
+
+fdr:segment-OPIS-OPSD a fd:RouteSegment ;
+    rdfs:label "ISB-KDU" ;
+    fd:affectedByHazard fdr:hazard-TURB-3 ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OPSD ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 315.5 .
+
+fdr:segment-OPIS-OTHH a fd:RouteSegment ;
+    rdfs:label "ISB-DOH" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:distanceKm 2248.7 .
+
+fdr:segment-OPIS-UTTT a fd:RouteSegment ;
+    rdfs:label "ISB-TAS" ;
+    fd:affectedByHazard fdr:hazard-ICE-5 ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-UTTT ;
+    fd:distanceKm 911.9 .
+
+fdr:segment-OPIS-VTBS a fd:RouteSegment ;
+    rdfs:label "ISB-BKK" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-VTBS ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 3578.4 .
+
+fdr:segment-OPIS-WMKK a fd:RouteSegment ;
+    rdfs:label "ISB-KUL" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-WMKK ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 4551.7 .
+
+fdr:segment-OPIS-ZBAA a fd:RouteSegment ;
+    rdfs:label "ISB-PEK" ;
+    fd:connectsFrom fdr:airport-OPIS ;
+    fd:connectsTo fdr:airport-ZBAA ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 3921.2 .
+
+fdr:segment-OPKC-EGLL a fd:RouteSegment ;
+    rdfs:label "KHI-LHR" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:distanceKm 6338.3 .
+
+fdr:segment-OPKC-LTFM a fd:RouteSegment ;
+    rdfs:label "KHI-IST" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:distanceKm 3971.1 .
+
+fdr:segment-OPKC-OBBI a fd:RouteSegment ;
+    rdfs:label "KHI-BAH" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OBBI ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1663.3 .
+
+fdr:segment-OPKC-OEDF a fd:RouteSegment ;
+    rdfs:label "KHI-DMM" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OEDF ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1747.2 .
+
+fdr:segment-OPKC-OEJN a fd:RouteSegment ;
+    rdfs:label "KHI-JED" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OEJN ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 2877.5 .
+
+fdr:segment-OPKC-OERK a fd:RouteSegment ;
+    rdfs:label "KHI-RUH" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 2061.3 .
+
+fdr:segment-OPKC-OKBK a fd:RouteSegment ;
+    rdfs:label "KHI-KWI" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OKBK ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 1957.5 .
+
+fdr:segment-OPKC-OMAA a fd:RouteSegment ;
+    rdfs:label "KHI-AUH" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OMAA ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1264.7 .
+
+fdr:segment-OPKC-OMDB a fd:RouteSegment ;
+    rdfs:label "KHI-DXB" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1188.3 .
+
+fdr:segment-OPKC-OMSJ a fd:RouteSegment ;
+    rdfs:label "KHI-SHJ" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1172.9 .
+
+fdr:segment-OPKC-OOMS a fd:RouteSegment ;
+    rdfs:label "KHI-MCT" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OOMS ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 911.5 .
+
+fdr:segment-OPKC-OPFA a fd:RouteSegment ;
+    rdfs:label "KHI-FSD" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OPFA ;
+    fd:distanceKm 917.8 .
+
+fdr:segment-OPKC-OPMT a fd:RouteSegment ;
+    rdfs:label "KHI-MUX" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OPMT ;
+    fd:distanceKm 723.1 .
+
+fdr:segment-OPKC-OPPS a fd:RouteSegment ;
+    rdfs:label "KHI-PEW" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OPPS ;
+    fd:distanceKm 1094.5 .
+
+fdr:segment-OPKC-OPQT a fd:RouteSegment ;
+    rdfs:label "KHI-UET" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OPQT ;
+    fd:distanceKm 594.7 .
+
+fdr:segment-OPKC-OTHH a fd:RouteSegment ;
+    rdfs:label "KHI-DOH" ;
+    fd:connectsFrom fdr:airport-OPKC ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1565.9 .
+
+fdr:segment-OPLA-EGLL a fd:RouteSegment ;
+    rdfs:label "LHE-LHR" ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 6314.8 .
+
+fdr:segment-OPLA-OEJN a fd:RouteSegment ;
+    rdfs:label "LHE-JED" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OEJN ;
+    fd:distanceKm 3653.2 .
+
+fdr:segment-OPLA-OERK a fd:RouteSegment ;
+    rdfs:label "LHE-RUH" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:distanceKm 2801.9 .
+
+fdr:segment-OPLA-OMAA a fd:RouteSegment ;
+    rdfs:label "LHE-AUH" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OMAA ;
+    fd:distanceKm 2089.6 .
+
+fdr:segment-OPLA-OMDB a fd:RouteSegment ;
+    rdfs:label "LHE-DXB" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1985.2 .
+
+fdr:segment-OPLA-OMSJ a fd:RouteSegment ;
+    rdfs:label "LHE-SHJ" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:distanceKm 1967.7 .
+
+fdr:segment-OPLA-OPFA a fd:RouteSegment ;
+    rdfs:label "LHE-FSD" ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OPFA ;
+    fd:distanceKm 134.8 .
+
+fdr:segment-OPLA-OPKC a fd:RouteSegment ;
+    rdfs:label "LHE-KHI" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OPKC ;
+    fd:distanceKm 1021.5 .
+
+fdr:segment-OPLA-OPMT a fd:RouteSegment ;
+    rdfs:label "LHE-MUX" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OPMT ;
+    fd:distanceKm 320.4 .
+
+fdr:segment-OPLA-OTHH a fd:RouteSegment ;
+    rdfs:label "LHE-DOH" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-OPLA ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:distanceKm 2330.3 .
+
+fdr:segment-OPMT-OMDB a fd:RouteSegment ;
+    rdfs:label "MUX-DXB" ;
+    fd:connectsFrom fdr:airport-OPMT ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1671.4 .
+
+fdr:segment-OPMT-OMSJ a fd:RouteSegment ;
+    rdfs:label "MUX-SHJ" ;
+    fd:connectsFrom fdr:airport-OPMT ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:distanceKm 1654.0 .
+
+fdr:segment-OPPS-OAKB a fd:RouteSegment ;
+    rdfs:label "PEW-KBL" ;
+    fd:connectsFrom fdr:airport-OPPS ;
+    fd:connectsTo fdr:airport-OAKB ;
+    fd:distanceKm 220.9 .
+
+fdr:segment-OPPS-OMDB a fd:RouteSegment ;
+    rdfs:label "PEW-DXB" ;
+    fd:connectsFrom fdr:airport-OPPS ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1835.3 .
+
+fdr:segment-OPPS-OMSJ a fd:RouteSegment ;
+    rdfs:label "PEW-SHJ" ;
+    fd:connectsFrom fdr:airport-OPPS ;
+    fd:connectsTo fdr:airport-OMSJ ;
+    fd:distanceKm 1817.9 .
+
+fdr:segment-OPPS-OPCH a fd:RouteSegment ;
+    rdfs:label "PEW-CJL" ;
+    fd:affectedByHazard fdr:hazard-ICE-5 ;
+    fd:connectsFrom fdr:airport-OPPS ;
+    fd:connectsTo fdr:airport-OPCH ;
+    fd:distanceKm 212.1 .
+
+fdr:segment-OPQT-OMDB a fd:RouteSegment ;
+    rdfs:label "UET-DXB" ;
+    fd:connectsFrom fdr:airport-OPQT ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 1266.3 .
+
+fdr:segment-OPQT-OPMT a fd:RouteSegment ;
+    rdfs:label "UET-MUX" ;
+    fd:connectsFrom fdr:airport-OPQT ;
+    fd:connectsTo fdr:airport-OPMT ;
+    fd:distanceKm 430.6 .
+
+fdr:segment-OPSD-OPGT a fd:RouteSegment ;
+    rdfs:label "KDU-GIL" ;
+    fd:affectedByHazard fdr:hazard-TURB-3 ;
+    fd:connectsFrom fdr:airport-OPSD ;
+    fd:connectsTo fdr:airport-OPGT ;
+    fd:crossesZone fdr:zone-AZ-DELTA ;
+    fd:distanceKm 126.6 .
+
+fdr:segment-OTHH-EDDF a fd:RouteSegment ;
+    rdfs:label "DOH-FRA" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-EDDF ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 4588.3 .
+
+fdr:segment-OTHH-EGLL a fd:RouteSegment ;
+    rdfs:label "DOH-LHR" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 5240.9 .
+
+fdr:segment-OTHH-LFPG a fd:RouteSegment ;
+    rdfs:label "DOH-CDG" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-LFPG ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 4969.3 .
+
+fdr:segment-OTHH-LTFM a fd:RouteSegment ;
+    rdfs:label "DOH-IST" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 2755.9 .
+
+fdr:segment-OTHH-OBBI a fd:RouteSegment ;
+    rdfs:label "DOH-BAH" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-OBBI ;
+    fd:distanceKm 147.7 .
+
+fdr:segment-OTHH-OEDF a fd:RouteSegment ;
+    rdfs:label "DOH-DMM" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-OEDF ;
+    fd:distanceKm 224.8 .
+
+fdr:segment-OTHH-OEJN a fd:RouteSegment ;
+    rdfs:label "DOH-JED" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-OEJN ;
+    fd:distanceKm 1330.6 .
+
+fdr:segment-OTHH-OERK a fd:RouteSegment ;
+    rdfs:label "DOH-RUH" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-OERK ;
+    fd:distanceKm 495.5 .
+
+fdr:segment-OTHH-OKBK a fd:RouteSegment ;
+    rdfs:label "DOH-KWI" ;
+    fd:affectedByHazard fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-OKBK ;
+    fd:crossesZone fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 568.0 .
+
+fdr:segment-OTHH-OOMS a fd:RouteSegment ;
+    rdfs:label "DOH-MCT" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-OOMS ;
+    fd:distanceKm 701.1 .
+
+fdr:segment-OTHH-VTBS a fd:RouteSegment ;
+    rdfs:label "DOH-BKK" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-VTBS ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 5279.9 .
+
+fdr:segment-OTHH-WMKK a fd:RouteSegment ;
+    rdfs:label "DOH-KUL" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-WMKK ;
+    fd:distanceKm 5909.3 .
+
+fdr:segment-OTHH-WSSS a fd:RouteSegment ;
+    rdfs:label "DOH-SIN" ;
+    fd:connectsFrom fdr:airport-OTHH ;
+    fd:connectsTo fdr:airport-WSSS ;
+    fd:distanceKm 6205.6 .
+
+fdr:segment-UTTT-LTFM a fd:RouteSegment ;
+    rdfs:label "TAS-IST" ;
+    fd:connectsFrom fdr:airport-UTTT ;
+    fd:connectsTo fdr:airport-LTFM ;
+    fd:distanceKm 3355.9 .
+
+fdr:segment-UTTT-OMDB a fd:RouteSegment ;
+    rdfs:label "TAS-DXB" ;
+    fd:connectsFrom fdr:airport-UTTT ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 2194.2 .
+
+fdr:segment-VAAH-OMDB a fd:RouteSegment ;
+    rdfs:label "AMD-DXB" ;
+    fd:affectedByHazard fdr:hazard-ASH-4 ;
+    fd:connectsFrom fdr:airport-VAAH ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1767.4 .
+
+fdr:segment-VABB-EGLL a fd:RouteSegment ;
+    rdfs:label "BOM-LHR" ;
+    fd:affectedByHazard fdr:hazard-ASH-4,
+        fdr:hazard-STORM-2 ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-RZ-ALPHA,
+        fdr:zone-RZ-CHARLIE ;
+    fd:distanceKm 7212.5 .
+
+fdr:segment-VABB-OMAA a fd:RouteSegment ;
+    rdfs:label "BOM-AUH" ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-OMAA ;
+    fd:distanceKm 1970.9 .
+
+fdr:segment-VABB-OMDB a fd:RouteSegment ;
+    rdfs:label "BOM-DXB" ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:crossesZone fdr:zone-RZ-ALPHA ;
+    fd:distanceKm 1926.2 .
+
+fdr:segment-VABB-OTHH a fd:RouteSegment ;
+    rdfs:label "BOM-DOH" ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:distanceKm 2291.3 .
+
+fdr:segment-VABB-VAAH a fd:RouteSegment ;
+    rdfs:label "BOM-AMD" ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-VAAH ;
+    fd:distanceKm 444.2 .
+
+fdr:segment-VABB-VCBI a fd:RouteSegment ;
+    rdfs:label "BOM-CMB" ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-VCBI ;
+    fd:distanceKm 1525.8 .
+
+fdr:segment-VABB-WSSS a fd:RouteSegment ;
+    rdfs:label "BOM-SIN" ;
+    fd:connectsFrom fdr:airport-VABB ;
+    fd:connectsTo fdr:airport-WSSS ;
+    fd:distanceKm 3920.7 .
+
+fdr:segment-VCBI-WMKK a fd:RouteSegment ;
+    rdfs:label "CMB-KUL" ;
+    fd:connectsFrom fdr:airport-VCBI ;
+    fd:connectsTo fdr:airport-WMKK ;
+    fd:distanceKm 2466.9 .
+
+fdr:segment-VCBI-WSSS a fd:RouteSegment ;
+    rdfs:label "CMB-SIN" ;
+    fd:connectsFrom fdr:airport-VCBI ;
+    fd:connectsTo fdr:airport-WSSS ;
+    fd:distanceKm 2749.1 .
+
+fdr:segment-VGHS-VTBS a fd:RouteSegment ;
+    rdfs:label "DAC-BKK" ;
+    fd:connectsFrom fdr:airport-VGHS ;
+    fd:connectsTo fdr:airport-VTBS ;
+    fd:distanceKm 1567.8 .
+
+fdr:segment-VIAR-OMDB a fd:RouteSegment ;
+    rdfs:label "ATQ-DXB" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-VIAR ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 2026.8 .
+
+fdr:segment-VIDP-EDDF a fd:RouteSegment ;
+    rdfs:label "DEL-FRA" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-EDDF ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 6121.7 .
+
+fdr:segment-VIDP-EGLL a fd:RouteSegment ;
+    rdfs:label "DEL-LHR" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-EGLL ;
+    fd:crossesZone fdr:zone-PZ-BRAVO ;
+    fd:distanceKm 6731.4 .
+
+fdr:segment-VIDP-OAKB a fd:RouteSegment ;
+    rdfs:label "DEL-KBL" ;
+    fd:affectedByHazard fdr:hazard-STORM-1 ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-OAKB ;
+    fd:distanceKm 1001.9 .
+
+fdr:segment-VIDP-OMAA a fd:RouteSegment ;
+    rdfs:label "DEL-AUH" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-OMAA ;
+    fd:distanceKm 2277.0 .
+
+fdr:segment-VIDP-OMDB a fd:RouteSegment ;
+    rdfs:label "DEL-DXB" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 2183.2 .
+
+fdr:segment-VIDP-OTHH a fd:RouteSegment ;
+    rdfs:label "DEL-DOH" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-OTHH ;
+    fd:distanceKm 2548.9 .
+
+fdr:segment-VIDP-VAAH a fd:RouteSegment ;
+    rdfs:label "DEL-AMD" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VAAH ;
+    fd:distanceKm 755.4 .
+
+fdr:segment-VIDP-VABB a fd:RouteSegment ;
+    rdfs:label "DEL-BOM" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VABB ;
+    fd:distanceKm 1137.1 .
+
+fdr:segment-VIDP-VCBI a fd:RouteSegment ;
+    rdfs:label "DEL-CMB" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VCBI ;
+    fd:distanceKm 2394.8 .
+
+fdr:segment-VIDP-VGHS a fd:RouteSegment ;
+    rdfs:label "DEL-DAC" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VGHS ;
+    fd:distanceKm 1425.3 .
+
+fdr:segment-VIDP-VIAR a fd:RouteSegment ;
+    rdfs:label "DEL-ATQ" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VIAR ;
+    fd:distanceKm 414.7 .
+
+fdr:segment-VIDP-VIJP a fd:RouteSegment ;
+    rdfs:label "DEL-JAI" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VIJP ;
+    fd:distanceKm 230.6 .
+
+fdr:segment-VIDP-VTBS a fd:RouteSegment ;
+    rdfs:label "DEL-BKK" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-VTBS ;
+    fd:distanceKm 2947.8 .
+
+fdr:segment-VIDP-WSSS a fd:RouteSegment ;
+    rdfs:label "DEL-SIN" ;
+    fd:connectsFrom fdr:airport-VIDP ;
+    fd:connectsTo fdr:airport-WSSS ;
+    fd:distanceKm 4157.5 .
+
+fdr:segment-VIJP-OMDB a fd:RouteSegment ;
+    rdfs:label "JAI-DXB" ;
+    fd:connectsFrom fdr:airport-VIJP ;
+    fd:connectsTo fdr:airport-OMDB ;
+    fd:distanceKm 2048.2 .
+
+fdr:segment-VTBS-WMKK a fd:RouteSegment ;
+    rdfs:label "BKK-KUL" ;
+    fd:connectsFrom fdr:airport-VTBS ;
+    fd:connectsTo fdr:airport-WMKK ;
+    fd:distanceKm 1221.5 .
+
+fdr:segment-VTBS-WSSS a fd:RouteSegment ;
+    rdfs:label "BKK-SIN" ;
+    fd:connectsFrom fdr:airport-VTBS ;
+    fd:connectsTo fdr:airport-WSSS ;
+    fd:distanceKm 1416.2 .
+
+fdr:segment-VTBS-ZBAA a fd:RouteSegment ;
+    rdfs:label "BKK-PEK" ;
+    fd:connectsFrom fdr:airport-VTBS ;
+    fd:connectsTo fdr:airport-ZBAA ;
+    fd:distanceKm 3316.8 .
+
+fdr:segment-WMKK-ZBAA a fd:RouteSegment ;
+    rdfs:label "KUL-PEK" ;
+    fd:connectsFrom fdr:airport-WMKK ;
+    fd:connectsTo fdr:airport-ZBAA ;
+    fd:distanceKm 4414.1 .
+
+fdr:segment-WSSS-WMKK a fd:RouteSegment ;
+    rdfs:label "SIN-KUL" ;
+    fd:connectsFrom fdr:airport-WSSS ;
+    fd:connectsTo fdr:airport-WMKK ;
+    fd:distanceKm 296.4 .
+
+fdr:segment-WSSS-ZBAA a fd:RouteSegment ;
+    rdfs:label "SIN-PEK" ;
+    fd:connectsFrom fdr:airport-WSSS ;
+    fd:connectsTo fdr:airport-ZBAA ;
+    fd:distanceKm 4489.6 .
+
+<https://krr.example.org/fd/ontology> a owl:Ontology ;
+    rdfs:label "Dynamic Flight Dispatch & Weather Routing Ontology" ;
+    rdfs:comment "Encodes aircraft limits, airport suitability, airspace restrictions and weather hazards so infeasible reroutes can be eliminated by explicit rules before any path optimisation." ;
+    owl:versionInfo "1.0 (Iteration 1)" .
+
+fd:BlockedSegment a owl:Class ;
+    rdfs:label "Blocked segment" ;
+    rdfs:comment "INFERRED class: segment crossing an active restricted zone or an active hazard of severity >= 3 (rule R2)." ;
+    rdfs:subClassOf fd:RouteSegment .
+
+fd:HubAirport a owl:Class ;
+    rdfs:label "Hub airport" ;
+    rdfs:comment "INFERRED class: airport with at least 14 incident route segments (rule R6)." ;
+    rdfs:subClassOf fd:Airport .
+
+fd:affectedByHazard a owl:ObjectProperty ;
+    rdfs:label "affected by hazard" ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:WeatherHazard .
+
+fd:blockedBy a owl:ObjectProperty ;
+    rdfs:label "blocked by" ;
+    rdfs:comment "INFERRED (R2): the active zone or hazard that blocks the segment." ;
+    rdfs:domain fd:RouteSegment .
+
+fd:connectedTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "connected to" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range fd:Airport ;
+    rdfs:subPropertyOf fd:networkReachable .
+
+fd:crossesZone a owl:ObjectProperty ;
+    rdfs:label "crosses zone" ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:AirspaceZone .
+
+fd:cruiseSpeedKmh a owl:DatatypeProperty ;
+    rdfs:label "cruise speed (km/h)" ;
+    rdfs:domain fd:AircraftType ;
+    rdfs:range xsd:integer .
+
+fd:currentLatitude a owl:DatatypeProperty ;
+    rdfs:label "current latitude" ;
+    rdfs:domain fd:DispatchScenario ;
+    rdfs:range xsd:decimal .
+
+fd:currentLongitude a owl:DatatypeProperty ;
+    rdfs:label "current longitude" ;
+    rdfs:domain fd:DispatchScenario ;
+    rdfs:range xsd:decimal .
+
+fd:designator a owl:DatatypeProperty ;
+    rdfs:label "runway designator" ;
+    rdfs:domain fd:Runway ;
+    rdfs:range xsd:string .
+
+fd:distanceKm a owl:DatatypeProperty ;
+    rdfs:label "great-circle distance (km)" ;
+    rdfs:range xsd:decimal .
+
+fd:exceedsRangeOf a owl:ObjectProperty ;
+    rdfs:label "exceeds range of" ;
+    rdfs:comment "INFERRED (R3): segment distance > aircraft maximum range." ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:AircraftType .
+
+fd:hasDiversionCandidate a owl:ObjectProperty ;
+    rdfs:label "has diversion candidate" ;
+    rdfs:comment "INFERRED (R5): suitable, operational airport within remaining range." ;
+    rdfs:domain fd:DispatchScenario ;
+    rdfs:range fd:Airport .
+
+fd:hazardType a owl:DatatypeProperty ;
+    rdfs:label "hazard type" ;
+    rdfs:domain fd:WeatherHazard ;
+    rdfs:range xsd:string .
+
+fd:iataCode a owl:DatatypeProperty ;
+    rdfs:label "IATA code" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range xsd:string .
+
+fd:icaoCode a owl:DatatypeProperty ;
+    rdfs:label "ICAO code" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range xsd:string .
+
+fd:icaoTypeCode a owl:DatatypeProperty ;
+    rdfs:label "ICAO type code" ;
+    rdfs:domain fd:AircraftType ;
+    rdfs:range xsd:string .
+
+fd:isActive a owl:DatatypeProperty ;
+    rdfs:label "is active" ;
+    rdfs:range xsd:boolean .
+
+fd:isFeasibleFor a owl:ObjectProperty ;
+    rdfs:label "is feasible for" ;
+    rdfs:comment "INFERRED (R4): not blocked, within range, both endpoints operational and suitable." ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:AircraftType .
+
+fd:isOperational a owl:DatatypeProperty ;
+    rdfs:label "is operational" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range xsd:boolean .
+
+fd:isSuitableFor a owl:ObjectProperty ;
+    rdfs:label "is suitable for" ;
+    rdfs:comment "INFERRED (R1): longest runway >= aircraft minimum runway." ;
+    rdfs:domain fd:Airport ;
+    rdfs:range fd:AircraftType .
+
+fd:isoCode a owl:DatatypeProperty ;
+    rdfs:label "ISO country code" ;
+    rdfs:domain fd:Country ;
+    rdfs:range xsd:string .
+
+fd:latitude a owl:DatatypeProperty ;
+    rdfs:label "latitude" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range xsd:decimal .
+
+fd:longestRunwayM a owl:DatatypeProperty ;
+    rdfs:label "longest runway (m)" ;
+    rdfs:comment "INFERRED (R0): MAX over the airport's runway lengths." ;
+    rdfs:domain fd:Airport ;
+    rdfs:range xsd:integer .
+
+fd:longitude a owl:DatatypeProperty ;
+    rdfs:label "longitude" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range xsd:decimal .
+
+fd:ofScenario a owl:ObjectProperty ;
+    rdfs:label "of scenario" ;
+    rdfs:domain fd:PositionDistance ;
+    rdfs:range fd:DispatchScenario .
+
+fd:remainingRangeKm a owl:DatatypeProperty ;
+    rdfs:label "remaining range (km)" ;
+    rdfs:domain fd:DispatchScenario ;
+    rdfs:range xsd:integer .
+
+fd:runwayLengthM a owl:DatatypeProperty ;
+    rdfs:label "runway length (m)" ;
+    rdfs:domain fd:Runway ;
+    rdfs:range xsd:integer .
+
+fd:severity a owl:DatatypeProperty ;
+    rdfs:label "severity (1-5)" ;
+    rdfs:domain fd:WeatherHazard ;
+    rdfs:range xsd:integer .
+
+fd:toAirport a owl:ObjectProperty ;
+    rdfs:label "to airport" ;
+    rdfs:domain fd:PositionDistance ;
+    rdfs:range fd:Airport .
+
+fdr:aircraft-A320-200 a fd:NarrowbodyAircraft ;
+    rdfs:label "Airbus A320-200" ;
+    fd:cruiseSpeedKmh 828 ;
+    fd:icaoTypeCode "A320" ;
+    fd:minRunwayM 2100 ;
+    fd:rangeKm 6150 .
+
+fdr:aircraft-ATR72-600 a fd:TurbopropAircraft ;
+    rdfs:label "ATR 72-600" ;
+    fd:cruiseSpeedKmh 510 ;
+    fd:icaoTypeCode "AT76" ;
+    fd:minRunwayM 1333 ;
+    fd:rangeKm 1528 .
+
+fdr:aircraft-B737-800 a fd:NarrowbodyAircraft ;
+    rdfs:label "Boeing 737-800" ;
+    fd:cruiseSpeedKmh 842 ;
+    fd:icaoTypeCode "B738" ;
+    fd:minRunwayM 2300 ;
+    fd:rangeKm 5436 .
+
+fdr:aircraft-B787-9 a fd:WidebodyAircraft ;
+    rdfs:label "Boeing 787-9 Dreamliner" ;
+    fd:cruiseSpeedKmh 903 ;
+    fd:icaoTypeCode "B789" ;
+    fd:minRunwayM 2800 ;
+    fd:rangeKm 14010 .
+
+fdr:country-AF rdfs:label "Afghanistan" ;
+    fd:isoCode "AF" .
+
+fdr:country-BD rdfs:label "Bangladesh" ;
+    fd:isoCode "BD" .
+
+fdr:country-BH rdfs:label "Bahrain" ;
+    fd:isoCode "BH" .
+
+fdr:country-CN rdfs:label "China" ;
+    fd:isoCode "CN" .
+
+fdr:country-DE rdfs:label "Germany" ;
+    fd:isoCode "DE" .
+
+fdr:country-FR rdfs:label "France" ;
+    fd:isoCode "FR" .
+
+fdr:country-GB rdfs:label "United Kingdom" ;
+    fd:isoCode "GB" .
+
+fdr:country-IR rdfs:label "Iran" ;
+    fd:isoCode "IR" .
+
+fdr:country-KW rdfs:label "Kuwait" ;
+    fd:isoCode "KW" .
+
+fdr:country-LK rdfs:label "Sri Lanka" ;
+    fd:isoCode "LK" .
+
+fdr:country-MY rdfs:label "Malaysia" ;
+    fd:isoCode "MY" .
+
+fdr:country-OM rdfs:label "Oman" ;
+    fd:isoCode "OM" .
+
+fdr:country-QA rdfs:label "Qatar" ;
+    fd:isoCode "QA" .
+
+fdr:country-SG rdfs:label "Singapore" ;
+    fd:isoCode "SG" .
+
+fdr:country-TH rdfs:label "Thailand" ;
+    fd:isoCode "TH" .
+
+fdr:country-TR rdfs:label "Turkey" ;
+    fd:isoCode "TR" .
+
+fdr:country-UZ rdfs:label "Uzbekistan" ;
+    fd:isoCode "UZ" .
+
+fdr:runway-EDDF-07C-25C a fd:Runway ;
+    fd:designator "07C/25C" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-EDDF-07L-25R a fd:Runway ;
+    fd:designator "07L/25R" ;
+    fd:runwayLengthM 2800 .
+
+fdr:runway-EGLL-09L-27R a fd:Runway ;
+    fd:designator "09L/27R" ;
+    fd:runwayLengthM 3902 .
+
+fdr:runway-EGLL-09R-27L a fd:Runway ;
+    fd:designator "09R/27L" ;
+    fd:runwayLengthM 3660 .
+
+fdr:runway-LFPG-08R-26L a fd:Runway ;
+    fd:designator "08R/26L" ;
+    fd:runwayLengthM 4215 .
+
+fdr:runway-LFPG-09L-27R a fd:Runway ;
+    fd:designator "09L/27R" ;
+    fd:runwayLengthM 2700 .
+
+fdr:runway-LTFM-16L-34R a fd:Runway ;
+    fd:designator "16L/34R" ;
+    fd:runwayLengthM 4100 .
+
+fdr:runway-LTFM-17R-35L a fd:Runway ;
+    fd:designator "17R/35L" ;
+    fd:runwayLengthM 3750 .
+
+fdr:runway-OAKB-11-29 a fd:Runway ;
+    fd:designator "11/29" ;
+    fd:runwayLengthM 3500 .
+
+fdr:runway-OBBI-12R-30L a fd:Runway ;
+    fd:designator "12R/30L" ;
+    fd:runwayLengthM 3964 .
+
+fdr:runway-OEDF-16L-34R a fd:Runway ;
+    fd:designator "16L/34R" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-OEDF-16R-34L a fd:Runway ;
+    fd:designator "16R/34L" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-OEJN-16L-34R a fd:Runway ;
+    fd:designator "16L/34R" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-OEJN-16R-34L a fd:Runway ;
+    fd:designator "16R/34L" ;
+    fd:runwayLengthM 3800 .
+
+fdr:runway-OERK-15L-33R a fd:Runway ;
+    fd:designator "15L/33R" ;
+    fd:runwayLengthM 4205 .
+
+fdr:runway-OERK-15R-33L a fd:Runway ;
+    fd:designator "15R/33L" ;
+    fd:runwayLengthM 4205 .
+
+fdr:runway-OIIE-11L-29R a fd:Runway ;
+    fd:designator "11L/29R" ;
+    fd:runwayLengthM 4200 .
+
+fdr:runway-OIIE-11R-29L a fd:Runway ;
+    fd:designator "11R/29L" ;
+    fd:runwayLengthM 4200 .
+
+fdr:runway-OKBK-15L-33R a fd:Runway ;
+    fd:designator "15L/33R" ;
+    fd:runwayLengthM 3400 .
+
+fdr:runway-OKBK-15R-33L a fd:Runway ;
+    fd:designator "15R/33L" ;
+    fd:runwayLengthM 3500 .
+
+fdr:runway-OMAA-13L-31R a fd:Runway ;
+    fd:designator "13L/31R" ;
+    fd:runwayLengthM 4100 .
+
+fdr:runway-OMAA-13R-31L a fd:Runway ;
+    fd:designator "13R/31L" ;
+    fd:runwayLengthM 4100 .
+
+fdr:runway-OMDB-12L-30R a fd:Runway ;
+    fd:designator "12L/30R" ;
+    fd:runwayLengthM 4447 .
+
+fdr:runway-OMDB-12R-30L a fd:Runway ;
+    fd:designator "12R/30L" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-OMSJ-12-30 a fd:Runway ;
+    fd:designator "12/30" ;
+    fd:runwayLengthM 4060 .
+
+fdr:runway-OOMS-08R-26L a fd:Runway ;
+    fd:designator "08R/26L" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-OPCH-04-22 a fd:Runway ;
+    fd:designator "04/22" ;
+    fd:runwayLengthM 1524 .
+
+fdr:runway-OPFA-03-21 a fd:Runway ;
+    fd:designator "03/21" ;
+    fd:runwayLengthM 3050 .
+
+fdr:runway-OPGT-07-25 a fd:Runway ;
+    fd:designator "07/25" ;
+    fd:runwayLengthM 1830 .
+
+fdr:runway-OPIS-15-33 a fd:Runway ;
+    fd:designator "15/33" ;
+    fd:runwayLengthM 3658 .
+
+fdr:runway-OPKC-07L-25R a fd:Runway ;
+    fd:designator "07L/25R" ;
+    fd:runwayLengthM 3400 .
+
+fdr:runway-OPKC-07R-25L a fd:Runway ;
+    fd:designator "07R/25L" ;
+    fd:runwayLengthM 3200 .
+
+fdr:runway-OPLA-18L-36R a fd:Runway ;
+    fd:designator "18L/36R" ;
+    fd:runwayLengthM 2743 .
+
+fdr:runway-OPLA-18R-36L a fd:Runway ;
+    fd:designator "18R/36L" ;
+    fd:runwayLengthM 3360 .
+
+fdr:runway-OPMT-18-36 a fd:Runway ;
+    fd:designator "18/36" ;
+    fd:runwayLengthM 3200 .
+
+fdr:runway-OPPS-17-35 a fd:Runway ;
+    fd:designator "17/35" ;
+    fd:runwayLengthM 2743 .
+
+fdr:runway-OPQT-12-30 a fd:Runway ;
+    fd:designator "12/30" ;
+    fd:runwayLengthM 3000 .
+
+fdr:runway-OPSD-14-32 a fd:Runway ;
+    fd:designator "14/32" ;
+    fd:runwayLengthM 2743 .
+
+fdr:runway-OTHH-16L-34R a fd:Runway ;
+    fd:designator "16L/34R" ;
+    fd:runwayLengthM 4250 .
+
+fdr:runway-OTHH-16R-34L a fd:Runway ;
+    fd:designator "16R/34L" ;
+    fd:runwayLengthM 4850 .
+
+fdr:runway-UTTT-08L-26R a fd:Runway ;
+    fd:designator "08L/26R" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-UTTT-08R-26L a fd:Runway ;
+    fd:designator "08R/26L" ;
+    fd:runwayLengthM 3000 .
+
+fdr:runway-VAAH-05-23 a fd:Runway ;
+    fd:designator "05/23" ;
+    fd:runwayLengthM 3505 .
+
+fdr:runway-VABB-09-27 a fd:Runway ;
+    fd:designator "09/27" ;
+    fd:runwayLengthM 3445 .
+
+fdr:runway-VABB-14-32 a fd:Runway ;
+    fd:designator "14/32" ;
+    fd:runwayLengthM 2925 .
+
+fdr:runway-VCBI-04-22 a fd:Runway ;
+    fd:designator "04/22" ;
+    fd:runwayLengthM 3350 .
+
+fdr:runway-VGHS-14-32 a fd:Runway ;
+    fd:designator "14/32" ;
+    fd:runwayLengthM 3200 .
+
+fdr:runway-VIAR-16-34 a fd:Runway ;
+    fd:designator "16/34" ;
+    fd:runwayLengthM 3658 .
+
+fdr:runway-VIDP-09-27 a fd:Runway ;
+    fd:designator "09/27" ;
+    fd:runwayLengthM 3810 .
+
+fdr:runway-VIDP-10-28 a fd:Runway ;
+    fd:designator "10/28" ;
+    fd:runwayLengthM 3810 .
+
+fdr:runway-VIDP-11-29 a fd:Runway ;
+    fd:designator "11/29" ;
+    fd:runwayLengthM 4430 .
+
+fdr:runway-VIJP-09-27 a fd:Runway ;
+    fd:designator "09/27" ;
+    fd:runwayLengthM 2743 .
+
+fdr:runway-VTBS-01L-19R a fd:Runway ;
+    fd:designator "01L/19R" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-VTBS-01R-19L a fd:Runway ;
+    fd:designator "01R/19L" ;
+    fd:runwayLengthM 3700 .
+
+fdr:runway-WMKK-14L-32R a fd:Runway ;
+    fd:designator "14L/32R" ;
+    fd:runwayLengthM 4124 .
+
+fdr:runway-WMKK-14R-32L a fd:Runway ;
+    fd:designator "14R/32L" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-WSSS-02C-20C a fd:Runway ;
+    fd:designator "02C/20C" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-WSSS-02L-20R a fd:Runway ;
+    fd:designator "02L/20R" ;
+    fd:runwayLengthM 4000 .
+
+fdr:runway-ZBAA-01-19 a fd:Runway ;
+    fd:designator "01/19" ;
+    fd:runwayLengthM 3800 .
+
+fdr:runway-ZBAA-18R-36L a fd:Runway ;
+    fd:designator "18R/36L" ;
+    fd:runwayLengthM 3200 .
+
+fdr:scenario-S6 a fd:DispatchScenario ;
+    rdfs:label "Edge case: A380 with 300 km remaining over open sea" ;
+    fd:currentLatitude 22.0 ;
+    fd:currentLongitude 66.0 ;
+    fd:forAircraft fdr:aircraft-A380-800 ;
+    fd:remainingRangeKm 300 .
+
+fd:AdvisoryZone a owl:Class ;
+    rdfs:label "Advisory zone" ;
+    rdfs:comment "Advisory areas never block a segment." ;
+    rdfs:subClassOf fd:AirspaceZone .
+
+fd:ProhibitedZone a owl:Class ;
+    rdfs:label "Prohibited zone" ;
+    rdfs:subClassOf fd:RestrictedZone .
+
+fd:TurbopropAircraft a owl:Class ;
+    rdfs:label "Turboprop aircraft" ;
+    rdfs:subClassOf fd:AircraftType .
+
+fd:connectsFrom a owl:ObjectProperty ;
+    rdfs:label "connects from" ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:Airport ;
+    rdfs:subPropertyOf fd:hasEndpoint .
+
+fd:connectsTo a owl:ObjectProperty ;
+    rdfs:label "connects to" ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:Airport ;
+    rdfs:subPropertyOf fd:hasEndpoint .
+
+fd:forAircraft a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "for aircraft" ;
+    rdfs:domain fd:DispatchScenario ;
+    rdfs:range fd:AircraftType .
+
+fd:hasRunway a owl:ObjectProperty ;
+    rdfs:label "has runway" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range fd:Runway ;
+    owl:inverseOf fd:runwayOf .
+
+fd:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range fd:Country .
+
+fd:minRunwayM a owl:DatatypeProperty ;
+    rdfs:label "minimum runway (m)" ;
+    rdfs:domain fd:AircraftType ;
+    rdfs:range xsd:integer .
+
+fd:networkReachable a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "network reachable" ;
+    rdfs:domain fd:Airport ;
+    rdfs:range fd:Airport .
+
+fd:rangeKm a owl:DatatypeProperty ;
+    rdfs:label "maximum range (km)" ;
+    rdfs:domain fd:AircraftType ;
+    rdfs:range xsd:integer .
+
+fd:runwayOf a owl:ObjectProperty ;
+    rdfs:label "runway of" ;
+    rdfs:domain fd:Runway ;
+    rdfs:range fd:Airport .
+
+fdr:aircraft-A380-800 a fd:WidebodyAircraft ;
+    rdfs:label "Airbus A380-800" ;
+    fd:cruiseSpeedKmh 903 ;
+    fd:icaoTypeCode "A388" ;
+    fd:minRunwayM 3000 ;
+    fd:rangeKm 15200 .
+
+fd:NarrowbodyAircraft a owl:Class ;
+    rdfs:label "Narrowbody aircraft" ;
+    rdfs:subClassOf fd:AircraftType .
+
+fd:hasEndpoint a owl:ObjectProperty ;
+    rdfs:label "has endpoint" ;
+    rdfs:domain fd:RouteSegment ;
+    rdfs:range fd:Airport .
+
+fdr:country-AE rdfs:label "United Arab Emirates" ;
+    fd:isoCode "AE" .
+
+fdr:country-SA rdfs:label "Saudi Arabia" ;
+    fd:isoCode "SA" .
+
+fdr:hazard-ASH-4 a fd:WeatherHazard ;
+    rdfs:label "Volcanic ash plume Arabian Sea (fictional, expired)" ;
+    fd:hazardType "VolcanicAsh" ;
+    fd:isActive false ;
+    fd:severity 5 .
+
+fdr:hazard-ICE-5 a fd:WeatherHazard ;
+    rdfs:label "Icing band Hindu Kush (fictional)" ;
+    fd:hazardType "Icing" ;
+    fd:isActive true ;
+    fd:severity 3 .
+
+fdr:hazard-TURB-3 a fd:WeatherHazard ;
+    rdfs:label "Moderate turbulence Karakoram (fictional)" ;
+    fd:hazardType "Turbulence" ;
+    fd:isActive true ;
+    fd:severity 2 .
+
+fd:RestrictedZone a owl:Class ;
+    rdfs:label "Restricted zone" ;
+    rdfs:subClassOf fd:AirspaceZone .
+
+fd:WidebodyAircraft a owl:Class ;
+    rdfs:label "Widebody aircraft" ;
+    rdfs:subClassOf fd:AircraftType .
+
+fd:Country a owl:Class ;
+    rdfs:label "Country" .
+
+fdr:airport-VIJP a fd:Airport,
+        fd:RegionalAirport ;
+    rdfs:label "Jaipur International Airport" ;
+    fd:connectedTo fdr:airport-OMDB ;
+    fd:hasRunway fdr:runway-VIJP-09-27 ;
+    fd:iataCode "JAI" ;
+    fd:icaoCode "VIJP" ;
+    fd:isOperational true ;
+    fd:latitude 26.8242 ;
+    fd:locatedIn fdr:country-IN ;
+    fd:longitude 75.8122 .
+
+fdr:country-IN rdfs:label "India" ;
+    fd:isoCode "IN" .
+
+fd:AirspaceZone a owl:Class ;
+    rdfs:label "Airspace zone" ;
+    owl:disjointWith fd:WeatherHazard .
+
+fdr:airport-OPSD a fd:Airport,
+        fd:RegionalAirport ;
+    rdfs:label "Skardu International Airport" ;
+    fd:connectedTo fdr:airport-OPGT ;
+    fd:hasRunway fdr:runway-OPSD-14-32 ;
+    fd:iataCode "KDU" ;
+    fd:icaoCode "OPSD" ;
+    fd:isOperational true ;
+    fd:latitude 35.3355 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 75.536 .
+
+fdr:airport-VGHS a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Hazrat Shahjalal International Airport" ;
+    fd:connectedTo fdr:airport-VTBS ;
+    fd:hasRunway fdr:runway-VGHS-14-32 ;
+    fd:iataCode "DAC" ;
+    fd:icaoCode "VGHS" ;
+    fd:isOperational true ;
+    fd:latitude 23.8433 ;
+    fd:locatedIn fdr:country-BD ;
+    fd:longitude 90.3978 .
+
+fdr:airport-VIAR a fd:Airport,
+        fd:RegionalAirport ;
+    rdfs:label "Sri Guru Ram Dass Jee International Airport" ;
+    fd:connectedTo fdr:airport-OMDB ;
+    fd:hasRunway fdr:runway-VIAR-16-34 ;
+    fd:iataCode "ATQ" ;
+    fd:icaoCode "VIAR" ;
+    fd:isOperational true ;
+    fd:latitude 31.7096 ;
+    fd:locatedIn fdr:country-IN ;
+    fd:longitude 74.7973 .
+
+fd:RegionalAirport a owl:Class ;
+    rdfs:label "Regional airport" ;
+    rdfs:subClassOf fd:Airport .
+
+fdr:airport-OPCH a fd:Airport,
+        fd:RegionalAirport ;
+    rdfs:label "Chitral Airport" ;
+    fd:hasRunway fdr:runway-OPCH-04-22 ;
+    fd:iataCode "CJL" ;
+    fd:icaoCode "OPCH" ;
+    fd:isOperational true ;
+    fd:latitude 35.8866 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 71.8006 .
+
+fdr:airport-OPGT a fd:Airport,
+        fd:RegionalAirport ;
+    rdfs:label "Gilgit Airport" ;
+    fd:hasRunway fdr:runway-OPGT-07-25 ;
+    fd:iataCode "GIL" ;
+    fd:icaoCode "OPGT" ;
+    fd:isOperational false ;
+    fd:latitude 35.9188 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 74.3336 .
+
+fdr:airport-VAAH a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Sardar Vallabhbhai Patel International Airport" ;
+    fd:connectedTo fdr:airport-OMDB ;
+    fd:hasRunway fdr:runway-VAAH-05-23 ;
+    fd:iataCode "AMD" ;
+    fd:icaoCode "VAAH" ;
+    fd:isOperational true ;
+    fd:latitude 23.0772 ;
+    fd:locatedIn fdr:country-IN ;
+    fd:longitude 72.6347 .
+
+fdr:zone-AZ-DELTA a fd:AdvisoryZone ;
+    rdfs:label "Advisory Area Delta (fictional, advisory only)" ;
+    fd:isActive true .
+
+fdr:zone-PZ-BRAVO a fd:ProhibitedZone ;
+    rdfs:label "Prohibited Zone Bravo (fictional)" ;
+    fd:isActive true .
+
+fdr:airport-OPQT a fd:Airport,
+        fd:RegionalAirport ;
+    rdfs:label "Quetta International Airport" ;
+    fd:connectedTo fdr:airport-OMDB,
+        fdr:airport-OPMT ;
+    fd:hasRunway fdr:runway-OPQT-12-30 ;
+    fd:iataCode "UET" ;
+    fd:icaoCode "OPQT" ;
+    fd:isOperational true ;
+    fd:latitude 30.2514 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 66.9378 .
+
+fdr:airport-VCBI a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Bandaranaike International Airport" ;
+    fd:connectedTo fdr:airport-WMKK,
+        fdr:airport-WSSS ;
+    fd:hasRunway fdr:runway-VCBI-04-22 ;
+    fd:iataCode "CMB" ;
+    fd:icaoCode "VCBI" ;
+    fd:isOperational true ;
+    fd:latitude 7.1808 ;
+    fd:locatedIn fdr:country-LK ;
+    fd:longitude 79.8841 .
+
+fdr:airport-LFPG a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Paris Charles de Gaulle Airport" ;
+    fd:hasRunway fdr:runway-LFPG-08R-26L,
+        fdr:runway-LFPG-09L-27R ;
+    fd:iataCode "CDG" ;
+    fd:icaoCode "LFPG" ;
+    fd:isOperational true ;
+    fd:latitude 49.0097 ;
+    fd:locatedIn fdr:country-FR ;
+    fd:longitude 2.5479 .
+
+fdr:airport-ZBAA a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Beijing Capital International Airport" ;
+    fd:hasRunway fdr:runway-ZBAA-01-19,
+        fdr:runway-ZBAA-18R-36L ;
+    fd:iataCode "PEK" ;
+    fd:icaoCode "ZBAA" ;
+    fd:isOperational true ;
+    fd:latitude 40.0799 ;
+    fd:locatedIn fdr:country-CN ;
+    fd:longitude 116.6031 .
+
+fdr:country-PK rdfs:label "Pakistan" ;
+    fd:isoCode "PK" .
+
+fdr:hazard-STORM-2 a fd:WeatherHazard ;
+    rdfs:label "Thunderstorm line northern Gulf (fictional)" ;
+    fd:hazardType "Thunderstorm" ;
+    fd:isActive true ;
+    fd:severity 3 .
+
+fdr:airport-EDDF a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Frankfurt Airport" ;
+    fd:connectedTo fdr:airport-LFPG ;
+    fd:hasRunway fdr:runway-EDDF-07C-25C,
+        fdr:runway-EDDF-07L-25R ;
+    fd:iataCode "FRA" ;
+    fd:icaoCode "EDDF" ;
+    fd:isOperational true ;
+    fd:latitude 50.0379 ;
+    fd:locatedIn fdr:country-DE ;
+    fd:longitude 8.5622 .
+
+fdr:airport-OIIE a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Imam Khomeini International Airport" ;
+    fd:connectedTo fdr:airport-LTFM,
+        fdr:airport-OKBK,
+        fdr:airport-OMDB,
+        fdr:airport-OTHH,
+        fdr:airport-UTTT ;
+    fd:hasRunway fdr:runway-OIIE-11L-29R,
+        fdr:runway-OIIE-11R-29L ;
+    fd:iataCode "IKA" ;
+    fd:icaoCode "OIIE" ;
+    fd:isOperational true ;
+    fd:latitude 35.4161 ;
+    fd:locatedIn fdr:country-IR ;
+    fd:longitude 51.1522 .
+
+fdr:airport-OPFA a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Faisalabad International Airport" ;
+    fd:connectedTo fdr:airport-OMDB,
+        fdr:airport-OMSJ ;
+    fd:hasRunway fdr:runway-OPFA-03-21 ;
+    fd:iataCode "FSD" ;
+    fd:icaoCode "OPFA" ;
+    fd:isOperational true ;
+    fd:latitude 31.365 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 72.9948 .
+
+fdr:airport-OPPS a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Bacha Khan International Airport" ;
+    fd:connectedTo fdr:airport-OAKB,
+        fdr:airport-OMDB,
+        fdr:airport-OMSJ,
+        fdr:airport-OPCH ;
+    fd:hasRunway fdr:runway-OPPS-17-35 ;
+    fd:iataCode "PEW" ;
+    fd:icaoCode "OPPS" ;
+    fd:isOperational true ;
+    fd:latitude 33.9939 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 71.5146 .
+
+fdr:airport-UTTT a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Islam Karimov Tashkent International Airport" ;
+    fd:connectedTo fdr:airport-LTFM,
+        fdr:airport-OMDB ;
+    fd:hasRunway fdr:runway-UTTT-08L-26R,
+        fdr:runway-UTTT-08R-26L ;
+    fd:iataCode "TAS" ;
+    fd:icaoCode "UTTT" ;
+    fd:isOperational true ;
+    fd:latitude 41.2579 ;
+    fd:locatedIn fdr:country-UZ ;
+    fd:longitude 69.2812 .
+
+fdr:airport-VABB a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Chhatrapati Shivaji Maharaj International Airport" ;
+    fd:connectedTo fdr:airport-EGLL,
+        fdr:airport-OMAA,
+        fdr:airport-OMDB,
+        fdr:airport-OTHH,
+        fdr:airport-VAAH,
+        fdr:airport-VCBI,
+        fdr:airport-WSSS ;
+    fd:hasRunway fdr:runway-VABB-09-27,
+        fdr:runway-VABB-14-32 ;
+    fd:iataCode "BOM" ;
+    fd:icaoCode "VABB" ;
+    fd:isOperational true ;
+    fd:latitude 19.0887 ;
+    fd:locatedIn fdr:country-IN ;
+    fd:longitude 72.8679 .
+
+fdr:scenario-S2 a fd:DispatchScenario ;
+    rdfs:label "Weather diversion: ATR 72 near Chitral" ;
+    fd:currentLatitude 35.5 ;
+    fd:currentLongitude 72.2 ;
+    fd:forAircraft fdr:aircraft-ATR72-600 ;
+    fd:remainingRangeKm 500 .
+
+fdr:scenario-S4 a fd:DispatchScenario ;
+    rdfs:label "Medical diversion: A320 over Eastern Turkey" ;
+    fd:currentLatitude 38.5 ;
+    fd:currentLongitude 40.0 ;
+    fd:forAircraft fdr:aircraft-A320-200 ;
+    fd:remainingRangeKm 1500 .
+
+fd:WeatherHazard a owl:Class ;
+    rdfs:label "Weather hazard" .
+
+fdr:airport-OAKB a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Hamid Karzai International Airport" ;
+    fd:connectedTo fdr:airport-OIIE,
+        fdr:airport-OMDB,
+        fdr:airport-UTTT ;
+    fd:hasRunway fdr:runway-OAKB-11-29 ;
+    fd:iataCode "KBL" ;
+    fd:icaoCode "OAKB" ;
+    fd:isOperational true ;
+    fd:latitude 34.5659 ;
+    fd:locatedIn fdr:country-AF ;
+    fd:longitude 69.2123 .
+
+fdr:airport-OBBI a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Bahrain International Airport" ;
+    fd:connectedTo fdr:airport-OEDF,
+        fdr:airport-OKBK ;
+    fd:hasRunway fdr:runway-OBBI-12R-30L ;
+    fd:iataCode "BAH" ;
+    fd:icaoCode "OBBI" ;
+    fd:isOperational true ;
+    fd:latitude 26.2708 ;
+    fd:locatedIn fdr:country-BH ;
+    fd:longitude 50.6336 .
+
+fd:AircraftType a owl:Class ;
+    rdfs:label "Aircraft type" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty fd:rangeKm ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty fd:minRunwayM ] .
+
+fd:DispatchScenario a owl:Class ;
+    rdfs:label "Dispatch scenario" ;
+    rdfs:comment "An in-flight diversion situation: aircraft, current position, remaining range." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty fd:forAircraft ] .
+
+fdr:airport-OOMS a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Muscat International Airport" ;
+    fd:hasRunway fdr:runway-OOMS-08R-26L ;
+    fd:iataCode "MCT" ;
+    fd:icaoCode "OOMS" ;
+    fd:isOperational true ;
+    fd:latitude 23.5933 ;
+    fd:locatedIn fdr:country-OM ;
+    fd:longitude 58.2844 .
+
+fdr:airport-OPMT a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Multan International Airport" ;
+    fd:connectedTo fdr:airport-OMDB,
+        fdr:airport-OMSJ ;
+    fd:hasRunway fdr:runway-OPMT-18-36 ;
+    fd:iataCode "MUX" ;
+    fd:icaoCode "OPMT" ;
+    fd:isOperational true ;
+    fd:latitude 30.2032 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 71.4191 .
+
+fdr:airport-VTBS a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Suvarnabhumi Airport" ;
+    fd:connectedTo fdr:airport-WMKK,
+        fdr:airport-WSSS,
+        fdr:airport-ZBAA ;
+    fd:hasRunway fdr:runway-VTBS-01L-19R,
+        fdr:runway-VTBS-01R-19L ;
+    fd:iataCode "BKK" ;
+    fd:icaoCode "VTBS" ;
+    fd:isOperational true ;
+    fd:latitude 13.69 ;
+    fd:locatedIn fdr:country-TH ;
+    fd:longitude 100.7501 .
+
+fdr:airport-WMKK a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Kuala Lumpur International Airport" ;
+    fd:connectedTo fdr:airport-ZBAA ;
+    fd:hasRunway fdr:runway-WMKK-14L-32R,
+        fdr:runway-WMKK-14R-32L ;
+    fd:iataCode "KUL" ;
+    fd:icaoCode "WMKK" ;
+    fd:isOperational true ;
+    fd:latitude 2.7456 ;
+    fd:locatedIn fdr:country-MY ;
+    fd:longitude 101.7099 .
+
+fdr:hazard-STORM-1 a fd:WeatherHazard ;
+    rdfs:label "Thunderstorm cell Punjab (fictional)" ;
+    fd:hazardType "Thunderstorm" ;
+    fd:isActive true ;
+    fd:severity 4 .
+
+fdr:scenario-S3 a fd:DispatchScenario ;
+    rdfs:label "Low-fuel diversion: B737-800 over northern Gulf" ;
+    fd:currentLatitude 27.5 ;
+    fd:currentLongitude 50.8 ;
+    fd:forAircraft fdr:aircraft-B737-800 ;
+    fd:remainingRangeKm 1200 .
+
+fdr:airport-WSSS a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Singapore Changi Airport" ;
+    fd:connectedTo fdr:airport-WMKK,
+        fdr:airport-ZBAA ;
+    fd:hasRunway fdr:runway-WSSS-02C-20C,
+        fdr:runway-WSSS-02L-20R ;
+    fd:iataCode "SIN" ;
+    fd:icaoCode "WSSS" ;
+    fd:isOperational true ;
+    fd:latitude 1.3644 ;
+    fd:locatedIn fdr:country-SG ;
+    fd:longitude 103.9915 .
+
+fdr:airport-OPLA a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Allama Iqbal International Airport" ;
+    fd:connectedTo fdr:airport-EGLL,
+        fdr:airport-OEJN,
+        fdr:airport-OERK,
+        fdr:airport-OMAA,
+        fdr:airport-OMDB,
+        fdr:airport-OMSJ,
+        fdr:airport-OPFA,
+        fdr:airport-OPKC,
+        fdr:airport-OPMT,
+        fdr:airport-OTHH ;
+    fd:hasRunway fdr:runway-OPLA-18L-36R,
+        fdr:runway-OPLA-18R-36L ;
+    fd:iataCode "LHE" ;
+    fd:icaoCode "OPLA" ;
+    fd:isOperational true ;
+    fd:latitude 31.5216 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 74.4036 .
+
+fdr:zone-RZ-ALPHA a fd:RestrictedZone ;
+    rdfs:label "Restricted Zone Alpha (fictional naval exercise area)" ;
+    fd:isActive true .
+
+fdr:airport-OEDF a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "King Fahd International Airport" ;
+    fd:hasRunway fdr:runway-OEDF-16L-34R,
+        fdr:runway-OEDF-16R-34L ;
+    fd:iataCode "DMM" ;
+    fd:icaoCode "OEDF" ;
+    fd:isOperational true ;
+    fd:latitude 26.4712 ;
+    fd:locatedIn fdr:country-SA ;
+    fd:longitude 49.7979 .
+
+fdr:airport-OEJN a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "King Abdulaziz International Airport" ;
+    fd:connectedTo fdr:airport-LTFM ;
+    fd:hasRunway fdr:runway-OEJN-16L-34R,
+        fdr:runway-OEJN-16R-34L ;
+    fd:iataCode "JED" ;
+    fd:icaoCode "OEJN" ;
+    fd:isOperational true ;
+    fd:latitude 21.6796 ;
+    fd:locatedIn fdr:country-SA ;
+    fd:longitude 39.1565 .
+
+fdr:airport-VIDP a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Indira Gandhi International Airport" ;
+    fd:connectedTo fdr:airport-EDDF,
+        fdr:airport-EGLL,
+        fdr:airport-OAKB,
+        fdr:airport-OMAA,
+        fdr:airport-OMDB,
+        fdr:airport-OTHH,
+        fdr:airport-VAAH,
+        fdr:airport-VABB,
+        fdr:airport-VCBI,
+        fdr:airport-VGHS,
+        fdr:airport-VIAR,
+        fdr:airport-VIJP,
+        fdr:airport-VTBS,
+        fdr:airport-WSSS ;
+    fd:hasRunway fdr:runway-VIDP-09-27,
+        fdr:runway-VIDP-10-28,
+        fdr:runway-VIDP-11-29 ;
+    fd:iataCode "DEL" ;
+    fd:icaoCode "VIDP" ;
+    fd:isOperational true ;
+    fd:latitude 28.5562 ;
+    fd:locatedIn fdr:country-IN ;
+    fd:longitude 77.1 .
+
+fdr:airport-OKBK a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Kuwait International Airport" ;
+    fd:connectedTo fdr:airport-LTFM,
+        fdr:airport-OEDF,
+        fdr:airport-OERK ;
+    fd:hasRunway fdr:runway-OKBK-15L-33R,
+        fdr:runway-OKBK-15R-33L ;
+    fd:iataCode "KWI" ;
+    fd:icaoCode "OKBK" ;
+    fd:isOperational true ;
+    fd:latitude 29.2266 ;
+    fd:locatedIn fdr:country-KW ;
+    fd:longitude 47.9689 .
+
+fdr:zone-RZ-CHARLIE a fd:RestrictedZone ;
+    rdfs:label "Restricted Zone Charlie (fictional, currently inactive)" ;
+    fd:isActive false .
+
+fdr:airport-OMSJ a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Sharjah International Airport" ;
+    fd:hasRunway fdr:runway-OMSJ-12-30 ;
+    fd:iataCode "SHJ" ;
+    fd:icaoCode "OMSJ" ;
+    fd:isOperational true ;
+    fd:latitude 25.3286 ;
+    fd:locatedIn fdr:country-AE ;
+    fd:longitude 55.5172 .
+
+fdr:airport-EGLL a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "London Heathrow Airport" ;
+    fd:connectedTo fdr:airport-EDDF,
+        fdr:airport-LFPG ;
+    fd:hasRunway fdr:runway-EGLL-09L-27R,
+        fdr:runway-EGLL-09R-27L ;
+    fd:iataCode "LHR" ;
+    fd:icaoCode "EGLL" ;
+    fd:isOperational true ;
+    fd:latitude 51.47 ;
+    fd:locatedIn fdr:country-GB ;
+    fd:longitude -0.4543 .
+
+fdr:airport-OERK a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "King Khalid International Airport" ;
+    fd:connectedTo fdr:airport-OEDF,
+        fdr:airport-OEJN ;
+    fd:hasRunway fdr:runway-OERK-15L-33R,
+        fdr:runway-OERK-15R-33L ;
+    fd:iataCode "RUH" ;
+    fd:icaoCode "OERK" ;
+    fd:isOperational true ;
+    fd:latitude 24.9576 ;
+    fd:locatedIn fdr:country-SA ;
+    fd:longitude 46.6988 .
+
+fdr:airport-OMAA a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Zayed International Airport" ;
+    fd:connectedTo fdr:airport-EGLL,
+        fdr:airport-OERK,
+        fdr:airport-OOMS,
+        fdr:airport-OTHH ;
+    fd:hasRunway fdr:runway-OMAA-13L-31R,
+        fdr:runway-OMAA-13R-31L ;
+    fd:iataCode "AUH" ;
+    fd:icaoCode "OMAA" ;
+    fd:isOperational true ;
+    fd:latitude 24.433 ;
+    fd:locatedIn fdr:country-AE ;
+    fd:longitude 54.6511 .
+
+fdr:airport-LTFM a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Istanbul Airport" ;
+    fd:connectedTo fdr:airport-EDDF,
+        fdr:airport-EGLL,
+        fdr:airport-LFPG ;
+    fd:hasRunway fdr:runway-LTFM-16L-34R,
+        fdr:runway-LTFM-17R-35L ;
+    fd:iataCode "IST" ;
+    fd:icaoCode "LTFM" ;
+    fd:isOperational true ;
+    fd:latitude 41.2753 ;
+    fd:locatedIn fdr:country-TR ;
+    fd:longitude 28.7519 .
+
+fdr:airport-OPKC a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Jinnah International Airport" ;
+    fd:connectedTo fdr:airport-EGLL,
+        fdr:airport-LTFM,
+        fdr:airport-OBBI,
+        fdr:airport-OEDF,
+        fdr:airport-OEJN,
+        fdr:airport-OERK,
+        fdr:airport-OKBK,
+        fdr:airport-OMAA,
+        fdr:airport-OMDB,
+        fdr:airport-OMSJ,
+        fdr:airport-OOMS,
+        fdr:airport-OPFA,
+        fdr:airport-OPMT,
+        fdr:airport-OPPS,
+        fdr:airport-OPQT,
+        fdr:airport-OTHH ;
+    fd:hasRunway fdr:runway-OPKC-07L-25R,
+        fdr:runway-OPKC-07R-25L ;
+    fd:iataCode "KHI" ;
+    fd:icaoCode "OPKC" ;
+    fd:isOperational true ;
+    fd:latitude 24.9065 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 67.1608 .
+
+fdr:airport-OPIS a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Islamabad International Airport" ;
+    fd:connectedTo fdr:airport-EGLL,
+        fdr:airport-LTFM,
+        fdr:airport-OAKB,
+        fdr:airport-OEJN,
+        fdr:airport-OERK,
+        fdr:airport-OMAA,
+        fdr:airport-OMDB,
+        fdr:airport-OMSJ,
+        fdr:airport-OOMS,
+        fdr:airport-OPCH,
+        fdr:airport-OPFA,
+        fdr:airport-OPGT,
+        fdr:airport-OPKC,
+        fdr:airport-OPLA,
+        fdr:airport-OPMT,
+        fdr:airport-OPPS,
+        fdr:airport-OPQT,
+        fdr:airport-OPSD,
+        fdr:airport-OTHH,
+        fdr:airport-UTTT,
+        fdr:airport-VTBS,
+        fdr:airport-WMKK,
+        fdr:airport-ZBAA ;
+    fd:hasRunway fdr:runway-OPIS-15-33 ;
+    fd:iataCode "ISB" ;
+    fd:icaoCode "OPIS" ;
+    fd:isOperational true ;
+    fd:latitude 33.5607 ;
+    fd:locatedIn fdr:country-PK ;
+    fd:longitude 72.8516 .
+
+fdr:scenario-S1 a fd:DispatchScenario ;
+    rdfs:label "Engine-out diversion: A380 over Arabian Sea" ;
+    fd:currentLatitude 25.0 ;
+    fd:currentLongitude 64.0 ;
+    fd:forAircraft fdr:aircraft-A380-800 ;
+    fd:remainingRangeKm 1500 .
+
+fdr:scenario-S5 a fd:DispatchScenario ;
+    rdfs:label "Long-haul diversion: B787-9 over western Afghanistan" ;
+    fd:currentLatitude 34.5 ;
+    fd:currentLongitude 63.0 ;
+    fd:forAircraft fdr:aircraft-B787-9 ;
+    fd:remainingRangeKm 2500 .
+
+fd:InternationalAirport a owl:Class ;
+    rdfs:label "International airport" ;
+    rdfs:subClassOf fd:Airport .
+
+fdr:airport-OTHH a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Hamad International Airport" ;
+    fd:connectedTo fdr:airport-EDDF,
+        fdr:airport-EGLL,
+        fdr:airport-LFPG,
+        fdr:airport-LTFM,
+        fdr:airport-OBBI,
+        fdr:airport-OEDF,
+        fdr:airport-OEJN,
+        fdr:airport-OERK,
+        fdr:airport-OKBK,
+        fdr:airport-OOMS,
+        fdr:airport-VTBS,
+        fdr:airport-WMKK,
+        fdr:airport-WSSS ;
+    fd:hasRunway fdr:runway-OTHH-16L-34R,
+        fdr:runway-OTHH-16R-34L ;
+    fd:iataCode "DOH" ;
+    fd:icaoCode "OTHH" ;
+    fd:isOperational true ;
+    fd:latitude 25.2731 ;
+    fd:locatedIn fdr:country-QA ;
+    fd:longitude 51.6081 .
+
+fdr:airport-OMDB a fd:Airport,
+        fd:InternationalAirport ;
+    rdfs:label "Dubai International Airport" ;
+    fd:connectedTo fdr:airport-EDDF,
+        fdr:airport-EGLL,
+        fdr:airport-LFPG,
+        fdr:airport-LTFM,
+        fdr:airport-OBBI,
+        fdr:airport-OEDF,
+        fdr:airport-OEJN,
+        fdr:airport-OERK,
+        fdr:airport-OKBK,
+        fdr:airport-OMAA,
+        fdr:airport-OMSJ,
+        fdr:airport-OOMS,
+        fdr:airport-OTHH,
+        fdr:airport-VCBI,
+        fdr:airport-VGHS,
+        fdr:airport-VTBS,
+        fdr:airport-WMKK,
+        fdr:airport-WSSS,
+        fdr:airport-ZBAA ;
+    fd:hasRunway fdr:runway-OMDB-12L-30R,
+        fdr:runway-OMDB-12R-30L ;
+    fd:iataCode "DXB" ;
+    fd:icaoCode "OMDB" ;
+    fd:isOperational true ;
+    fd:latitude 25.2528 ;
+    fd:locatedIn fdr:country-AE ;
+    fd:longitude 55.3644 .
+
+fd:Airport a owl:Class ;
+    rdfs:label "Airport" ;
+    rdfs:comment "A civil aerodrome that can be the endpoint of a route segment." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fd:hasRunway ;
+            owl:someValuesFrom fd:Runway ],
+        [ a owl:Restriction ;
+            owl:onProperty fd:locatedIn ;
+            owl:someValuesFrom fd:Country ] ;
+    owl:disjointWith fd:AircraftType,
+        fd:AirspaceZone,
+        fd:Country,
+        fd:RouteSegment,
+        fd:Runway,
+        fd:WeatherHazard .
+
+fd:Runway a owl:Class ;
+    rdfs:label "Runway" .
+
+fd:PositionDistance a owl:Class ;
+    rdfs:label "Position-to-airport distance" ;
+    rdfs:comment "Reified precomputed great-circle distance from a scenario position to an airport." .
+
+fd:RouteSegment a owl:Class ;
+    rdfs:label "Route segment" ;
+    rdfs:comment "An undirected leg between two airports (stored once with a nominal from/to)." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty fd:connectsFrom ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty fd:connectsTo ] ;
+    owl:disjointWith fd:AirspaceZone,
+        fd:WeatherHazard .
+

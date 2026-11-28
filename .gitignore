@@ -11,4 +11,5 @@ Thumbs.db
 *.tmp
 ~$*
 .cache/source_audit/
+outputs/
 
