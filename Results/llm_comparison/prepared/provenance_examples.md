@@ -39,4 +39,3 @@ For a diversion scenario (A380, 1,500 km remaining), which airports are valid di
       - explicit : ["https://krr.example.org/fd/data/runway-OPKC-07L-25R", "https://krr.example.org/fd/ontology#runwayLengthM", {"value": "3400", "datatype": "http://www.w3.org/2001/XMLSchema#integer"}]
     - explicit : ["https://krr.example.org/fd/data/aircraft-A380-800", "https://krr.example.org/fd/ontology#minRunwayM", {"value": "3000", "datatype": "http://www.w3.org/2001/XMLSchema#integer"}]
   - explicit : ["https://krr.example.org/fd/data/airport-OPKC", "https://krr.example.org/fd/ontology#isOperational", {"value": "true", "datatype": "http://www.w3.org/2001/XMLSchema#boolean"}]
-

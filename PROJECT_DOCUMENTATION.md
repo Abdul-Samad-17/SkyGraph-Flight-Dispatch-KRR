@@ -1,4 +1,6 @@
 # SkyGraph: Dynamic Flight Dispatch & Weather Routing Knowledge System
+
+> Historical Iteration 1 handbook. For the revised implementation, use [README](README.md), [source audit](REVIEW_AND_REQUIREMENTS.md), [progress](ITERATION_2_PROGRESS.md) and [current report](Report/ITERATION_2_IMPLEMENTATION.md). Its old embedding scores, q09 row count, PositionDistance count, assertions of GraphDB verification and description of displayed SPARQL are superseded by executable evidence in Results/.
 ## Master Project Documentation & Developer Handbook
 
 **Course:** AI-3001 Knowledge Representation & Reasoning (Fall 2026)  

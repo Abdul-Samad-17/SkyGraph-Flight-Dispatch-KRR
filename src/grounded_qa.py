@@ -197,7 +197,7 @@ def run_comparison(live=False, output=None, client=None, verbose=True):
         return [line] + [text for p in proof.get("premises", []) for text in describe(p, level + 1)]
     for example in examples:
         proof_lines += ["## " + example["cq"], "", example["question"], "", *describe(example["proof"]), ""]
-    (output / "provenance_examples.md").write_text("\n".join(proof_lines) + "\n", encoding="utf-8")
+    (output / "provenance_examples.md").write_text("\n".join(proof_lines).rstrip() + "\n", encoding="utf-8")
     return result
 
 

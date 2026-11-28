@@ -10,7 +10,7 @@
 
 ## Why curated?
 The environment that generated this project had no internet access, so the raw datasets could not be downloaded. Every number is plausible and internally consistent, and the whole pipeline is data-driven:
-edit the CSVs (or `src/make_dataset.py`), run `python src/run_everything.py`, and every file, query result, figure and report regenerates.
+edit the CSVs and run `python src/run_everything.py` to rebuild and verify the current data. Add `--visuals` to regenerate maps. The Iteration 2 Markdown report is refreshed; submitted Word/PDF reports are historical and preserved. `src/make_dataset.py` is a legacy reset tool and overwrites CSV edits with its constants.
 
 ## Verify before submitting (15 minutes)
 1. Download `airports.csv` and `runways.csv` from OurAirports; for each of the 38 airports compare latitude, longitude and the longest runway (`length_ft x 0.3048`). Correct `Dataset/airports.csv` / `make_dataset.py` where they differ.
