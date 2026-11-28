@@ -3,32 +3,46 @@ Used to cross-validate the reasoner output and to produce the expected SPARQL re
 import os, sys, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geometry import haversine_km, segment_crosses_polygon
-import make_dataset as md
+from data_access import rows, polygon, DATA
 
 HUB_MIN_DEGREE = 14
 
 
-def compute():
-    A = {a[0]: a for a in md.AIRPORTS}
-    IA = {a[1]: a for a in md.AIRPORTS}
-    AC = {a[0]: a for a in md.AIRCRAFT}
-    longest = {a[0]: max(l for _, l in a[9]) for a in md.AIRPORTS}
+def compute(directory=DATA):
+    # Preserve the independent verifier's tuple format, sourcing actual CSV files.
+    runways = rows("runways.csv", directory)
+    airports = [(a["icao"], a["iata"], a["name"], a["city"], a["country_code"],
+                 float(a["latitude"]), float(a["longitude"]), a["operational"] == "true", a["category"],
+                 [(r["designator"], int(r["length_m"])) for r in runways if r["airport_icao"] == a["icao"]])
+                for a in rows("airports.csv", directory)]
+    aircraft = [(a["id"], a["label"], a["icao_type"], a["class"], int(a["range_km"]),
+                 int(a["min_runway_m"]), int(a["cruise_kmh"])) for a in rows("aircraft.csv", directory)]
+    zones = [(z["id"], z["label"], z["class"], z["active"] == "true", polygon(z["polygon_lonlat"]))
+             for z in rows("zones.csv", directory)]
+    hazards = [(h["id"], h["label"], h["hazard_type"], int(h["severity"]), h["active"] == "true",
+                polygon(h["polygon_lonlat"])) for h in rows("hazards.csv", directory)]
+    scenarios = [(s["id"], s["label"], s["aircraft_id"], float(s["remaining_range_km"]),
+                  float(s["current_lat"]), float(s["current_lon"])) for s in rows("scenarios.csv", directory)]
+    A = {a[0]: a for a in airports}
+    IA = {a[1]: a for a in airports}
+    AC = {a[0]: a for a in aircraft}
+    longest = {a[0]: max(l for _, l in a[9]) for a in airports}
     suitable = {(i, ac) for i in A for ac in AC if longest[i] >= AC[ac][5]}
     segs = []
-    for p in md.SEGMENT_PAIRS:
-        x, y = (IA[v][0] for v in p.split("-"))
+    for p in rows("segments.csv", directory):
+        x, y = p["from_icao"], p["to_icao"]
         segs.append((x, y))
     dist = {s: round(haversine_km(A[s[0]][5], A[s[0]][6], A[s[1]][5], A[s[1]][6]), 1) for s in segs}
-    zinfo = {z[0]: z for z in md.ZONES}
-    hinfo = {h[0]: h for h in md.HAZARDS}
+    zinfo = {z[0]: z for z in zones}
+    hinfo = {h[0]: h for h in hazards}
     blocked = {}
     for s in segs:
         p1 = (A[s[0]][6], A[s[0]][5]); p2 = (A[s[1]][6], A[s[1]][5])
         by = []
-        for z in md.ZONES:
+        for z in zones:
             if segment_crosses_polygon(p1, p2, z[4]) and z[2] in ("RestrictedZone", "ProhibitedZone") and z[3]:
                 by.append(z[0])
-        for h in md.HAZARDS:
+        for h in hazards:
             if segment_crosses_polygon(p1, p2, h[5]) and h[4] and h[3] >= 3:
                 by.append(h[0])
         if by:
@@ -38,7 +52,7 @@ def compute():
                 if s not in blocked and (s, ac) not in exceeds
                 and all((e, ac) in suitable and A[e][7] for e in s)}
     div = {}
-    for sc in md.SCENARIOS:
+    for sc in scenarios:
         sid, _, acid, rem, lat, lon = sc
         div[sid] = sorted(
             [(round(haversine_km(lat, lon, A[i][5], A[i][6]), 1), i) for i in A

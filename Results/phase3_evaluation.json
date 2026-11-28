@@ -156,51 +156,51 @@
  "llm_only": [
   {
    "id": "E1",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E2",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E3",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E4",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E5",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E6",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E7",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E8",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E9",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E10",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E11",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   },
   {
    "id": "E12",
-   "status": "NOT RUN (set ANTHROPIC_API_KEY to run the LLM-only baseline)"
+   "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"
   }
  ]
 }

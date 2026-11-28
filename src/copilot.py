@@ -142,7 +142,7 @@ class Copilot:
             return intent
         if re.search(r"\bhub", low):
             intent.update(type="hubs"); return intent
-        if re.search(r"\b(suitable|can land|can handle|handle|accommodate|runway)\b", low) and ac:
+        if re.search(r"\b(suitable|can land|can handle|handle|accommodate|runway)\b", low):
             intent.update(type="suitable"); return intent
         if re.search(r"\b(hazards?|storms?|weather|restricted|closures?|closed|zones?)\b", low):
             intent.update(type="hazards"); return intent
@@ -181,7 +181,8 @@ class Copilot:
         kg = self.kg
         it = self.parse(text)
         ty = it["type"]
-        out = {"question": text, "intent": ty, "evidence": [], "approved_routes": [], "warnings": [], "data": {}}
+        out = {"question": text, "intent": ty, "evidence": [], "approved_routes": [], "warnings": [], "data": {},
+               "retrieval_method": "indexed RDF graph traversal; displayed SPARQL is an equivalent template, not an executed query"}
         if ty == "help":
             out["answer"] = ("I can: (1) find a feasible route, e.g. 'Find an alternate route from Karachi to Dubai for a B737-800 avoiding the Restricted Zone Alpha'; "
                              "(2) list diversion candidates, e.g. 'Diversion candidates for scenario S1'; (3) explain, e.g. 'Why can't an A380 fly Karachi to Dubai direct?'; "
@@ -227,7 +228,7 @@ class Copilot:
                         kg.code(a), kg.code(b), kg.seg_dist(s), kg.name(ac))
                     ev.append("%s fd:isFeasibleFor %s [inferred: R4]" % (kg.name(s), kg.name(ac)))
                     out["approved_routes"].append([kg.code(a), kg.code(b)])
-            out["data"] = {"segment": None if s is None else kg.name(s)}
+            out["data"] = {"segment": None if s is None else kg.name(s), "result": {"aircraft": ac}}
         elif ty == "diversion":
             sc = kg.scenario(it["scenario"])
             if sc is None:
@@ -244,6 +245,10 @@ class Copilot:
                 for c, _, d, L in rows[:6]:
                     ev.append("%s fd:hasDiversionCandidate %s - %.0f km, longest runway %d m [inferred: R5]" % (sc["id"], c, d, L))
         elif ty == "diversion_adhoc":
+            if not (-90 <= it["lat"] <= 90 and -180 <= it["lon"] <= 180 and it["remaining"] > 0):
+                out.update(answer="Provide valid latitude (-90 to 90), longitude (-180 to 180), and positive remaining range.",
+                           sparql="", validation={"valid": True, "problems": []})
+                return out
             rows, rej = kg.diversions(it["aircraft"], it["lat"], it["lon"], it["remaining"])
             out["data"] = {"candidates": [(c, d) for c, _, d, _ in rows]}
             if rows:
@@ -324,17 +329,23 @@ class Copilot:
     def _finalise(self, base, out, use_llm):
         """Verbalise (LLM optional) then re-validate against the graph; fall back to the KG draft on any violation."""
         ans, src = base, "knowledge-graph verbaliser (no LLM)"
+        if use_llm and not llm.available():
+            out["warnings"].append("LLM not configured (ANTHROPIC_API_KEY and LLM_MODEL required); this is a KG-only answer.")
         if use_llm and llm.available():
             sysmsg = ("You are a flight-dispatch assistant for an academic prototype. Rewrite the DRAFT as a short, clear answer for a dispatcher. "
                       "Use ONLY airports, routes and numbers that appear in the DRAFT or EVIDENCE. Never invent or alter routes, distances or reasons. "
                       "Keep every route exactly as given.")
             prompt = "QUESTION: %s\n\nDRAFT:\n%s\n\nEVIDENCE:\n%s" % (out["question"], base, "\n".join(out["evidence"]))
-            cand = llm.ask(sysmsg, prompt)
+            call = llm.ask_result(sysmsg, prompt, max_tokens=1600)
+            out["llm_call"] = {k: v for k, v in call.items() if k != "text"}
+            cand = call.get("text")
             if cand:
                 v = self.validate_text(cand, out, base)
                 if v["valid"]:
                     return cand, "LLM verbalisation (validated against the KG)", v
                 out["warnings"].append("LLM answer rejected by the re-validation guard: " + "; ".join(v["problems"]) + " - showing the KG-derived answer instead.")
+            else:
+                out["warnings"].append("LLM call failed (%s); showing the KG-derived answer." % call["status"])
         return ans, src, self.validate_text(ans, out, base)
 
     NEG = re.compile(r"\b(not|cannot|can't|blocked|infeasible|rejected|exceeds|no |never|unsafe|avoid|violat|prohibit)", re.I)
@@ -350,14 +361,15 @@ class Copilot:
         for c in set(re.findall(r"\b[A-Z]{3,4}\b", text)):
             if c in known and c not in allowed_codes:
                 problems.append("airport %s is not supported by the retrieved evidence" % c)
-        ac = None
-        m = re.search(r"aircraft_uri", "")
-        for sent in re.split(r"(?<=[.!?])\s+|\n", text):
-            if self.NEG.search(sent):
+        for sent in re.split(r"(?<=[.!?])\s+|\n|;|\bbut\b|\bhowever\b", text):
+            # Negation elsewhere in a sentence must not exempt an affirmative route.
+            if sent.strip() and sent.strip() in draft and self.NEG.search(sent):
                 continue
             for seq in re.findall(r"\b[A-Z]{3}(?:\s*(?:->|→|–|—|-|to)\s*[A-Z]{3})+\b", sent):
                 codes = re.findall(r"[A-Z]{3}", seq)
-                codes = [c for c in codes if c in kg.airports]
+                if any(c not in kg.airports for c in codes):
+                    problems.append("route contains an unknown airport: " + "-".join(codes))
+                    continue
                 if len(codes) < 2:
                     continue
                 if codes in out["approved_routes"]:
@@ -390,7 +402,7 @@ def render(out, show_sparql=True):
         lines.append("WARNING: " + w)
     lines.append("VALIDATION: " + ("passed" if out["validation"]["valid"] else "FAILED: " + "; ".join(out["validation"]["problems"])))
     if show_sparql and out.get("sparql"):
-        lines += ["", "SPARQL used for retrieval:", out["sparql"]]
+        lines += ["", "Equivalent SPARQL template (CLI uses indexed graph traversal):", out["sparql"]]
     return "\n".join(lines)
 
 

@@ -134,7 +134,10 @@ def main():
     cp = Copilot(); x = ic.compute()
     rows = evaluate(cp, x)
     guard = guard_tests(cp)
-    base = llm_only_baseline(cp, x)
+    # This suite measures the deterministic dispatcher only. The actual paired
+    # ten-CQ LLM experiment lives in grounded_qa.py and is explicitly invoked.
+    base = [{"id": qid, "status": "NOT RUN (use grounded_qa.py --compare --live for the paired ten-CQ experiment)"}
+            for qid, _, _ in QUESTIONS]
     p = sum(r["pass"] for r in rows)
     out = {"kg_grounded": rows, "kg_grounded_pass": "%d/%d" % (p, len(rows)), "guard_tests": guard, "llm_only": base}
     with open(os.path.join(RES, "phase3_evaluation.json"), "w") as f:
@@ -142,14 +145,14 @@ def main():
     md = ["# Phase 3 evaluation", "", "## KG-grounded copilot vs independently computed gold answers", "",
           "| ID | Question | Result | Detail |", "|---|---|---|---|"]
     for r in rows:
-        md.append("| %s | %s | %s | %s |" % (r["id"], r["question"], "PASS" if r["pass"] else "FAIL", r["detail"]))
+        md.append("| %s | %s | %s | %s |" % (r["id"], r["question"], "PASS" if r["pass"] else "FAIL", r["detail"].replace("|", "\\|")))
     md += ["", "**%d / %d correct.** Gold answers come from `src/independent_check.py` (recomputed from the CSV data with no RDF/rules involved).  " % (p, len(rows)), "",
            "## Re-validation guard against hallucinated answers (simulated LLM outputs)", "", "| Case | Should be accepted | Validator accepted | Correct | Problems found |", "|---|---|---|---|---|"]
     for g_ in guard:
         md.append("| %s | %s | %s | %s | %s |" % (g_["case"], g_["expected_valid"], g_["validator_valid"], "yes" if g_["ok"] else "NO", "; ".join(g_["problems"]) or "-"))
     md += ["", "## LLM-only baseline (no KG)", ""]
     if base and base[0]["status"].startswith("NOT RUN"):
-        md.append("Not run in this build (no API key available offline). Run `ANTHROPIC_API_KEY=... python src/evaluate.py` to fill this section: each LLM-only route is audited against the KG and violations are listed.")
+        md.append("This is the deterministic KG dispatcher evaluation, not an LLM experiment. Run `python src/grounded_qa.py --compare --live` with ANTHROPIC_API_KEY and LLM_MODEL configured for the actual paired ten-CQ comparison. Results are stored separately in Results/llm_comparison/.")
     else:
         md += ["| ID | Status | KG violations in the LLM-only answer |", "|---|---|---|"]
         for r in base:

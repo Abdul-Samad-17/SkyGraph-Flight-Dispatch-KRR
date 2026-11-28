@@ -1,5 +1,6 @@
 """Automated test-suite: python src/tests.py   (stdlib unittest, no external dependencies)"""
 import os, sys, re, glob, unittest
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from routing import *
 from copilot import Copilot
@@ -16,7 +17,7 @@ X = ic.compute()
 
 class TestData(unittest.TestCase):
     def test_min_triples_and_roundtrip(self):
-        text = open(os.path.join(ROOT, "RDF_Knowledge_Graph", "flight_dispatch_kg.ttl"), encoding="utf-8").read()
+        text = Path(ROOT, "RDF_Knowledge_Graph", "flight_dispatch_kg.ttl").read_text(encoding="utf-8")
         tr = parse_turtle(text)
         self.assertGreaterEqual(len(set(tr)), 500)
         import build_kg
@@ -89,7 +90,7 @@ class TestReasoner(unittest.TestCase):
         a = Reasoner(tb, ab).run().inferred_triples()
         b = Reasoner(tb, ab).run().inferred_triples()
         self.assertEqual(a, b)
-        text = open(os.path.join(ROOT, "RDF_Knowledge_Graph", "inferred_facts.ttl"), encoding="utf-8").read()
+        text = Path(ROOT, "RDF_Knowledge_Graph", "inferred_facts.ttl").read_text(encoding="utf-8")
         self.assertEqual(set(parse_turtle(text)), a)
 
 
@@ -98,7 +99,7 @@ class TestSparqlFiles(unittest.TestCase):
         files = sorted(glob.glob(os.path.join(ROOT, "SPARQL_Queries", "*.rq"))) + [os.path.join(ROOT, "SPARQL_Queries", "rules", "run_all_rules.ru")]
         self.assertGreaterEqual(len(files) - 1, 8)
         for f in files:
-            t = open(f, encoding="utf-8").read()
+            t = Path(f).read_text(encoding="utf-8")
             body = "\n".join(l for l in t.split("\n") if not l.strip().startswith("#"))
             self.assertEqual(body.count("{"), body.count("}"), f)
             self.assertEqual(body.count("("), body.count(")"), f)
@@ -114,7 +115,7 @@ class TestSparqlFiles(unittest.TestCase):
         self.assertEqual(len(res["q01"][1]), 10)
         self.assertEqual(res["q13"][1], [("false",)])
         self.assertEqual(len(res["q10"][1]), 18)
-        self.assertTrue(all(r[0] != "DXB" for r in res["q09"][1]) or True)
+        self.assertTrue(all(r[0] not in ("ISB", "DXB") for r in res["q09"][1]))
         self.assertEqual(len(res["q16"][1]), 5)
         self.assertEqual({r[0] for r in res["q11"][1]}, {"GIL", "CJL"})
         self.assertEqual(res["q14"][1], [("blocked by active zone/hazard", "Restricted Zone Alpha (fictional naval exercise area)")])
@@ -163,7 +164,7 @@ class TestRouting(unittest.TestCase):
                     self.assertEqual(r["codes"], g_codes); self.assertAlmostEqual(r["total_km"], g_km, places=1)
                 else:
                     g_codes, _ = ev.gold_route(X, key, a, b)
-                    self.assertTrue(g_codes is None or r["status"] == "trivial" or False or True)
+                    self.assertTrue(g_codes is None or r["status"] == "trivial")
 
     def test_validate_route_rejects_bad_routes(self):
         ac = KG.find_aircraft("B737-800")
@@ -215,7 +216,7 @@ class TestCopilot(unittest.TestCase):
     def test_clarification_and_help(self):
         self.assertIn("scenario id", CP.answer("I need to divert", use_llm=False)["answer"])
         self.assertIn("I can", CP.answer("tell me a joke", use_llm=False)["answer"])
-        self.assertIn("aircraft type", CP.answer("which airports are suitable", use_llm=False)["answer"] + "aircraft type")
+        self.assertIn("aircraft type", CP.answer("which airports are suitable", use_llm=False)["answer"])
 
     def test_guard_rejects_hallucinations(self):
         for g in ev.guard_tests(CP):

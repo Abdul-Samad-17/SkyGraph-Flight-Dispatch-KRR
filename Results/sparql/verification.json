@@ -1,0 +1,306 @@
+{
+  "rdflib_version": "7.6.0",
+  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
+  "rules_idempotent": true,
+  "rule_checks": {
+    "longestRunwayM": true,
+    "isSuitableFor": true,
+    "blockedBy": true,
+    "exceedsRangeOf": true,
+    "isFeasibleFor": true,
+    "hasDiversionCandidate": true,
+    "HubAirport": true,
+    "BlockedSegment": true
+  },
+  "queries": [
+    {
+      "query": "q01_airports_in_pakistan.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 10,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 10,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q02_long_runways_filter.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 37,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 37,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q03_active_hazards_optional.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 32,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 32,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q04_neighbours_union.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 23,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 23,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q05_airports_per_country_aggregation.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 21,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 21,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q06_blocked_segments_per_cause.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 5,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 5,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q07_countries_behind_hazard_multihop.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 14,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 14,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q08_reachability_property_path.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 37,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 37,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q09_two_leg_feasible_routes.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 12,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 12,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q10_diversion_candidates_s1.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 18,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 18,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q11_atr_only_airports.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 2,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 2,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q12_suitable_airports_per_aircraft.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 6,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 6,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q13_ask_direct_feasibility.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 1,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 1,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q14_explain_blocked_segment.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 1,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 1,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q15_two_hop_suitable_airports.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 32,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 32,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "query": "q16_hub_airports.rq",
+      "engines": {
+        "python_materialisation": {
+          "pass": true,
+          "rows": 5,
+          "missing": [],
+          "unexpected": []
+        },
+        "owlrl_sparql_rules": {
+          "pass": true,
+          "rows": 5,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

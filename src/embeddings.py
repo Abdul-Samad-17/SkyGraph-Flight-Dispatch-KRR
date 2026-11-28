@@ -1,19 +1,18 @@
-"""Phase 2 - Hybrid neuro-symbolic reasoning (Option D): TransE link prediction + symbolic rule filtering.
-
-Task: predict missing airport-airport route links (fd:connectedTo) from the KG, then let the symbolic
-layer (aircraft range, runway suitability, operational status, active zones/hazards) accept or reject every
-suggestion with an explicit reason. Pure numpy; deterministic (fixed seeds).
-"""
-import os, sys, json, random
+"""Leakage-controlled TransE link recovery and symbolic filtering of novel proposals."""
+import argparse
+import hashlib
+import json
+import random
+from collections import Counter
+from pathlib import Path
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from routing import *
+from routing import DispatchKG, F, FDR, TRUE, py, SEVERITY_THRESHOLD
 from geometry import haversine_km, segment_crosses_polygon
-import make_dataset as md
+from data_access import ROOT, fingerprint, polygons
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "..", "Results")
+RES = ROOT / "Results"
 SEED = 7
+RELATIONS = ["connectedTo", "locatedIn", "type", "runwayClass", "operational"]
 
 
 def runway_bucket(m):
@@ -21,216 +20,326 @@ def runway_bucket(m):
 
 
 def build_dataset(kg):
-    """Airport-centric triples (segment reification deliberately excluded to avoid leaking hidden edges)."""
     g = kg.g
-    triples, edges = [], set()
-    for s, _, o in g.triples(None, F("connectedTo"), None):
-        if s != o and F("Airport") in g.types(s) and (o, s) not in edges:
-            edges.add((s, o))
-    # undirected unique edges (each segment stored once)
-    und = sorted({tuple(sorted(e, key=str)) for e in edges}, key=lambda e: (str(e[0]), str(e[1])))
+    edges = sorted({tuple(sorted(kg.seg_endpoints(s))) for s in kg.segments})
     side = []
-    for a in sorted(g.instances(F("Airport")), key=str):
+    for a in sorted(kg.airports.values()):
         side.append((a, "locatedIn", g.value(a, F("locatedIn"))))
-        for t in sorted(g.types(a), key=str):
-            if t in (F("InternationalAirport"), F("RegionalAirport"), F("HubAirport")):
-                side.append((a, "type", t))
+        for kind in ("InternationalAirport", "RegionalAirport"):
+            if F(kind) in g.types(a):
+                side.append((a, "type", F(kind)))
         side.append((a, "runwayClass", FDR + runway_bucket(py(g.value(a, F("longestRunwayM"))))))
         side.append((a, "operational", FDR + ("yes" if TRUE in g.objects(a, F("isOperational")) else "no")))
-    return und, side
+    return edges, side
+
+
+def split_edges(und, kg=None, frac=0.2, seed=SEED):
+    """Hide both orientations together, retaining min(original degree, 2) per node."""
+    if not 0 <= frac < 1:
+        raise ValueError("Holdout fraction must be in [0, 1)")
+    degree = Counter(node for edge in und for node in edge)
+    minimum = {node: min(2, count) for node, count in degree.items()}
+    order = sorted(und)
+    random.Random(seed).shuffle(order)
+    hidden = []
+    for a, b in order:
+        if len(hidden) >= round(frac * len(und)):
+            break
+        if degree[a] > minimum[a] and degree[b] > minimum[b]:
+            hidden.append((a, b))
+            degree[a] -= 1
+            degree[b] -= 1
+    return [edge for edge in sorted(und) if edge not in set(hidden)], sorted(hidden)
 
 
 class TransE:
     def __init__(self, n_ent, n_rel, dim=32, seed=SEED):
+        if min(n_ent, n_rel, dim) < 1:
+            raise ValueError("Entity, relation and dimension counts must be positive")
         rng = np.random.default_rng(seed)
-        b = 6 / np.sqrt(dim)
-        self.E = rng.uniform(-b, b, (n_ent, dim)); self.R = rng.uniform(-b, b, (n_rel, dim))
-        self.R /= np.linalg.norm(self.R, axis=1, keepdims=True)
-        self.dim = dim
+        bound = 6 / np.sqrt(dim)
+        self.E = rng.uniform(-bound, bound, (n_ent, dim))
+        self.E /= np.maximum(np.linalg.norm(self.E, axis=1, keepdims=True), 1)
+        self.R = rng.uniform(-bound, bound, (n_rel, dim))
+        self.R /= np.maximum(np.linalg.norm(self.R, axis=1, keepdims=True), 1e-9)
+        self.dim, self.history = dim, []
 
-    def score(self, h, r, t):          # lower = more plausible
+    def score(self, h, r, t):
         return np.sum((self.E[h] + self.R[r] - self.E[t]) ** 2, axis=-1)
 
+    def link_score(self, a, b):
+        return (self.score(a, 0, b) + self.score(b, 0, a)) / 2
+
+    @staticmethod
+    def negative_choices(triples, neg_pool=None):
+        known = set(map(tuple, triples))
+        heads = {r: sorted({h for h, rel, _ in known if rel == r}) for _, r, _ in known}
+        tails = {r: sorted({t for _, rel, t in known if rel == r}) for _, r, _ in known}
+        if neg_pool is not None:
+            heads[0] = tails[0] = sorted(neg_pool)
+        choices = {}
+        for h, r, t in sorted(known):
+            options = [(v, r, t) for v in heads[r] if (v, r, t) not in known and (r != 0 or v != t)]
+            options += [(h, r, v) for v in tails[r] if (h, r, v) not in known and (r != 0 or v != h)]
+            if options:
+                choices[(h, r, t)] = options
+        return choices
+
     def fit(self, triples, n_ent, epochs=300, lr=0.02, margin=1.0, batch=128, seed=SEED, neg_pool=None):
+        if epochs < 1 or batch < 1 or lr <= 0:
+            raise ValueError("Epochs, batch size and learning rate must be positive")
         rng = np.random.default_rng(seed)
-        T = np.array(triples)
-        pool = np.arange(n_ent) if neg_pool is None else np.array(neg_pool)
-        for ep in range(epochs):
-            self.E /= np.maximum(np.linalg.norm(self.E, axis=1, keepdims=True), 1e-9)
-            idx = rng.permutation(len(T))
-            for i in range(0, len(T), batch):
-                B = T[idx[i:i + batch]]
-                h, r, t = B[:, 0], B[:, 1], B[:, 2]
-                corrupt_head = rng.random(len(B)) < 0.5
-                nh = np.where(corrupt_head, rng.choice(pool, len(B)), h)
-                nt = np.where(corrupt_head, t, rng.choice(pool, len(B)))
+        # Typed corruptions exclude only TRAIN positives. Hidden edges remain unknown.
+        choices = self.negative_choices(triples, neg_pool)
+        train = np.asarray(list(choices), dtype=int)
+        if not len(train):
+            raise ValueError("No valid typed negative corruptions")
+        for epoch in range(epochs):
+            losses, order = [], rng.permutation(len(train))
+            for offset in range(0, len(train), batch):
+                positive = train[order[offset:offset + batch]]
+                negative = np.asarray([choices[tuple(t)][rng.integers(len(choices[tuple(t)]))] for t in positive])
+                h, r, t = positive.T
+                nh, nr, nt = negative.T
                 pos = self.E[h] + self.R[r] - self.E[t]
-                neg = self.E[nh] + self.R[r] - self.E[nt]
-                loss = margin + np.sum(pos ** 2, 1) - np.sum(neg ** 2, 1)
-                m = (loss > 0).astype(float)[:, None]
-                gp, gn = 2 * pos * m, 2 * neg * m
-                np.add.at(self.E, h, -lr * gp); np.add.at(self.E, t, lr * gp)
-                np.add.at(self.R, r, -lr * (gp - gn))
-                np.add.at(self.E, nh, lr * gn); np.add.at(self.E, nt, -lr * gn)
+                neg = self.E[nh] + self.R[nr] - self.E[nt]
+                loss = margin + np.sum(pos ** 2, axis=1) - np.sum(neg ** 2, axis=1)
+                losses.extend(np.maximum(loss, 0).tolist())
+                mask = (loss > 0)[:, None]
+                gp, gn = 2 * pos * mask / len(positive), 2 * neg * mask / len(positive)
+                np.add.at(self.E, h, -lr * gp)
+                np.add.at(self.E, t, lr * gp)
+                np.add.at(self.R, r, -lr * gp)
+                np.add.at(self.E, nh, lr * gn)
+                np.add.at(self.E, nt, -lr * gn)
+                np.add.at(self.R, nr, lr * gn)
+                self.E /= np.maximum(np.linalg.norm(self.E, axis=1, keepdims=True), 1)
+            if epoch == 0 or (epoch + 1) % 25 == 0 or epoch == epochs - 1:
+                self.history.append({"epoch": epoch + 1, "mean_hinge_loss": float(np.mean(losses))})
         return self
 
 
-def split_edges(und, kg, frac=0.2, seed=SEED):
-    """Hold out ~frac of the undirected edges, keeping every airport at degree >= 2 in training."""
-    rng = random.Random(seed)
-    deg = {}
-    for a, b in und:
-        deg[a] = deg.get(a, 0) + 1; deg[b] = deg.get(b, 0) + 1
-    order = list(und); rng.shuffle(order)
-    test, n_test = [], int(round(frac * len(und)))
-    for a, b in order:
-        if len(test) >= n_test:
-            break
-        if deg[a] > 2 and deg[b] > 2:
-            test.append((a, b)); deg[a] -= 1; deg[b] -= 1
-    ts = set(test)
-    train = [e for e in und if e not in ts]
-    return train, test
+def prepare(kg, seed=SEED, side_facts=True):
+    edges, side = build_dataset(kg)
+    remaining, test = split_edges(edges, frac=0.2, seed=seed)
+    train, validation = split_edges(remaining, frac=0.125, seed=seed + 1)
+    if not test or not validation:
+        raise ValueError("Dataset too small for non-empty validation and test splits")
+    airports = sorted(kg.airports.values())
+    entities = sorted(set(airports) | {v for a, _, o in side for v in (a, o)})
+    eid = {e: i for i, e in enumerate(entities)}
+    triples = [(eid[a], 0, eid[b]) for a, b in train] + [(eid[b], 0, eid[a]) for a, b in train]
+    if side_facts:
+        triples += [(eid[a], RELATIONS.index(r), eid[o]) for a, r, o in side]
+    return dict(edges=edges, side=side, train=train, validation=validation, test=test,
+                airports=airports, entities=entities, eid=eid, triples=triples)
 
 
-def run_experiment(kg=None, dim=32, epochs=300, verbose=True):
+def scorers(kg, model, data, seed):
+    eid, airports = data["eid"], data["airports"]
+    neighbors = {a: set() for a in airports}
+    for a, b in data["train"]:
+        neighbors[a].add(b)
+        neighbors[b].add(a)
+    location = {a: (py(kg.g.value(a, F("latitude"))), py(kg.g.value(a, F("longitude")))) for a in airports}
+    def random_score(a, b):
+        key = f"{seed}|{'|'.join(sorted((a, b)))}".encode()
+        return int.from_bytes(hashlib.sha256(key).digest()[:8], "big") / 2**64
+    return {"TransE": lambda a, b: float(model.link_score(eid[a], eid[b])),
+            "Popularity (training degree)": lambda a, b: -len(neighbors[b]),
+            "Geographic nearest": lambda a, b: haversine_km(*location[a], *location[b]),
+            "Common neighbors": lambda a, b: -len(neighbors[a] & neighbors[b]), "Random": random_score}
+
+
+def ranking_metrics(edges, airports, known_edges, scorer):
+    known, ranks = {frozenset(e) for e in known_edges}, []
+    for a, b in edges:
+        for head, target in ((a, b), (b, a)):
+            candidates = [c for c in airports if c != head and (c == target or frozenset((head, c)) not in known)]
+            scores = {c: scorer(head, c) for c in candidates}
+            better = sum(scores[c] < scores[target] - 1e-12 for c in candidates if c != target)
+            ties = sum(abs(scores[c] - scores[target]) <= 1e-12 for c in candidates if c != target)
+            ranks.append(1 + better + ties / 2)
+    if not ranks:
+        return dict(MRR=None, MeanRank=None, queries=0, **{"Hits@1": None, "Hits@3": None, "Hits@10": None})
+    values = np.asarray(ranks)
+    return {"MRR": round(float(np.mean(1 / values)), 6), "Hits@1": float(np.mean(values <= 1)),
+            "Hits@3": float(np.mean(values <= 3)), "Hits@10": float(np.mean(values <= 10)),
+            "MeanRank": float(np.mean(values)), "queries": len(ranks)}
+
+
+def train(kg, data, dim=32, epochs=300, seed=SEED):
+    return TransE(len(data["entities"]), len(RELATIONS), dim, seed).fit(
+        data["triples"], len(data["entities"]), epochs=epochs, seed=seed,
+        neg_pool=[data["eid"][a] for a in data["airports"]])
+
+
+def run_experiment(kg=None, dim=32, epochs=300, verbose=True, seed=SEED):
+    """Compatibility API for a fixed configuration; benchmark() selects on validation."""
     kg = kg or DispatchKG()
-    und, side = build_dataset(kg)
-    train_e, test_e = split_edges(und, kg)
-    ents = sorted({x for e in und for x in e} | {s[0] for s in side} | {s[2] for s in side}, key=str)
-    eid = {e: i for i, e in enumerate(ents)}
-    rels = ["connectedTo", "locatedIn", "type", "runwayClass", "operational"]
-    rid = {r: i for i, r in enumerate(rels)}
-    tri = []
-    for a, b in train_e:
-        tri.append((eid[a], rid["connectedTo"], eid[b])); tri.append((eid[b], rid["connectedTo"], eid[a]))
-    for a, r, o in side:
-        tri.append((eid[a], rid[r], eid[o]))
-    airports = sorted({x for e in und for x in e}, key=str)
-    aid = [eid[a] for a in airports]
-    model = TransE(len(ents), len(rels), dim=dim).fit(tri, len(ents), epochs=epochs, neg_pool=aid)
-    known = {(eid[a], eid[b]) for a, b in train_e} | {(eid[b], eid[a]) for a, b in train_e}
-    allpos = known | {(eid[a], eid[b]) for a, b in test_e} | {(eid[b], eid[a]) for a, b in test_e}
-    train_deg = {}
-    for a, b in train_e:
-        train_deg[eid[a]] = train_deg.get(eid[a], 0) + 1; train_deg[eid[b]] = train_deg.get(eid[b], 0) + 1
-    ll = {eid[a]: (py(kg.g.value(a, F("latitude"))), py(kg.g.value(a, F("longitude")))) for a in airports}
-
-    def rank_of(h, t, scorer):
-        cands = [c for c in aid if c != h and ((h, c) not in allpos or c == t)]
-        sc = {c: scorer(h, c) for c in cands}
-        better = sum(1 for c in cands if c != t and sc[c] < sc[t])
-        ties = sum(1 for c in cands if c != t and sc[c] == sc[t])
-        return better + 1 + ties / 2.0   # average rank for ties
-
-    rng = random.Random(SEED)
-    scorers = {
-        "TransE": lambda h, c: float(model.score(h, rid["connectedTo"], c)),
-        "Popularity (training degree)": lambda h, c: -train_deg.get(c, 0),
-        "Geographic nearest": lambda h, c: haversine_km(*ll[h], *ll[c]),
-        "Random": lambda h, c: rng.random(),
-    }
-    metrics = {}
-    for name, sc in scorers.items():
-        ranks = []
-        for a, b in test_e:
-            ranks.append(rank_of(eid[a], eid[b], sc)); ranks.append(rank_of(eid[b], eid[a], sc))
-        ranks = np.array(ranks)
-        metrics[name] = {"MRR": round(float(np.mean(1.0 / ranks)), 3), "Hits@1": round(float(np.mean(ranks <= 1)), 3),
-                         "Hits@3": round(float(np.mean(ranks <= 3)), 3), "Hits@10": round(float(np.mean(ranks <= 10)), 3),
-                         "MeanRank": round(float(np.mean(ranks)), 2), "queries": int(len(ranks))}
-    info = {"entities": len(ents), "train_edges": len(train_e), "test_edges": len(test_e), "dim": dim, "epochs": epochs, "metrics": metrics}
+    data = prepare(kg, seed)
+    model = train(kg, data, dim, epochs, seed)
+    metrics = {name: ranking_metrics(data["test"], data["airports"], data["edges"], sc)
+               for name, sc in scorers(kg, model, data, seed).items()}
+    info = dict(entities=len(data["entities"]), train_edges=len(data["train"]),
+                validation_edges=len(data["validation"]), test_edges=len(data["test"]),
+                dim=dim, epochs=epochs, seed=seed, metrics=metrics, loss=model.history)
     if verbose:
-        print(json.dumps(info, indent=1))
-    return kg, model, eid, ents, airports, train_e, test_e, info
-
-
-# ---------------------------------------------------------------- hybrid layer
-_POLY = None
-
-
-def _polygons():
-    global _POLY
-    if _POLY is None:
-        _POLY = {}
-        for z in md.ZONES:
-            _POLY[FDR + "zone-" + z[0]] = z[4]
-        for h in md.HAZARDS:
-            _POLY[FDR + "hazard-" + h[0]] = h[5]
-    return _POLY
+        print(json.dumps(info, indent=2))
+    return kg, model, data["eid"], data["entities"], data["airports"], data["train"], data["test"], info
 
 
 def symbolic_check(kg, a, b, ac):
-    """Would a NEW direct leg a-b be feasible for aircraft ac? Returns list of rejection reasons ([] = accept)."""
-    g = kg.g
-    why = []
-    d = haversine_km(py(g.value(a, F("latitude"))), py(g.value(a, F("longitude"))), py(g.value(b, F("latitude"))), py(g.value(b, F("longitude"))))
-    rng_ = py(g.value(ac, F("rangeKm")))
-    if d > rng_:
-        why.append("distance %.0f km exceeds range %d km" % (d, rng_))
-    for e in (a, b):
-        if not g.has(e, F("isSuitableFor"), ac):
-            why.append("%s runway too short" % kg.code(e))
-        if TRUE not in g.objects(e, F("isOperational")):
-            why.append("%s not operational" % kg.code(e))
-    p1 = (py(g.value(a, F("longitude"))), py(g.value(a, F("latitude")))); p2 = (py(g.value(b, F("longitude"))), py(g.value(b, F("latitude"))))
-    for uri, poly in _polygons().items():
-        if not segment_crosses_polygon(p1, p2, poly):
+    """Hypothetical direct leg; acceptance never creates a route segment."""
+    if a not in kg.airports.values() or b not in kg.airports.values() or ac not in kg.aircraft.values():
+        return ["unknown airport or aircraft"]
+    if a == b:
+        return ["self-links are not allowed"]
+    g, why = kg.g, []
+    distance = haversine_km(py(g.value(a, F("latitude"))), py(g.value(a, F("longitude"))),
+                            py(g.value(b, F("latitude"))), py(g.value(b, F("longitude"))))
+    if distance > py(g.value(ac, F("rangeKm"))):
+        why.append("distance %.1f km exceeds range %d km" % (distance, py(g.value(ac, F("rangeKm")))))
+    for airport in (a, b):
+        if not g.has(airport, F("isSuitableFor"), ac):
+            why.append("%s runway too short" % kg.code(airport))
+        if TRUE not in g.objects(airport, F("isOperational")):
+            why.append("%s not operational" % kg.code(airport))
+    p1 = (py(g.value(a, F("longitude"))), py(g.value(a, F("latitude"))))
+    p2 = (py(g.value(b, F("longitude"))), py(g.value(b, F("latitude"))))
+    if not hasattr(kg, "candidate_polygons"):
+        kg.candidate_polygons = polygons()
+    for uri, poly in sorted(kg.candidate_polygons.items()):
+        if TRUE not in g.objects(uri, F("isActive")) or not segment_crosses_polygon(p1, p2, poly):
             continue
-        is_zone = "zone-" in uri
-        active = TRUE in g.objects(uri, F("isActive"))
-        if is_zone and active and F("RestrictedZone") in g.types(uri):
+        if F("RestrictedZone") in g.types(uri):
             why.append("would cross active restricted zone '%s'" % kg.name(uri))
-        if (not is_zone) and active and py(g.value(uri, F("severity"))) >= SEVERITY_THRESHOLD:
+        if F("WeatherHazard") in g.types(uri) and py(g.value(uri, F("severity"))) >= SEVERITY_THRESHOLD:
             why.append("would cross active hazard '%s'" % kg.name(uri))
     return why
 
 
-def suggest_links(kg, model, eid, airports, train_e, airport_iata, aircraft_text, k=5):
-    """Top-k TransE link suggestions for an airport, each verified by the symbolic layer."""
-    a = kg.find_airport(airport_iata); ac = kg.find_aircraft(aircraft_text)
+def suggest_links(kg, model, eid, airports, train_e, airport_iata, aircraft_text, k=5, mode="novel"):
+    if k < 1 or mode not in ("novel", "recovery"):
+        raise ValueError("k must be positive; mode must be novel or recovery")
+    a, ac = kg.find_airport(airport_iata), kg.find_aircraft(aircraft_text)
     if a is None or ac is None:
         return {"error": "unknown airport or aircraft"}
-    existing = {e for pair in train_e for e in [pair]}
-    linked = {b for (x, b) in train_e if x == a} | {x for (x, b) in train_e if b == a}
-    cands = [c for c in airports if c != a and c not in linked]
-    # also exclude links that exist in the full network (test edges are 'missing' links we hope to recover)
-    sc = sorted(cands, key=lambda c: (float(model.score(eid[a], 0, eid[c])), str(c)))[:k]
-    rows = []
-    for c in sc:
-        why = symbolic_check(kg, a, c, ac)
-        rows.append({"airport": kg.code(c), "transe_score": round(float(model.score(eid[a], 0, eid[c])), 3), "accepted": not why, "reasons": why})
-    return {"from": kg.code(a), "aircraft": kg.name(ac), "suggestions": rows}
+    excluded = {frozenset(e) for e in train_e} if mode == "recovery" else set(kg.seg_by_pair)
+    candidates = [b for b in airports if b != a and frozenset((a, b)) not in excluded]
+    ordered = sorted(candidates, key=lambda b: (float(model.link_score(eid[a], eid[b])), b))
+    evaluated = []
+    for b in ordered:
+        why = symbolic_check(kg, a, b, ac)
+        evaluated.append(dict(airport=kg.code(b), transe_score=float(model.link_score(eid[a], eid[b])),
+                              accepted=not why, reasons=why, status="hypothesis_only"))
+    return dict(origin=kg.code(a), aircraft=kg.name(ac), mode=mode, suggestions=evaluated[:k],
+                feasible_suggestions=[r for r in evaluated if r["accepted"]][:k],
+                notice="Predictions are hypotheses. They do not create segments or authorize flights.")
 
 
 def hybrid_stats(kg, model, eid, airports, train_e, k=5):
-    """For every airport x aircraft: share of TransE top-k suggestions that the symbolic layer rejects."""
-    rej = tot = 0
     by_ac = {}
-    for key, ac in sorted(kg.aircraft.items()):
-        r = t = 0
-        for a in airports:
-            linked = {b for (x, b) in train_e if x == a} | {x for (x, b) in train_e if b == a}
-            cands = [c for c in airports if c != a and c not in linked]
-            top = sorted(cands, key=lambda c: (float(model.score(eid[a], 0, eid[c])), str(c)))[:k]
-            for c in top:
-                t += 1
-                if symbolic_check(kg, a, c, ac):
-                    r += 1
-        by_ac[key] = {"suggestions": t, "rejected_by_rules": r, "rejected_pct": round(100.0 * r / t, 1)}
-        rej += r; tot += t
-    return {"k": k, "total_suggestions": tot, "rejected": rej, "rejected_pct": round(100.0 * rej / tot, 1), "by_aircraft": by_ac}
+    for key in sorted(kg.aircraft):
+        candidates = [r for a in airports for r in suggest_links(kg, model, eid, airports, train_e,
+                      kg.code(a), key, k)["suggestions"]]
+        rejected = sum(not r["accepted"] for r in candidates)
+        by_ac[key] = dict(suggestions=len(candidates), rejected_by_rules=rejected,
+                          rejected_pct=round(100 * rejected / len(candidates), 2) if candidates else 0)
+    total = sum(r["suggestions"] for r in by_ac.values())
+    rejected = sum(r["rejected_by_rules"] for r in by_ac.values())
+    return dict(mode="novel (all known edges excluded)", k=k, total_suggestions=total, rejected=rejected,
+                rejected_pct=round(100 * rejected / total, 2) if total else 0, by_aircraft=by_ac)
+
+
+def save_model(path, model, data, config):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    meta = dict(format=1, dataset_sha256=fingerprint(), relations=RELATIONS, config=config,
+                **{k: data[k] for k in ("entities", "airports", "train", "validation", "test")})
+    np.savez_compressed(path, E=model.E, R=model.R, metadata=np.asarray(json.dumps(meta)))
+
+
+def load_model(path, check_data=True):
+    with np.load(path, allow_pickle=False) as artifact:
+        meta = json.loads(str(artifact["metadata"]))
+        if meta.get("format") != 1 or meta.get("relations") != RELATIONS:
+            raise ValueError("Unsupported model format")
+        if check_data and meta["dataset_sha256"] != fingerprint():
+            raise ValueError("Dataset changed; retrain embeddings before suggesting links")
+        model = TransE(len(meta["entities"]), len(RELATIONS), artifact["E"].shape[1])
+        model.E, model.R = artifact["E"].copy(), artifact["R"].copy()
+    return model, meta
+
+
+def benchmark(seeds=(7, 17, 27)):
+    kg, runs = DispatchKG(), []
+    for seed in seeds:
+        data, trials, best = prepare(kg, seed), [], None
+        for dim, epochs in ((16, 150), (16, 300), (32, 150), (32, 300)):
+            model = train(kg, data, dim, epochs, seed)
+            score = ranking_metrics(data["validation"], data["airports"], data["train"] + data["validation"],
+                                    scorers(kg, model, data, seed)["TransE"])
+            trials.append(dict(dim=dim, epochs=epochs, validation=score))
+            if best is None or score["MRR"] > best[0]:
+                best = score["MRR"], model, dict(dim=dim, epochs=epochs, seed=seed)
+        _, model, config = best
+        metrics = {name: ranking_metrics(data["test"], data["airports"], data["edges"], sc)
+                   for name, sc in scorers(kg, model, data, seed).items()}
+        ablated = prepare(kg, seed, side_facts=False)
+        ablation_model = train(kg, ablated, config["dim"], config["epochs"], seed)
+        metrics["TransE connectivity only"] = ranking_metrics(data["test"], data["airports"], data["edges"],
+                                                            scorers(kg, ablation_model, ablated, seed)["TransE"])
+        runs.append(dict(seed=seed, selected_config=config, validation_trials=trials, metrics=metrics,
+                         train_edges=len(data["train"]), validation_edges=len(data["validation"]),
+                         test_edges=len(data["test"]), loss=model.history,
+                         splits={k: [[kg.code(a), kg.code(b)] for a, b in data[k]] for k in ("train", "validation", "test")}))
+        if seed == seeds[0]:
+            save_model(RES / "models/transe.npz", model, data, config)
+            hybrid = hybrid_stats(kg, model, data["eid"], data["airports"], data["train"])
+            demo = suggest_links(kg, model, data["eid"], data["airports"], data["train"], "ISB", "ATR72")
+        print(f"seed={seed}, selected={config}, test MRR={metrics['TransE']['MRR']}", flush=True)
+    summary = {name: {metric: dict(mean=float(np.mean([r["metrics"][name][metric] for r in runs])),
+                                   std=float(np.std([r["metrics"][name][metric] for r in runs])))
+                      for metric in ("MRR", "Hits@1", "Hits@3", "Hits@10")} for name in runs[0]["metrics"]}
+    protocol = dict(task="transductive recovery of curated undirected airport links",
+                    split="approximately 70/10/20; minimum observed training degree preserved",
+                    selection="validation filtered MRR, fixed four-config grid; no refit",
+                    validation_filter="train and validation positives only; test positives not consulted",
+                    test_filter="all known positives; both directions, average rank ties",
+                    training="typed corruptions excluding TRAIN positives and self-links; hidden positives may be sampled as unknown negatives",
+                    features="country, static category, runway bucket, operational status",
+                    excluded="HubAirport, segment nodes, reachability and feasibility",
+                    limitations="small curated graph; split std is not a confidence interval; TransE has symmetric-relation limitations; rejection rate is not link accuracy")
+    result = dict(dataset_sha256=fingerprint(), numpy_version=np.__version__, runs=runs, summary=summary,
+                  hybrid_rule_filtering=hybrid, demo_ISB_ATR72=demo, protocol=protocol)
+    RES.mkdir(exist_ok=True)
+    (RES / "phase2_embedding_results.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    lines = ["# Phase 2 embedding evaluation", "", "Validation-selected models; test results over three fixed seeds by default. JSON includes exact splits, configurations and learning curves.", "", "| Method | Test MRR mean ± std | Hits@1 | Hits@3 | Hits@10 |", "|---|---|---|---|---|"]
+    for name, v in summary.items():
+        lines.append(f"| {name} | {v['MRR']['mean']:.3f} ± {v['MRR']['std']:.3f} | {v['Hits@1']['mean']:.3f} | {v['Hits@3']['mean']:.3f} | {v['Hits@10']['mean']:.3f} |")
+    lines += ["", f"Rules rejected {hybrid['rejected']} / {hybrid['total_suggestions']} ({hybrid['rejected_pct']}%) raw top-5 novel proposals. Accepted proposals remain hypotheses, outside the routing graph.", "", "The connectivity-only ablation uses the selected full-model configuration and is not separately tuned. No claim of superiority is made when a baseline scores higher.", "", "```json", json.dumps(protocol, indent=2), "```"]
+    (RES / "phase2_embedding_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return result
 
 
 def main():
-    kg, model, eid, ents, airports, train_e, test_e, info = run_experiment()
-    hy = hybrid_stats(kg, model, eid, airports, train_e)
-    demo = suggest_links(kg, model, eid, airports, train_e, "ISB", "ATR72", k=5)
-    out = {"link_prediction": info, "hybrid_rule_filtering": hy, "demo_ISB_ATR72": demo}
-    os.makedirs(RES, exist_ok=True)
-    with open(os.path.join(RES, "phase2_embedding_results.json"), "w") as f:
-        json.dump(out, f, indent=1)
-    print(json.dumps({"hybrid": hy, "demo": demo}, indent=1))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suggest", metavar="AIRPORT")
+    parser.add_argument("--aircraft", default="ATR72")
+    parser.add_argument("--model", type=Path, default=RES / "models/transe.npz")
+    parser.add_argument("--seeds", type=int, nargs="+", default=[7, 17, 27])
+    args = parser.parse_args()
+    if args.suggest:
+        model, meta = load_model(args.model)
+        kg = DispatchKG()
+        result = suggest_links(kg, model, {e: i for i, e in enumerate(meta["entities"])}, meta["airports"],
+                               meta["train"], args.suggest, args.aircraft)
+        print(json.dumps(result, indent=2))
+        if "error" in result:
+            raise SystemExit(2)
+    else:
+        benchmark(tuple(dict.fromkeys(args.seeds)))
 
 
 if __name__ == "__main__":

@@ -31,13 +31,13 @@ Computed in plain Python over the reasoned graph (`src/expected_results.py`). Af
 | IKA | 11L/29R | 4200 |
 | IKA | 11R/29L | 4200 |
 | KUL | 14L/32R | 4124 |
-| AUH | 13R/31L | 4100 |
 | AUH | 13L/31R | 4100 |
+| AUH | 13R/31L | 4100 |
 | IST | 16L/34R | 4100 |
 | SHJ | 12/30 | 4060 |
 | BKK | 01L/19R | 4000 |
-| DMM | 16R/34L | 4000 |
 | DMM | 16L/34R | 4000 |
+| DMM | 16R/34L | 4000 |
 | DXB | 12R/30L | 4000 |
 | FRA | 07C/25C | 4000 |
 | JED | 16L/34R | 4000 |
@@ -48,8 +48,8 @@ Computed in plain Python over the reasoned graph (`src/expected_results.py`). Af
 | TAS | 08L/26R | 4000 |
 | BAH | 12R/30L | 3964 |
 | LHR | 09L/27R | 3902 |
-| DEL | 10/28 | 3810 |
 | DEL | 09/27 | 3810 |
+| DEL | 10/28 | 3810 |
 | JED | 16R/34L | 3800 |
 | PEK | 01/19 | 3800 |
 | IST | 17R/35L | 3750 |
@@ -221,38 +221,20 @@ Computed in plain Python over the reasoned graph (`src/expected_results.py`). Af
 | TAS |
 | UET |
 
-## q09 - CQ7 Two-leg feasible routes ISB->DXB for A380 (multi-hop + R4)  (30 rows)
+## q09 - CQ7 Two-leg feasible routes ISB->DXB for A380 (multi-hop + R4)  (12 rows)
 
 | via | d1 | d2 | total |
 |---|---|---|---|
 | SHJ | 1908.0 | 17.5 | 1925.5 |
 | UET | 668.4 | 1266.3 | 1934.7 |
-| DXB | 1925.5 | 17.5 | 1943.0 |
 | KBL | 353.4 | 1686.4 | 2039.8 |
-| DXB | 1925.5 | 116.1 | 2041.6 |
 | MUX | 397.1 | 1671.4 | 2068.5 |
 | FSD | 244.5 | 1852.1 | 2096.6 |
 | MCT | 1799.9 | 348.5 | 2148.4 |
 | AUH | 2035.8 | 116.1 | 2151.9 |
-| DXB | 1925.5 | 348.5 | 2274.0 |
-| DXB | 1925.5 | 377.7 | 2303.2 |
-| DXB | 1925.5 | 487.1 | 2412.6 |
-| DXB | 1925.5 | 573.2 | 2498.7 |
 | DOH | 2248.7 | 377.7 | 2626.4 |
-| DXB | 1925.5 | 873.0 | 2798.5 |
-| DXB | 1925.5 | 1199.9 | 3125.4 |
-| DXB | 1925.5 | 1266.3 | 3191.8 |
 | RUH | 2702.0 | 873.0 | 3575.0 |
-| DXB | 1925.5 | 1671.4 | 3596.9 |
-| DXB | 1925.5 | 1686.4 | 3611.9 |
-| DXB | 1925.5 | 1699.0 | 3624.5 |
-| DXB | 1925.5 | 1852.1 | 3777.6 |
-| DXB | 1925.5 | 2183.2 | 4108.7 |
-| DXB | 1925.5 | 3288.2 | 5213.7 |
 | JED | 3553.0 | 1699.0 | 5252.0 |
-| DXB | 1925.5 | 5549.2 | 7474.7 |
-| DXB | 1925.5 | 5845.6 | 7771.1 |
-| DXB | 1925.5 | 5846.6 | 7772.1 |
 | PEK | 3921.2 | 5846.6 | 9767.8 |
 | KUL | 4551.7 | 5549.2 | 10100.9 |
 

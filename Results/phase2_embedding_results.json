@@ -1,128 +1,2587 @@
 {
- "link_prediction": {
-  "entities": 68,
-  "train_edges": 122,
-  "test_edges": 31,
-  "dim": 32,
-  "epochs": 300,
-  "metrics": {
-   "TransE": {
-    "MRR": 0.427,
-    "Hits@1": 0.29,
-    "Hits@3": 0.468,
-    "Hits@10": 0.758,
-    "MeanRank": 7.37,
-    "queries": 62
-   },
-   "Popularity (training degree)": {
-    "MRR": 0.426,
-    "Hits@1": 0.323,
-    "Hits@3": 0.452,
-    "Hits@10": 0.694,
-    "MeanRank": 7.79,
-    "queries": 62
-   },
-   "Geographic nearest": {
-    "MRR": 0.465,
-    "Hits@1": 0.323,
-    "Hits@3": 0.484,
-    "Hits@10": 0.758,
-    "MeanRank": 5.84,
-    "queries": 62
-   },
-   "Random": {
-    "MRR": 0.23,
-    "Hits@1": 0.129,
-    "Hits@3": 0.21,
-    "Hits@10": 0.419,
-    "MeanRank": 12.32,
-    "queries": 62
-   }
+  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
+  "numpy_version": "2.5.5",
+  "runs": [
+    {
+      "seed": 7,
+      "selected_config": {
+        "dim": 16,
+        "epochs": 300,
+        "seed": 7
+      },
+      "validation_trials": [
+        {
+          "dim": 16,
+          "epochs": 150,
+          "validation": {
+            "MRR": 0.254439,
+            "Hits@1": 0.1,
+            "Hits@3": 0.23333333333333334,
+            "Hits@10": 0.7333333333333333,
+            "MeanRank": 7.666666666666667,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 16,
+          "epochs": 300,
+          "validation": {
+            "MRR": 0.291875,
+            "Hits@1": 0.1,
+            "Hits@3": 0.36666666666666664,
+            "Hits@10": 0.7666666666666667,
+            "MeanRank": 6.766666666666667,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 32,
+          "epochs": 150,
+          "validation": {
+            "MRR": 0.260152,
+            "Hits@1": 0.1,
+            "Hits@3": 0.3333333333333333,
+            "Hits@10": 0.6,
+            "MeanRank": 9.266666666666667,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 32,
+          "epochs": 300,
+          "validation": {
+            "MRR": 0.260735,
+            "Hits@1": 0.06666666666666667,
+            "Hits@3": 0.26666666666666666,
+            "Hits@10": 0.7,
+            "MeanRank": 7.666666666666667,
+            "queries": 30
+          }
+        }
+      ],
+      "metrics": {
+        "TransE": {
+          "MRR": 0.370664,
+          "Hits@1": 0.22580645161290322,
+          "Hits@3": 0.41935483870967744,
+          "Hits@10": 0.5967741935483871,
+          "MeanRank": 9.112903225806452,
+          "queries": 62
+        },
+        "Popularity (training degree)": {
+          "MRR": 0.414983,
+          "Hits@1": 0.2903225806451613,
+          "Hits@3": 0.43548387096774194,
+          "Hits@10": 0.6451612903225806,
+          "MeanRank": 7.653225806451613,
+          "queries": 62
+        },
+        "Geographic nearest": {
+          "MRR": 0.465338,
+          "Hits@1": 0.3225806451612903,
+          "Hits@3": 0.4838709677419355,
+          "Hits@10": 0.7580645161290323,
+          "MeanRank": 5.838709677419355,
+          "queries": 62
+        },
+        "Common neighbors": {
+          "MRR": 0.421867,
+          "Hits@1": 0.1774193548387097,
+          "Hits@3": 0.4838709677419355,
+          "Hits@10": 0.7419354838709677,
+          "MeanRank": 6.475806451612903,
+          "queries": 62
+        },
+        "Random": {
+          "MRR": 0.198925,
+          "Hits@1": 0.08064516129032258,
+          "Hits@3": 0.20967741935483872,
+          "Hits@10": 0.5,
+          "MeanRank": 12.96774193548387,
+          "queries": 62
+        },
+        "TransE connectivity only": {
+          "MRR": 0.339822,
+          "Hits@1": 0.16129032258064516,
+          "Hits@3": 0.41935483870967744,
+          "Hits@10": 0.5967741935483871,
+          "MeanRank": 9.5,
+          "queries": 62
+        }
+      },
+      "train_edges": 107,
+      "validation_edges": 15,
+      "test_edges": 31,
+      "loss": [
+        {
+          "epoch": 1,
+          "mean_hinge_loss": 1.0809607554831626
+        },
+        {
+          "epoch": 25,
+          "mean_hinge_loss": 0.9003182310262234
+        },
+        {
+          "epoch": 50,
+          "mean_hinge_loss": 0.7181556125539351
+        },
+        {
+          "epoch": 75,
+          "mean_hinge_loss": 0.6537663767592099
+        },
+        {
+          "epoch": 100,
+          "mean_hinge_loss": 0.6137767765107869
+        },
+        {
+          "epoch": 125,
+          "mean_hinge_loss": 0.5897761727972664
+        },
+        {
+          "epoch": 150,
+          "mean_hinge_loss": 0.5270340876924094
+        },
+        {
+          "epoch": 175,
+          "mean_hinge_loss": 0.5072457388930837
+        },
+        {
+          "epoch": 200,
+          "mean_hinge_loss": 0.46071790113408684
+        },
+        {
+          "epoch": 225,
+          "mean_hinge_loss": 0.45393978982724814
+        },
+        {
+          "epoch": 250,
+          "mean_hinge_loss": 0.44065373477142256
+        },
+        {
+          "epoch": 275,
+          "mean_hinge_loss": 0.45551944138490835
+        },
+        {
+          "epoch": 300,
+          "mean_hinge_loss": 0.37292584092055886
+        }
+      ],
+      "splits": {
+        "train": [
+          [
+            "FRA",
+            "CDG"
+          ],
+          [
+            "FRA",
+            "DXB"
+          ],
+          [
+            "FRA",
+            "DOH"
+          ],
+          [
+            "FRA",
+            "DEL"
+          ],
+          [
+            "LHR",
+            "IST"
+          ],
+          [
+            "LHR",
+            "AUH"
+          ],
+          [
+            "LHR",
+            "DXB"
+          ],
+          [
+            "LHR",
+            "ISB"
+          ],
+          [
+            "LHR",
+            "LHE"
+          ],
+          [
+            "LHR",
+            "DOH"
+          ],
+          [
+            "LHR",
+            "BOM"
+          ],
+          [
+            "LHR",
+            "DEL"
+          ],
+          [
+            "CDG",
+            "DXB"
+          ],
+          [
+            "CDG",
+            "DOH"
+          ],
+          [
+            "IST",
+            "JED"
+          ],
+          [
+            "IST",
+            "KWI"
+          ],
+          [
+            "IST",
+            "DXB"
+          ],
+          [
+            "IST",
+            "ISB"
+          ],
+          [
+            "IST",
+            "KHI"
+          ],
+          [
+            "IST",
+            "TAS"
+          ],
+          [
+            "KBL",
+            "DXB"
+          ],
+          [
+            "KBL",
+            "PEW"
+          ],
+          [
+            "KBL",
+            "TAS"
+          ],
+          [
+            "BAH",
+            "KHI"
+          ],
+          [
+            "BAH",
+            "DOH"
+          ],
+          [
+            "DMM",
+            "RUH"
+          ],
+          [
+            "DMM",
+            "KWI"
+          ],
+          [
+            "DMM",
+            "DXB"
+          ],
+          [
+            "DMM",
+            "KHI"
+          ],
+          [
+            "DMM",
+            "DOH"
+          ],
+          [
+            "JED",
+            "RUH"
+          ],
+          [
+            "JED",
+            "DXB"
+          ],
+          [
+            "JED",
+            "KHI"
+          ],
+          [
+            "JED",
+            "LHE"
+          ],
+          [
+            "RUH",
+            "DXB"
+          ],
+          [
+            "RUH",
+            "ISB"
+          ],
+          [
+            "RUH",
+            "LHE"
+          ],
+          [
+            "IKA",
+            "KWI"
+          ],
+          [
+            "IKA",
+            "DXB"
+          ],
+          [
+            "IKA",
+            "DOH"
+          ],
+          [
+            "IKA",
+            "TAS"
+          ],
+          [
+            "KWI",
+            "KHI"
+          ],
+          [
+            "KWI",
+            "DOH"
+          ],
+          [
+            "AUH",
+            "ISB"
+          ],
+          [
+            "AUH",
+            "LHE"
+          ],
+          [
+            "AUH",
+            "DOH"
+          ],
+          [
+            "AUH",
+            "BOM"
+          ],
+          [
+            "AUH",
+            "DEL"
+          ],
+          [
+            "DXB",
+            "SHJ"
+          ],
+          [
+            "DXB",
+            "MCT"
+          ],
+          [
+            "DXB",
+            "FSD"
+          ],
+          [
+            "DXB",
+            "ISB"
+          ],
+          [
+            "DXB",
+            "LHE"
+          ],
+          [
+            "DXB",
+            "PEW"
+          ],
+          [
+            "DXB",
+            "UET"
+          ],
+          [
+            "DXB",
+            "DOH"
+          ],
+          [
+            "DXB",
+            "AMD"
+          ],
+          [
+            "DXB",
+            "BOM"
+          ],
+          [
+            "DXB",
+            "DAC"
+          ],
+          [
+            "DXB",
+            "ATQ"
+          ],
+          [
+            "DXB",
+            "DEL"
+          ],
+          [
+            "DXB",
+            "JAI"
+          ],
+          [
+            "DXB",
+            "BKK"
+          ],
+          [
+            "DXB",
+            "KUL"
+          ],
+          [
+            "DXB",
+            "SIN"
+          ],
+          [
+            "SHJ",
+            "FSD"
+          ],
+          [
+            "SHJ",
+            "LHE"
+          ],
+          [
+            "SHJ",
+            "MUX"
+          ],
+          [
+            "MCT",
+            "DOH"
+          ],
+          [
+            "CJL",
+            "ISB"
+          ],
+          [
+            "CJL",
+            "PEW"
+          ],
+          [
+            "FSD",
+            "ISB"
+          ],
+          [
+            "GIL",
+            "ISB"
+          ],
+          [
+            "GIL",
+            "KDU"
+          ],
+          [
+            "ISB",
+            "KHI"
+          ],
+          [
+            "ISB",
+            "LHE"
+          ],
+          [
+            "ISB",
+            "MUX"
+          ],
+          [
+            "ISB",
+            "PEW"
+          ],
+          [
+            "ISB",
+            "UET"
+          ],
+          [
+            "ISB",
+            "KDU"
+          ],
+          [
+            "ISB",
+            "DOH"
+          ],
+          [
+            "ISB",
+            "TAS"
+          ],
+          [
+            "ISB",
+            "BKK"
+          ],
+          [
+            "ISB",
+            "KUL"
+          ],
+          [
+            "KHI",
+            "LHE"
+          ],
+          [
+            "KHI",
+            "MUX"
+          ],
+          [
+            "KHI",
+            "UET"
+          ],
+          [
+            "KHI",
+            "DOH"
+          ],
+          [
+            "LHE",
+            "MUX"
+          ],
+          [
+            "DOH",
+            "BOM"
+          ],
+          [
+            "DOH",
+            "BKK"
+          ],
+          [
+            "DOH",
+            "KUL"
+          ],
+          [
+            "DOH",
+            "SIN"
+          ],
+          [
+            "AMD",
+            "BOM"
+          ],
+          [
+            "AMD",
+            "DEL"
+          ],
+          [
+            "CMB",
+            "DEL"
+          ],
+          [
+            "CMB",
+            "SIN"
+          ],
+          [
+            "DAC",
+            "DEL"
+          ],
+          [
+            "DAC",
+            "BKK"
+          ],
+          [
+            "ATQ",
+            "DEL"
+          ],
+          [
+            "DEL",
+            "JAI"
+          ],
+          [
+            "DEL",
+            "BKK"
+          ],
+          [
+            "DEL",
+            "SIN"
+          ],
+          [
+            "BKK",
+            "SIN"
+          ],
+          [
+            "KUL",
+            "SIN"
+          ],
+          [
+            "KUL",
+            "PEK"
+          ],
+          [
+            "SIN",
+            "PEK"
+          ]
+        ],
+        "validation": [
+          [
+            "KBL",
+            "ISB"
+          ],
+          [
+            "RUH",
+            "KHI"
+          ],
+          [
+            "AUH",
+            "DXB"
+          ],
+          [
+            "AUH",
+            "MCT"
+          ],
+          [
+            "DXB",
+            "MUX"
+          ],
+          [
+            "DXB",
+            "TAS"
+          ],
+          [
+            "SHJ",
+            "KHI"
+          ],
+          [
+            "MCT",
+            "ISB"
+          ],
+          [
+            "KHI",
+            "PEW"
+          ],
+          [
+            "LHE",
+            "DOH"
+          ],
+          [
+            "DOH",
+            "DEL"
+          ],
+          [
+            "BOM",
+            "CMB"
+          ],
+          [
+            "BOM",
+            "SIN"
+          ],
+          [
+            "BKK",
+            "KUL"
+          ],
+          [
+            "BKK",
+            "PEK"
+          ]
+        ],
+        "test": [
+          [
+            "FRA",
+            "LHR"
+          ],
+          [
+            "FRA",
+            "IST"
+          ],
+          [
+            "LHR",
+            "CDG"
+          ],
+          [
+            "LHR",
+            "KHI"
+          ],
+          [
+            "CDG",
+            "IST"
+          ],
+          [
+            "IST",
+            "IKA"
+          ],
+          [
+            "IST",
+            "DOH"
+          ],
+          [
+            "KBL",
+            "IKA"
+          ],
+          [
+            "KBL",
+            "DEL"
+          ],
+          [
+            "BAH",
+            "DMM"
+          ],
+          [
+            "BAH",
+            "KWI"
+          ],
+          [
+            "BAH",
+            "DXB"
+          ],
+          [
+            "JED",
+            "ISB"
+          ],
+          [
+            "JED",
+            "DOH"
+          ],
+          [
+            "RUH",
+            "KWI"
+          ],
+          [
+            "RUH",
+            "AUH"
+          ],
+          [
+            "RUH",
+            "DOH"
+          ],
+          [
+            "KWI",
+            "DXB"
+          ],
+          [
+            "AUH",
+            "KHI"
+          ],
+          [
+            "DXB",
+            "KHI"
+          ],
+          [
+            "DXB",
+            "CMB"
+          ],
+          [
+            "DXB",
+            "PEK"
+          ],
+          [
+            "SHJ",
+            "ISB"
+          ],
+          [
+            "SHJ",
+            "PEW"
+          ],
+          [
+            "MCT",
+            "KHI"
+          ],
+          [
+            "FSD",
+            "KHI"
+          ],
+          [
+            "FSD",
+            "LHE"
+          ],
+          [
+            "ISB",
+            "PEK"
+          ],
+          [
+            "MUX",
+            "UET"
+          ],
+          [
+            "BOM",
+            "DEL"
+          ],
+          [
+            "CMB",
+            "KUL"
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 17,
+      "selected_config": {
+        "dim": 32,
+        "epochs": 300,
+        "seed": 17
+      },
+      "validation_trials": [
+        {
+          "dim": 16,
+          "epochs": 150,
+          "validation": {
+            "MRR": 0.132531,
+            "Hits@1": 0.0,
+            "Hits@3": 0.06666666666666667,
+            "Hits@10": 0.5333333333333333,
+            "MeanRank": 13.066666666666666,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 16,
+          "epochs": 300,
+          "validation": {
+            "MRR": 0.192859,
+            "Hits@1": 0.06666666666666667,
+            "Hits@3": 0.2,
+            "Hits@10": 0.5,
+            "MeanRank": 11.9,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 32,
+          "epochs": 150,
+          "validation": {
+            "MRR": 0.278748,
+            "Hits@1": 0.1,
+            "Hits@3": 0.3333333333333333,
+            "Hits@10": 0.6,
+            "MeanRank": 11.433333333333334,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 32,
+          "epochs": 300,
+          "validation": {
+            "MRR": 0.322913,
+            "Hits@1": 0.16666666666666666,
+            "Hits@3": 0.4,
+            "Hits@10": 0.6,
+            "MeanRank": 10.833333333333334,
+            "queries": 30
+          }
+        }
+      ],
+      "metrics": {
+        "TransE": {
+          "MRR": 0.301144,
+          "Hits@1": 0.12903225806451613,
+          "Hits@3": 0.3709677419354839,
+          "Hits@10": 0.6612903225806451,
+          "MeanRank": 9.064516129032258,
+          "queries": 62
+        },
+        "Popularity (training degree)": {
+          "MRR": 0.478276,
+          "Hits@1": 0.3387096774193548,
+          "Hits@3": 0.5483870967741935,
+          "Hits@10": 0.7580645161290323,
+          "MeanRank": 6.919354838709677,
+          "queries": 62
+        },
+        "Geographic nearest": {
+          "MRR": 0.343508,
+          "Hits@1": 0.20967741935483872,
+          "Hits@3": 0.3387096774193548,
+          "Hits@10": 0.6129032258064516,
+          "MeanRank": 8.64516129032258,
+          "queries": 62
+        },
+        "Common neighbors": {
+          "MRR": 0.461951,
+          "Hits@1": 0.3387096774193548,
+          "Hits@3": 0.4838709677419355,
+          "Hits@10": 0.7096774193548387,
+          "MeanRank": 7.42741935483871,
+          "queries": 62
+        },
+        "Random": {
+          "MRR": 0.150884,
+          "Hits@1": 0.0,
+          "Hits@3": 0.12903225806451613,
+          "Hits@10": 0.5967741935483871,
+          "MeanRank": 11.0,
+          "queries": 62
+        },
+        "TransE connectivity only": {
+          "MRR": 0.328824,
+          "Hits@1": 0.20967741935483872,
+          "Hits@3": 0.3709677419354839,
+          "Hits@10": 0.5645161290322581,
+          "MeanRank": 9.919354838709678,
+          "queries": 62
+        }
+      },
+      "train_edges": 107,
+      "validation_edges": 15,
+      "test_edges": 31,
+      "loss": [
+        {
+          "epoch": 1,
+          "mean_hinge_loss": 1.0351100936308728
+        },
+        {
+          "epoch": 25,
+          "mean_hinge_loss": 0.8403150295606546
+        },
+        {
+          "epoch": 50,
+          "mean_hinge_loss": 0.7033269496016819
+        },
+        {
+          "epoch": 75,
+          "mean_hinge_loss": 0.6450936379114369
+        },
+        {
+          "epoch": 100,
+          "mean_hinge_loss": 0.5906320518816625
+        },
+        {
+          "epoch": 125,
+          "mean_hinge_loss": 0.5325635078807837
+        },
+        {
+          "epoch": 150,
+          "mean_hinge_loss": 0.46624731143596415
+        },
+        {
+          "epoch": 175,
+          "mean_hinge_loss": 0.4633144745880629
+        },
+        {
+          "epoch": 200,
+          "mean_hinge_loss": 0.4261072763974806
+        },
+        {
+          "epoch": 225,
+          "mean_hinge_loss": 0.39235015564408116
+        },
+        {
+          "epoch": 250,
+          "mean_hinge_loss": 0.34264820798485346
+        },
+        {
+          "epoch": 275,
+          "mean_hinge_loss": 0.3179069885482388
+        },
+        {
+          "epoch": 300,
+          "mean_hinge_loss": 0.3231234960806961
+        }
+      ],
+      "splits": {
+        "train": [
+          [
+            "FRA",
+            "LHR"
+          ],
+          [
+            "FRA",
+            "IST"
+          ],
+          [
+            "FRA",
+            "DOH"
+          ],
+          [
+            "LHR",
+            "CDG"
+          ],
+          [
+            "LHR",
+            "IST"
+          ],
+          [
+            "LHR",
+            "DXB"
+          ],
+          [
+            "LHR",
+            "ISB"
+          ],
+          [
+            "LHR",
+            "DOH"
+          ],
+          [
+            "LHR",
+            "BOM"
+          ],
+          [
+            "LHR",
+            "DEL"
+          ],
+          [
+            "CDG",
+            "IST"
+          ],
+          [
+            "CDG",
+            "DXB"
+          ],
+          [
+            "CDG",
+            "DOH"
+          ],
+          [
+            "IST",
+            "JED"
+          ],
+          [
+            "IST",
+            "KWI"
+          ],
+          [
+            "IST",
+            "KHI"
+          ],
+          [
+            "IST",
+            "DOH"
+          ],
+          [
+            "KBL",
+            "IKA"
+          ],
+          [
+            "KBL",
+            "DXB"
+          ],
+          [
+            "KBL",
+            "PEW"
+          ],
+          [
+            "KBL",
+            "TAS"
+          ],
+          [
+            "KBL",
+            "DEL"
+          ],
+          [
+            "BAH",
+            "DMM"
+          ],
+          [
+            "BAH",
+            "KWI"
+          ],
+          [
+            "BAH",
+            "DXB"
+          ],
+          [
+            "BAH",
+            "KHI"
+          ],
+          [
+            "BAH",
+            "DOH"
+          ],
+          [
+            "DMM",
+            "RUH"
+          ],
+          [
+            "DMM",
+            "KWI"
+          ],
+          [
+            "DMM",
+            "DXB"
+          ],
+          [
+            "DMM",
+            "DOH"
+          ],
+          [
+            "JED",
+            "RUH"
+          ],
+          [
+            "JED",
+            "DXB"
+          ],
+          [
+            "JED",
+            "ISB"
+          ],
+          [
+            "JED",
+            "LHE"
+          ],
+          [
+            "JED",
+            "DOH"
+          ],
+          [
+            "RUH",
+            "AUH"
+          ],
+          [
+            "RUH",
+            "DXB"
+          ],
+          [
+            "RUH",
+            "ISB"
+          ],
+          [
+            "RUH",
+            "KHI"
+          ],
+          [
+            "RUH",
+            "DOH"
+          ],
+          [
+            "IKA",
+            "TAS"
+          ],
+          [
+            "KWI",
+            "DXB"
+          ],
+          [
+            "KWI",
+            "KHI"
+          ],
+          [
+            "KWI",
+            "DOH"
+          ],
+          [
+            "AUH",
+            "DXB"
+          ],
+          [
+            "AUH",
+            "KHI"
+          ],
+          [
+            "AUH",
+            "LHE"
+          ],
+          [
+            "AUH",
+            "BOM"
+          ],
+          [
+            "AUH",
+            "DEL"
+          ],
+          [
+            "DXB",
+            "SHJ"
+          ],
+          [
+            "DXB",
+            "MCT"
+          ],
+          [
+            "DXB",
+            "FSD"
+          ],
+          [
+            "DXB",
+            "ISB"
+          ],
+          [
+            "DXB",
+            "LHE"
+          ],
+          [
+            "DXB",
+            "MUX"
+          ],
+          [
+            "DXB",
+            "PEW"
+          ],
+          [
+            "DXB",
+            "DOH"
+          ],
+          [
+            "DXB",
+            "TAS"
+          ],
+          [
+            "DXB",
+            "CMB"
+          ],
+          [
+            "DXB",
+            "DAC"
+          ],
+          [
+            "DXB",
+            "ATQ"
+          ],
+          [
+            "DXB",
+            "DEL"
+          ],
+          [
+            "DXB",
+            "JAI"
+          ],
+          [
+            "DXB",
+            "KUL"
+          ],
+          [
+            "DXB",
+            "PEK"
+          ],
+          [
+            "SHJ",
+            "FSD"
+          ],
+          [
+            "SHJ",
+            "ISB"
+          ],
+          [
+            "SHJ",
+            "PEW"
+          ],
+          [
+            "MCT",
+            "ISB"
+          ],
+          [
+            "MCT",
+            "KHI"
+          ],
+          [
+            "CJL",
+            "ISB"
+          ],
+          [
+            "CJL",
+            "PEW"
+          ],
+          [
+            "FSD",
+            "ISB"
+          ],
+          [
+            "GIL",
+            "ISB"
+          ],
+          [
+            "GIL",
+            "KDU"
+          ],
+          [
+            "ISB",
+            "KHI"
+          ],
+          [
+            "ISB",
+            "LHE"
+          ],
+          [
+            "ISB",
+            "MUX"
+          ],
+          [
+            "ISB",
+            "UET"
+          ],
+          [
+            "ISB",
+            "KDU"
+          ],
+          [
+            "ISB",
+            "DOH"
+          ],
+          [
+            "ISB",
+            "TAS"
+          ],
+          [
+            "ISB",
+            "PEK"
+          ],
+          [
+            "KHI",
+            "LHE"
+          ],
+          [
+            "KHI",
+            "MUX"
+          ],
+          [
+            "KHI",
+            "PEW"
+          ],
+          [
+            "KHI",
+            "UET"
+          ],
+          [
+            "LHE",
+            "MUX"
+          ],
+          [
+            "LHE",
+            "DOH"
+          ],
+          [
+            "DOH",
+            "BOM"
+          ],
+          [
+            "DOH",
+            "DEL"
+          ],
+          [
+            "AMD",
+            "BOM"
+          ],
+          [
+            "AMD",
+            "DEL"
+          ],
+          [
+            "BOM",
+            "CMB"
+          ],
+          [
+            "BOM",
+            "DEL"
+          ],
+          [
+            "CMB",
+            "DEL"
+          ],
+          [
+            "CMB",
+            "KUL"
+          ],
+          [
+            "DAC",
+            "DEL"
+          ],
+          [
+            "ATQ",
+            "DEL"
+          ],
+          [
+            "DEL",
+            "JAI"
+          ],
+          [
+            "DEL",
+            "BKK"
+          ],
+          [
+            "DEL",
+            "SIN"
+          ],
+          [
+            "BKK",
+            "KUL"
+          ],
+          [
+            "KUL",
+            "SIN"
+          ],
+          [
+            "KUL",
+            "PEK"
+          ],
+          [
+            "SIN",
+            "PEK"
+          ]
+        ],
+        "validation": [
+          [
+            "FRA",
+            "CDG"
+          ],
+          [
+            "FRA",
+            "DXB"
+          ],
+          [
+            "LHR",
+            "AUH"
+          ],
+          [
+            "LHR",
+            "KHI"
+          ],
+          [
+            "LHR",
+            "LHE"
+          ],
+          [
+            "JED",
+            "KHI"
+          ],
+          [
+            "AUH",
+            "MCT"
+          ],
+          [
+            "AUH",
+            "DOH"
+          ],
+          [
+            "DXB",
+            "BKK"
+          ],
+          [
+            "SHJ",
+            "LHE"
+          ],
+          [
+            "MCT",
+            "DOH"
+          ],
+          [
+            "FSD",
+            "LHE"
+          ],
+          [
+            "BOM",
+            "SIN"
+          ],
+          [
+            "CMB",
+            "SIN"
+          ],
+          [
+            "BKK",
+            "SIN"
+          ]
+        ],
+        "test": [
+          [
+            "FRA",
+            "DEL"
+          ],
+          [
+            "IST",
+            "IKA"
+          ],
+          [
+            "IST",
+            "DXB"
+          ],
+          [
+            "IST",
+            "ISB"
+          ],
+          [
+            "IST",
+            "TAS"
+          ],
+          [
+            "KBL",
+            "ISB"
+          ],
+          [
+            "DMM",
+            "KHI"
+          ],
+          [
+            "RUH",
+            "KWI"
+          ],
+          [
+            "RUH",
+            "LHE"
+          ],
+          [
+            "IKA",
+            "KWI"
+          ],
+          [
+            "IKA",
+            "DXB"
+          ],
+          [
+            "IKA",
+            "DOH"
+          ],
+          [
+            "AUH",
+            "ISB"
+          ],
+          [
+            "DXB",
+            "KHI"
+          ],
+          [
+            "DXB",
+            "UET"
+          ],
+          [
+            "DXB",
+            "AMD"
+          ],
+          [
+            "DXB",
+            "BOM"
+          ],
+          [
+            "DXB",
+            "SIN"
+          ],
+          [
+            "SHJ",
+            "KHI"
+          ],
+          [
+            "SHJ",
+            "MUX"
+          ],
+          [
+            "FSD",
+            "KHI"
+          ],
+          [
+            "ISB",
+            "PEW"
+          ],
+          [
+            "ISB",
+            "BKK"
+          ],
+          [
+            "ISB",
+            "KUL"
+          ],
+          [
+            "KHI",
+            "DOH"
+          ],
+          [
+            "MUX",
+            "UET"
+          ],
+          [
+            "DOH",
+            "BKK"
+          ],
+          [
+            "DOH",
+            "KUL"
+          ],
+          [
+            "DOH",
+            "SIN"
+          ],
+          [
+            "DAC",
+            "BKK"
+          ],
+          [
+            "BKK",
+            "PEK"
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 27,
+      "selected_config": {
+        "dim": 16,
+        "epochs": 300,
+        "seed": 27
+      },
+      "validation_trials": [
+        {
+          "dim": 16,
+          "epochs": 150,
+          "validation": {
+            "MRR": 0.180657,
+            "Hits@1": 0.06666666666666667,
+            "Hits@3": 0.13333333333333333,
+            "Hits@10": 0.4666666666666667,
+            "MeanRank": 15.033333333333333,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 16,
+          "epochs": 300,
+          "validation": {
+            "MRR": 0.194718,
+            "Hits@1": 0.1,
+            "Hits@3": 0.13333333333333333,
+            "Hits@10": 0.4666666666666667,
+            "MeanRank": 14.1,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 32,
+          "epochs": 150,
+          "validation": {
+            "MRR": 0.120653,
+            "Hits@1": 0.0,
+            "Hits@3": 0.03333333333333333,
+            "Hits@10": 0.3333333333333333,
+            "MeanRank": 12.266666666666667,
+            "queries": 30
+          }
+        },
+        {
+          "dim": 32,
+          "epochs": 300,
+          "validation": {
+            "MRR": 0.180871,
+            "Hits@1": 0.03333333333333333,
+            "Hits@3": 0.16666666666666666,
+            "Hits@10": 0.4666666666666667,
+            "MeanRank": 10.066666666666666,
+            "queries": 30
+          }
+        }
+      ],
+      "metrics": {
+        "TransE": {
+          "MRR": 0.36736,
+          "Hits@1": 0.20967741935483872,
+          "Hits@3": 0.41935483870967744,
+          "Hits@10": 0.6774193548387096,
+          "MeanRank": 7.838709677419355,
+          "queries": 62
+        },
+        "Popularity (training degree)": {
+          "MRR": 0.614345,
+          "Hits@1": 0.46774193548387094,
+          "Hits@3": 0.7741935483870968,
+          "Hits@10": 0.8387096774193549,
+          "MeanRank": 5.048387096774194,
+          "queries": 62
+        },
+        "Geographic nearest": {
+          "MRR": 0.389372,
+          "Hits@1": 0.25806451612903225,
+          "Hits@3": 0.3870967741935484,
+          "Hits@10": 0.6612903225806451,
+          "MeanRank": 7.629032258064516,
+          "queries": 62
+        },
+        "Common neighbors": {
+          "MRR": 0.517929,
+          "Hits@1": 0.3387096774193548,
+          "Hits@3": 0.6129032258064516,
+          "Hits@10": 0.8870967741935484,
+          "MeanRank": 4.459677419354839,
+          "queries": 62
+        },
+        "Random": {
+          "MRR": 0.250196,
+          "Hits@1": 0.12903225806451613,
+          "Hits@3": 0.22580645161290322,
+          "Hits@10": 0.45161290322580644,
+          "MeanRank": 11.0,
+          "queries": 62
+        },
+        "TransE connectivity only": {
+          "MRR": 0.357578,
+          "Hits@1": 0.1935483870967742,
+          "Hits@3": 0.46774193548387094,
+          "Hits@10": 0.6935483870967742,
+          "MeanRank": 7.967741935483871,
+          "queries": 62
+        }
+      },
+      "train_edges": 107,
+      "validation_edges": 15,
+      "test_edges": 31,
+      "loss": [
+        {
+          "epoch": 1,
+          "mean_hinge_loss": 1.088699220420601
+        },
+        {
+          "epoch": 25,
+          "mean_hinge_loss": 0.8964777712105088
+        },
+        {
+          "epoch": 50,
+          "mean_hinge_loss": 0.7882571758607184
+        },
+        {
+          "epoch": 75,
+          "mean_hinge_loss": 0.723911327710343
+        },
+        {
+          "epoch": 100,
+          "mean_hinge_loss": 0.6154583585333764
+        },
+        {
+          "epoch": 125,
+          "mean_hinge_loss": 0.5745742360725014
+        },
+        {
+          "epoch": 150,
+          "mean_hinge_loss": 0.5630077372582075
+        },
+        {
+          "epoch": 175,
+          "mean_hinge_loss": 0.5125763215543347
+        },
+        {
+          "epoch": 200,
+          "mean_hinge_loss": 0.5056850028351229
+        },
+        {
+          "epoch": 225,
+          "mean_hinge_loss": 0.4493991253729915
+        },
+        {
+          "epoch": 250,
+          "mean_hinge_loss": 0.4045746712882881
+        },
+        {
+          "epoch": 275,
+          "mean_hinge_loss": 0.386123316574985
+        },
+        {
+          "epoch": 300,
+          "mean_hinge_loss": 0.35204941669327117
+        }
+      ],
+      "splits": {
+        "train": [
+          [
+            "FRA",
+            "LHR"
+          ],
+          [
+            "FRA",
+            "CDG"
+          ],
+          [
+            "FRA",
+            "DOH"
+          ],
+          [
+            "FRA",
+            "DEL"
+          ],
+          [
+            "LHR",
+            "CDG"
+          ],
+          [
+            "LHR",
+            "IST"
+          ],
+          [
+            "LHR",
+            "AUH"
+          ],
+          [
+            "LHR",
+            "ISB"
+          ],
+          [
+            "LHR",
+            "KHI"
+          ],
+          [
+            "LHR",
+            "LHE"
+          ],
+          [
+            "LHR",
+            "DOH"
+          ],
+          [
+            "LHR",
+            "BOM"
+          ],
+          [
+            "CDG",
+            "IST"
+          ],
+          [
+            "CDG",
+            "DXB"
+          ],
+          [
+            "CDG",
+            "DOH"
+          ],
+          [
+            "IST",
+            "JED"
+          ],
+          [
+            "IST",
+            "KWI"
+          ],
+          [
+            "IST",
+            "DXB"
+          ],
+          [
+            "IST",
+            "ISB"
+          ],
+          [
+            "IST",
+            "TAS"
+          ],
+          [
+            "KBL",
+            "ISB"
+          ],
+          [
+            "KBL",
+            "TAS"
+          ],
+          [
+            "KBL",
+            "DEL"
+          ],
+          [
+            "BAH",
+            "DMM"
+          ],
+          [
+            "BAH",
+            "KWI"
+          ],
+          [
+            "BAH",
+            "DXB"
+          ],
+          [
+            "BAH",
+            "DOH"
+          ],
+          [
+            "DMM",
+            "RUH"
+          ],
+          [
+            "DMM",
+            "KWI"
+          ],
+          [
+            "DMM",
+            "DOH"
+          ],
+          [
+            "JED",
+            "RUH"
+          ],
+          [
+            "JED",
+            "DXB"
+          ],
+          [
+            "JED",
+            "ISB"
+          ],
+          [
+            "JED",
+            "KHI"
+          ],
+          [
+            "JED",
+            "LHE"
+          ],
+          [
+            "RUH",
+            "ISB"
+          ],
+          [
+            "RUH",
+            "LHE"
+          ],
+          [
+            "IKA",
+            "KWI"
+          ],
+          [
+            "IKA",
+            "DXB"
+          ],
+          [
+            "IKA",
+            "DOH"
+          ],
+          [
+            "IKA",
+            "TAS"
+          ],
+          [
+            "KWI",
+            "DXB"
+          ],
+          [
+            "KWI",
+            "KHI"
+          ],
+          [
+            "KWI",
+            "DOH"
+          ],
+          [
+            "AUH",
+            "DXB"
+          ],
+          [
+            "AUH",
+            "MCT"
+          ],
+          [
+            "AUH",
+            "ISB"
+          ],
+          [
+            "AUH",
+            "KHI"
+          ],
+          [
+            "AUH",
+            "LHE"
+          ],
+          [
+            "AUH",
+            "BOM"
+          ],
+          [
+            "AUH",
+            "DEL"
+          ],
+          [
+            "DXB",
+            "FSD"
+          ],
+          [
+            "DXB",
+            "ISB"
+          ],
+          [
+            "DXB",
+            "KHI"
+          ],
+          [
+            "DXB",
+            "BOM"
+          ],
+          [
+            "DXB",
+            "CMB"
+          ],
+          [
+            "DXB",
+            "DAC"
+          ],
+          [
+            "DXB",
+            "ATQ"
+          ],
+          [
+            "DXB",
+            "DEL"
+          ],
+          [
+            "DXB",
+            "JAI"
+          ],
+          [
+            "DXB",
+            "BKK"
+          ],
+          [
+            "DXB",
+            "KUL"
+          ],
+          [
+            "DXB",
+            "SIN"
+          ],
+          [
+            "DXB",
+            "PEK"
+          ],
+          [
+            "SHJ",
+            "FSD"
+          ],
+          [
+            "SHJ",
+            "LHE"
+          ],
+          [
+            "MCT",
+            "ISB"
+          ],
+          [
+            "MCT",
+            "KHI"
+          ],
+          [
+            "MCT",
+            "DOH"
+          ],
+          [
+            "CJL",
+            "ISB"
+          ],
+          [
+            "CJL",
+            "PEW"
+          ],
+          [
+            "FSD",
+            "ISB"
+          ],
+          [
+            "FSD",
+            "LHE"
+          ],
+          [
+            "GIL",
+            "ISB"
+          ],
+          [
+            "GIL",
+            "KDU"
+          ],
+          [
+            "ISB",
+            "MUX"
+          ],
+          [
+            "ISB",
+            "PEW"
+          ],
+          [
+            "ISB",
+            "UET"
+          ],
+          [
+            "ISB",
+            "KDU"
+          ],
+          [
+            "ISB",
+            "DOH"
+          ],
+          [
+            "ISB",
+            "TAS"
+          ],
+          [
+            "ISB",
+            "BKK"
+          ],
+          [
+            "ISB",
+            "PEK"
+          ],
+          [
+            "KHI",
+            "LHE"
+          ],
+          [
+            "KHI",
+            "MUX"
+          ],
+          [
+            "KHI",
+            "PEW"
+          ],
+          [
+            "KHI",
+            "UET"
+          ],
+          [
+            "KHI",
+            "DOH"
+          ],
+          [
+            "LHE",
+            "MUX"
+          ],
+          [
+            "DOH",
+            "DEL"
+          ],
+          [
+            "AMD",
+            "BOM"
+          ],
+          [
+            "AMD",
+            "DEL"
+          ],
+          [
+            "BOM",
+            "DEL"
+          ],
+          [
+            "BOM",
+            "SIN"
+          ],
+          [
+            "CMB",
+            "DEL"
+          ],
+          [
+            "CMB",
+            "SIN"
+          ],
+          [
+            "DAC",
+            "BKK"
+          ],
+          [
+            "ATQ",
+            "DEL"
+          ],
+          [
+            "DEL",
+            "JAI"
+          ],
+          [
+            "DEL",
+            "BKK"
+          ],
+          [
+            "DEL",
+            "SIN"
+          ],
+          [
+            "BKK",
+            "KUL"
+          ],
+          [
+            "BKK",
+            "SIN"
+          ],
+          [
+            "BKK",
+            "PEK"
+          ],
+          [
+            "KUL",
+            "SIN"
+          ],
+          [
+            "KUL",
+            "PEK"
+          ],
+          [
+            "SIN",
+            "PEK"
+          ]
+        ],
+        "validation": [
+          [
+            "FRA",
+            "DXB"
+          ],
+          [
+            "IST",
+            "IKA"
+          ],
+          [
+            "KBL",
+            "PEW"
+          ],
+          [
+            "RUH",
+            "KWI"
+          ],
+          [
+            "RUH",
+            "AUH"
+          ],
+          [
+            "RUH",
+            "KHI"
+          ],
+          [
+            "DXB",
+            "LHE"
+          ],
+          [
+            "DXB",
+            "PEW"
+          ],
+          [
+            "SHJ",
+            "KHI"
+          ],
+          [
+            "SHJ",
+            "MUX"
+          ],
+          [
+            "ISB",
+            "LHE"
+          ],
+          [
+            "ISB",
+            "KUL"
+          ],
+          [
+            "DOH",
+            "SIN"
+          ],
+          [
+            "BOM",
+            "CMB"
+          ],
+          [
+            "DAC",
+            "DEL"
+          ]
+        ],
+        "test": [
+          [
+            "FRA",
+            "IST"
+          ],
+          [
+            "LHR",
+            "DXB"
+          ],
+          [
+            "LHR",
+            "DEL"
+          ],
+          [
+            "IST",
+            "KHI"
+          ],
+          [
+            "IST",
+            "DOH"
+          ],
+          [
+            "KBL",
+            "IKA"
+          ],
+          [
+            "KBL",
+            "DXB"
+          ],
+          [
+            "BAH",
+            "KHI"
+          ],
+          [
+            "DMM",
+            "DXB"
+          ],
+          [
+            "DMM",
+            "KHI"
+          ],
+          [
+            "JED",
+            "DOH"
+          ],
+          [
+            "RUH",
+            "DXB"
+          ],
+          [
+            "RUH",
+            "DOH"
+          ],
+          [
+            "AUH",
+            "DOH"
+          ],
+          [
+            "DXB",
+            "SHJ"
+          ],
+          [
+            "DXB",
+            "MCT"
+          ],
+          [
+            "DXB",
+            "MUX"
+          ],
+          [
+            "DXB",
+            "UET"
+          ],
+          [
+            "DXB",
+            "DOH"
+          ],
+          [
+            "DXB",
+            "TAS"
+          ],
+          [
+            "DXB",
+            "AMD"
+          ],
+          [
+            "SHJ",
+            "ISB"
+          ],
+          [
+            "SHJ",
+            "PEW"
+          ],
+          [
+            "FSD",
+            "KHI"
+          ],
+          [
+            "ISB",
+            "KHI"
+          ],
+          [
+            "LHE",
+            "DOH"
+          ],
+          [
+            "MUX",
+            "UET"
+          ],
+          [
+            "DOH",
+            "BOM"
+          ],
+          [
+            "DOH",
+            "BKK"
+          ],
+          [
+            "DOH",
+            "KUL"
+          ],
+          [
+            "CMB",
+            "KUL"
+          ]
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "TransE": {
+      "MRR": {
+        "mean": 0.3463893333333334,
+        "std": 0.03202170352883944
+      },
+      "Hits@1": {
+        "mean": 0.18817204301075272,
+        "std": 0.04233337566673017
+      },
+      "Hits@3": {
+        "mean": 0.40322580645161293,
+        "std": 0.02280989616730799
+      },
+      "Hits@10": {
+        "mean": 0.6451612903225806,
+        "std": 0.03484269192692395
+      }
+    },
+    "Popularity (training degree)": {
+      "MRR": {
+        "mean": 0.5025346666666667,
+        "std": 0.08317717612555878
+      },
+      "Hits@1": {
+        "mean": 0.3655913978494623,
+        "std": 0.07488380794185008
+      },
+      "Hits@3": {
+        "mean": 0.5860215053763441,
+        "std": 0.1408150629431053
+      },
+      "Hits@10": {
+        "mean": 0.7473118279569894,
+        "std": 0.07938076914103981
+      }
+    },
+    "Geographic nearest": {
+      "MRR": {
+        "mean": 0.399406,
+        "std": 0.05024040931361925
+      },
+      "Hits@1": {
+        "mean": 0.26344086021505375,
+        "std": 0.046249060575497984
+      },
+      "Hits@3": {
+        "mean": 0.4032258064516128,
+        "std": 0.0603493126899023
+      },
+      "Hits@10": {
+        "mean": 0.6774193548387096,
+        "std": 0.060349312689902276
+      }
+    },
+    "Common neighbors": {
+      "MRR": {
+        "mean": 0.46724899999999997,
+        "std": 0.03939567289267523
+      },
+      "Hits@1": {
+        "mean": 0.28494623655913975,
+        "std": 0.07603298722435993
+      },
+      "Hits@3": {
+        "mean": 0.5268817204301075,
+        "std": 0.060826389779487955
+      },
+      "Hits@10": {
+        "mean": 0.7795698924731184,
+        "std": 0.0771650542710071
+      }
+    },
+    "Random": {
+      "MRR": {
+        "mean": 0.20000166666666663,
+        "std": 0.040551101459215075
+      },
+      "Hits@1": {
+        "mean": 0.06989247311827956,
+        "std": 0.05322309105705197
+      },
+      "Hits@3": {
+        "mean": 0.18817204301075272,
+        "std": 0.04233337566673017
+      },
+      "Hits@10": {
+        "mean": 0.5161290322580645,
+        "std": 0.0603493126899023
+      }
+    },
+    "TransE connectivity only": {
+      "MRR": {
+        "mean": 0.3420746666666667,
+        "std": 0.011846349911353379
+      },
+      "Hits@1": {
+        "mean": 0.18817204301075266,
+        "std": 0.020116437563300765
+      },
+      "Hits@3": {
+        "mean": 0.41935483870967744,
+        "std": 0.03950789907714802
+      },
+      "Hits@10": {
+        "mean": 0.6182795698924731,
+        "std": 0.054828166812825645
+      }
+    }
+  },
+  "hybrid_rule_filtering": {
+    "mode": "novel (all known edges excluded)",
+    "k": 5,
+    "total_suggestions": 1128,
+    "rejected": 692,
+    "rejected_pct": 61.35,
+    "by_aircraft": {
+      "A320-200": {
+        "suggestions": 188,
+        "rejected_by_rules": 95,
+        "rejected_pct": 50.53
+      },
+      "A380-800": {
+        "suggestions": 188,
+        "rejected_by_rules": 109,
+        "rejected_pct": 57.98
+      },
+      "ATR72-600": {
+        "suggestions": 188,
+        "rejected_by_rules": 166,
+        "rejected_pct": 88.3
+      },
+      "B737-800": {
+        "suggestions": 188,
+        "rejected_by_rules": 99,
+        "rejected_pct": 52.66
+      },
+      "B777-300ER": {
+        "suggestions": 188,
+        "rejected_by_rules": 114,
+        "rejected_pct": 60.64
+      },
+      "B787-9": {
+        "suggestions": 188,
+        "rejected_by_rules": 109,
+        "rejected_pct": 57.98
+      }
+    }
+  },
+  "demo_ISB_ATR72": {
+    "origin": "ISB",
+    "aircraft": "ATR 72-600",
+    "mode": "novel",
+    "suggestions": [
+      {
+        "airport": "IKA",
+        "transe_score": 1.3430685796371953,
+        "accepted": false,
+        "reasons": [
+          "distance 1995.4 km exceeds range 1528 km",
+          "would cross active restricted zone 'Prohibited Zone Bravo (fictional)'"
+        ],
+        "status": "hypothesis_only"
+      },
+      {
+        "airport": "SIN",
+        "transe_score": 1.4104498425481657,
+        "accepted": false,
+        "reasons": [
+          "distance 4829.4 km exceeds range 1528 km"
+        ],
+        "status": "hypothesis_only"
+      },
+      {
+        "airport": "KWI",
+        "transe_score": 1.454168271320949,
+        "accepted": false,
+        "reasons": [
+          "distance 2404.3 km exceeds range 1528 km"
+        ],
+        "status": "hypothesis_only"
+      },
+      {
+        "airport": "DEL",
+        "transe_score": 1.5061846588401173,
+        "accepted": true,
+        "reasons": [],
+        "status": "hypothesis_only"
+      },
+      {
+        "airport": "ATQ",
+        "transe_score": 1.5290043893698195,
+        "accepted": true,
+        "reasons": [],
+        "status": "hypothesis_only"
+      }
+    ],
+    "feasible_suggestions": [
+      {
+        "airport": "DEL",
+        "transe_score": 1.5061846588401173,
+        "accepted": true,
+        "reasons": [],
+        "status": "hypothesis_only"
+      },
+      {
+        "airport": "ATQ",
+        "transe_score": 1.5290043893698195,
+        "accepted": true,
+        "reasons": [],
+        "status": "hypothesis_only"
+      }
+    ],
+    "notice": "Predictions are hypotheses. They do not create segments or authorize flights."
+  },
+  "protocol": {
+    "task": "transductive recovery of curated undirected airport links",
+    "split": "approximately 70/10/20; minimum observed training degree preserved",
+    "selection": "validation filtered MRR, fixed four-config grid; no refit",
+    "validation_filter": "train and validation positives only; test positives not consulted",
+    "test_filter": "all known positives; both directions, average rank ties",
+    "training": "typed corruptions excluding TRAIN positives and self-links; hidden positives may be sampled as unknown negatives",
+    "features": "country, static category, runway bucket, operational status",
+    "excluded": "HubAirport, segment nodes, reachability and feasibility",
+    "limitations": "small curated graph; split std is not a confidence interval; TransE has symmetric-relation limitations; rejection rate is not link accuracy"
   }
- },
- "hybrid_rule_filtering": {
-  "k": 5,
-  "total_suggestions": 1140,
-  "rejected": 544,
-  "rejected_pct": 47.7,
-  "by_aircraft": {
-   "A320-200": {
-    "suggestions": 190,
-    "rejected_by_rules": 70,
-    "rejected_pct": 36.8
-   },
-   "A380-800": {
-    "suggestions": 190,
-    "rejected_by_rules": 80,
-    "rejected_pct": 42.1
-   },
-   "ATR72-600": {
-    "suggestions": 190,
-    "rejected_by_rules": 143,
-    "rejected_pct": 75.3
-   },
-   "B737-800": {
-    "suggestions": 190,
-    "rejected_by_rules": 80,
-    "rejected_pct": 42.1
-   },
-   "B777-300ER": {
-    "suggestions": 190,
-    "rejected_by_rules": 91,
-    "rejected_pct": 47.9
-   },
-   "B787-9": {
-    "suggestions": 190,
-    "rejected_by_rules": 80,
-    "rejected_pct": 42.1
-   }
-  }
- },
- "demo_ISB_ATR72": {
-  "from": "ISB",
-  "aircraft": "ATR 72-600",
-  "suggestions": [
-   {
-    "airport": "JED",
-    "transe_score": 1.776,
-    "accepted": false,
-    "reasons": [
-     "distance 3553 km exceeds range 1528 km"
-    ]
-   },
-   {
-    "airport": "SIN",
-    "transe_score": 2.115,
-    "accepted": false,
-    "reasons": [
-     "distance 4829 km exceeds range 1528 km"
-    ]
-   },
-   {
-    "airport": "SHJ",
-    "transe_score": 2.236,
-    "accepted": false,
-    "reasons": [
-     "distance 1908 km exceeds range 1528 km"
-    ]
-   },
-   {
-    "airport": "KWI",
-    "transe_score": 2.43,
-    "accepted": false,
-    "reasons": [
-     "distance 2404 km exceeds range 1528 km"
-    ]
-   },
-   {
-    "airport": "DMM",
-    "transe_score": 2.517,
-    "accepted": false,
-    "reasons": [
-     "distance 2349 km exceeds range 1528 km",
-     "would cross active hazard 'Thunderstorm line northern Gulf (fictional)'"
-    ]
-   }
-  ]
- }
 }

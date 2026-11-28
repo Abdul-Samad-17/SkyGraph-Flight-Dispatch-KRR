@@ -6,6 +6,7 @@ Dispatch rules (identical semantics to SPARQL_Queries/rules/*.ru):
   R4 isFeasibleFor    R5 hasDiversionCandidate   R6 HubAirport (degree >= HUB_MIN_DEGREE)
 """
 import os, sys
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from minirdf import *
 
@@ -30,8 +31,8 @@ class Derivations(dict):
 
 
 def load_graphs(onto=ONTO, kg=KG):
-    tbox = Graph(parse_turtle(open(onto, encoding="utf-8").read()))
-    abox = Graph(parse_turtle(open(kg, encoding="utf-8").read()))
+    tbox = Graph(parse_turtle(Path(onto).read_text(encoding="utf-8")))
+    abox = Graph(parse_turtle(Path(kg).read_text(encoding="utf-8")))
     return tbox, abox
 
 
@@ -148,12 +149,12 @@ class Reasoner:
                 L = g.value(r, F("runwayLengthM"))
                 if L is not None:
                     v = py(L)
-                    prem.append((r, F("runwayLengthM"), L))
+                    prem.extend([(a, F("hasRunway"), r), (r, F("runwayLengthM"), L)])
                     best = v if best is None else max(best, v)
             if best is not None:
                 ch |= self._infer((a, F("longestRunwayM"), lit_int(best)), "R0", "longest runway = MAX over the airport's runway lengths", prem)
         # R1 suitability
-        acs = [ac for ac in g.subjects(F("minRunwayM"), None)] if False else sorted({s for s, _, _ in g.triples(None, F("minRunwayM"), None)}, key=str)
+        acs = sorted({s for s, _, _ in g.triples(None, F("minRunwayM"), None)}, key=str)
         for a in sorted(g.instances(F("Airport")), key=str):
             lr = g.value(a, F("longestRunwayM"))
             if lr is None:
@@ -196,7 +197,8 @@ class Reasoner:
                     ch |= self._infer((s, F("isFeasibleFor"), ac), "R4",
                                       "not blocked, within range, both endpoints operational and suitable",
                                       [(s, F("connectsFrom"), fr), (s, F("connectsTo"), to), (fr, F("isSuitableFor"), ac), (to, F("isSuitableFor"), ac),
-                                       (fr, F("isOperational"), TRUE), (to, F("isOperational"), TRUE)])
+                                       (fr, F("isOperational"), TRUE), (to, F("isOperational"), TRUE),
+                                       (s, F("distanceKm"), g.value(s, F("distanceKm"))), (ac, F("rangeKm"), g.value(ac, F("rangeKm")))])
         # R5 diversion candidates
         for sc in sorted(g.instances(F("DispatchScenario")), key=str):
             ac, rem = g.value(sc, F("forAircraft")), g.value(sc, F("remainingRangeKm"))
@@ -206,14 +208,15 @@ class Reasoner:
                 a, d = g.value(pd, F("toAirport")), g.value(pd, F("distanceKm"))
                 if py(d) <= py(rem) and g.has(a, F("isSuitableFor"), ac) and TRUE in g.objects(a, F("isOperational")):
                     ch |= self._infer((sc, F("hasDiversionCandidate"), a), "R5", "suitable, operational airport within remaining range",
-                                      [(sc, F("forAircraft"), ac), (sc, F("remainingRangeKm"), rem), (pd, F("distanceKm"), d),
+                                      [(sc, F("forAircraft"), ac), (sc, F("remainingRangeKm"), rem),
+                                       (pd, F("ofScenario"), sc), (pd, F("toAirport"), a), (pd, F("distanceKm"), d),
                                        (a, F("isSuitableFor"), ac), (a, F("isOperational"), TRUE)])
         # R6 hubs
         for a in sorted(g.instances(F("Airport")), key=str):
             segs = set(g.subjects(F("connectsFrom"), a)) | set(g.subjects(F("connectsTo"), a))
             if len(segs) >= HUB_MIN_DEGREE:
                 ch |= self._infer((a, RDF_TYPE, F("HubAirport")), "R6", "airport has >= %d incident route segments (COUNT aggregation)" % HUB_MIN_DEGREE,
-                                  [(s, F("connectsFrom") if g.has(s, F("connectsFrom"), a) else F("connectsTo"), a) for s in sorted(segs, key=str)][:3])
+                                  [(s, F("connectsFrom") if g.has(s, F("connectsFrom"), a) else F("connectsTo"), a) for s in sorted(segs, key=str)])
         return ch
 
     def run(self):

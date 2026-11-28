@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "tests_count": 44,
+  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "steps": [
+    {
+      "step": "build_kg.py",
+      "exit_code": 0,
+      "seconds": 0.125
+    },
+    {
+      "step": "reasoner.py",
+      "exit_code": 0,
+      "seconds": 0.344
+    },
+    {
+      "step": "expected_results.py",
+      "exit_code": 0,
+      "seconds": 0.316
+    },
+    {
+      "step": "generate_reports.py",
+      "exit_code": 0,
+      "seconds": 0.379
+    },
+    {
+      "step": "sparql_verify.py",
+      "exit_code": 0,
+      "seconds": 12.528
+    },
+    {
+      "step": "embeddings.py",
+      "exit_code": 0,
+      "seconds": 15.067
+    },
+    {
+      "step": "evaluate.py",
+      "exit_code": 0,
+      "seconds": 0.496
+    },
+    {
+      "step": "demo_transcripts.py",
+      "exit_code": 0,
+      "seconds": 0.361
+    },
+    {
+      "step": "grounded_qa.py --compare",
+      "exit_code": 0,
+      "seconds": 1.646
+    },
+    {
+      "step": "make_visuals.py",
+      "exit_code": 0,
+      "seconds": 2.142
+    },
+    {
+      "step": "plot_phase2.py",
+      "exit_code": 0,
+      "seconds": 1.052
+    },
+    {
+      "step": "unittest discover",
+      "exit_code": 0
+    }
+  ],
+  "live_llm_experiment": "not part of offline rebuild; invoke grounded_qa.py --compare --live explicitly"
+}

@@ -64,9 +64,9 @@ def main():
           "| Hazards | %d |" % len(g.instances(F("WeatherHazard"))), "| Scenarios | %d |" % len(g.instances(F("DispatchScenario"))),
           "| Blocked segments (inferred) | %d |" % len(g.instances(F("BlockedSegment"))), "| Hub airports (inferred) | %d |" % len(g.instances(F("HubAirport"))), "",
           "## Explicit A-Box triples by rdf:type", "", "| Class | Type assertions |", "|---|---|"]
-    st += ["| %s | %d |" % kv for kv in types.most_common()]
+    st += ["| %s | %d |" % kv for kv in sorted(types.items(), key=lambda kv: (-kv[1], kv[0]))]
     st += ["", "## Explicit A-Box triples by property", "", "| Property | Triples |", "|---|---|"]
-    st += ["| %s | %d |" % kv for kv in props.most_common()]
+    st += ["| %s | %d |" % kv for kv in sorted(props.items(), key=lambda kv: (-kv[1], kv[0]))]
     st += ["", "## Inferred triples by rule", "", "| Rule | Triples |", "|---|---|"]
     st += ["| %s | %d |" % kv for kv in sorted(ic.items())]
     open(os.path.join(RES, "graph_statistics.md"), "w", encoding="utf-8").write("\n".join(st))

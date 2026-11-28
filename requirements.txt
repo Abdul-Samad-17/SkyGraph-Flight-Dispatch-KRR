@@ -1,0 +1,4 @@
+# Tested with Python 3.13.7. The dependency-free dispatcher can run without these.
+numpy==2.5.5
+rdflib==7.6.0
+owlrl==7.6.2

@@ -33,6 +33,10 @@ def poly_from(s):
 
 
 def build():
+    from validate_data import validate_dataset
+    problems = validate_dataset(DATA)
+    if problems:
+        raise ValueError("CSV validation failed: " + "; ".join(problems))
     airports = rdr("airports.csv"); runways = rdr("runways.csv"); countries = rdr("countries.csv")
     aircraft = rdr("aircraft.csv"); segments = rdr("segments.csv"); zones = rdr("zones.csv")
     hazards = rdr("hazards.csv"); scenarios = rdr("scenarios.csv")

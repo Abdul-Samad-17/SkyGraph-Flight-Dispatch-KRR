@@ -33,7 +33,7 @@ def compute_all(g):
             L = py(g.value(r, F("runwayLengthM")))
             if L > 3500:
                 rows.append((iata(a), g.value(r, F("designator")).value, L))
-    out["q02"] = (["iata", "designator", "length"], sorted(rows, key=lambda r: (-r[2], r[0])))
+    out["q02"] = (["iata", "designator", "length"], sorted(rows, key=lambda r: (-r[2], r[0], r[1])))
     # q03
     rows = []
     for h in g.instances(F("WeatherHazard")):
@@ -97,7 +97,7 @@ def compute_all(g):
         m = e1[0] if e1[1] == R("airport", "OPIS") else e1[1]
         for s2 in feas:
             e2 = ends(s2)
-            if s2 == s1 or R("airport", "OMDB") not in e2 or m not in e2: continue
+            if s2 == s1 or set(e2) != {m, R("airport", "OMDB")}: continue
             rows.append((iata(m), py(g.value(s1, F("distanceKm"))), py(g.value(s2, F("distanceKm"))),
                          round(py(g.value(s1, F("distanceKm"))) + py(g.value(s2, F("distanceKm"))), 1)))
     out["q09"] = (["via", "d1", "d2", "total"], sorted(rows, key=lambda r: (r[3], r[0])))

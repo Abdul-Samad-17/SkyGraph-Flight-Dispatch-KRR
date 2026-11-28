@@ -32,9 +32,9 @@
 | fd:WidebodyAircraft | 3 |
 | fd:NarrowbodyAircraft | 2 |
 | fd:RestrictedZone | 2 |
+| fd:AdvisoryZone | 1 |
 | fd:ProhibitedZone | 1 |
 | fd:TurbopropAircraft | 1 |
-| fd:AdvisoryZone | 1 |
 
 ## Explicit A-Box triples by property
 
@@ -43,31 +43,31 @@
 | fd:distanceKm | 247 |
 | rdfs:label | 233 |
 | fd:connectedTo | 153 |
-| fd:connectsTo | 153 |
 | fd:connectsFrom | 153 |
+| fd:connectsTo | 153 |
 | fd:ofScenario | 94 |
 | fd:toAirport | 94 |
-| fd:hasRunway | 60 |
 | fd:designator | 60 |
+| fd:hasRunway | 60 |
 | fd:runwayLengthM | 60 |
 | fd:crossesZone | 46 |
-| fd:icaoCode | 38 |
-| fd:latitude | 38 |
-| fd:longitude | 38 |
-| fd:locatedIn | 38 |
 | fd:iataCode | 38 |
+| fd:icaoCode | 38 |
 | fd:isOperational | 38 |
+| fd:latitude | 38 |
+| fd:locatedIn | 38 |
+| fd:longitude | 38 |
 | fd:affectedByHazard | 32 |
 | fd:isoCode | 21 |
 | fd:isActive | 9 |
+| fd:cruiseSpeedKmh | 6 |
+| fd:currentLatitude | 6 |
+| fd:currentLongitude | 6 |
 | fd:forAircraft | 6 |
+| fd:icaoTypeCode | 6 |
 | fd:minRunwayM | 6 |
 | fd:rangeKm | 6 |
-| fd:icaoTypeCode | 6 |
-| fd:currentLongitude | 6 |
 | fd:remainingRangeKm | 6 |
-| fd:currentLatitude | 6 |
-| fd:cruiseSpeedKmh | 6 |
 | fd:hazardType | 5 |
 | fd:severity | 5 |
 

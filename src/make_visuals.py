@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, FancyBboxPatch, FancyArrowPatch
 from routing import *
-import make_dataset as md
+import independent_check as data_check
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Visualization")
 ZC = {"RestrictedZone": "#d62728", "ProhibitedZone": "#8c1c1c", "AdvisoryZone": "#bcbd22"}
@@ -14,11 +14,12 @@ HC = {"Thunderstorm": "#1f77b4", "Turbulence": "#9ecae1", "VolcanicAsh": "#7f7f7
 
 
 def base_map(ax, kg, title):
-    for z in md.ZONES:
+    snapshot = data_check.compute()
+    for z in snapshot["zinfo"].values():
         ax.add_patch(Polygon(z[4], closed=True, fc=ZC[z[2]], ec=ZC[z[2]], alpha=0.18 if z[3] else 0.06, ls="-" if z[3] else "--", lw=1.2))
         cx = sum(p[0] for p in z[4]) / len(z[4]); cy = sum(p[1] for p in z[4]) / len(z[4])
         ax.text(cx, cy, z[0] + ("" if z[3] else "\n(inactive)"), ha="center", va="center", fontsize=7, color=ZC[z[2]], clip_on=True)
-    for h in md.HAZARDS:
+    for h in snapshot["hinfo"].values():
         ax.add_patch(Polygon(h[5], closed=True, fc=HC[h[2]], ec=HC[h[2]], alpha=0.30 if h[4] else 0.08, hatch="//" if h[4] else None, lw=1))
         cx = sum(p[0] for p in h[5]) / len(h[5]); cy = sum(p[1] for p in h[5]) / len(h[5])
         ax.text(cx, cy, "%s\nsev %d%s" % (h[0], h[3], "" if h[4] else " (expired)"), ha="center", va="center", fontsize=6.5, color="#222", clip_on=True)
