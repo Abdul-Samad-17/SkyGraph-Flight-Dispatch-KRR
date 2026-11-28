@@ -1,0 +1,2001 @@
+{
+  "format_version": 1,
+  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
+  "audited_at_utc": "2026-11-28T12:32:13.447161+00:00",
+  "sources": {
+    "format_version": 1,
+    "commits": {
+      "davidmegginson/ourairports-data": {
+        "sha": "1e084138da34cf3497ced75ab0077dab8bed531b",
+        "committed_at": "2026-11-28T02:53:13Z",
+        "metadata_url": "https://api.github.com/repos/davidmegginson/ourairports-data/commits/main"
+      },
+      "junzis/openap": {
+        "sha": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "committed_at": "2026-09-22T20:10:04Z",
+        "metadata_url": "https://api.github.com/repos/junzis/openap/commits/master"
+      }
+    },
+    "sources": [
+      {
+        "key": "ourairports_airports",
+        "provider_repository": "davidmegginson/ourairports-data",
+        "provider_commit": "1e084138da34cf3497ced75ab0077dab8bed531b",
+        "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/1e084138da34cf3497ced75ab0077dab8bed531b/airports.csv",
+        "accessed_at_utc": "2026-11-28T12:17:59.253795+00:00",
+        "status": "downloaded",
+        "cache_file": "ourairports_airports.csv",
+        "bytes": 12765133,
+        "sha256": "fe8548a0c8c63e868ab9575614d7ebc14c625119c1e4d2b065432ed930ce00fb"
+      },
+      {
+        "key": "ourairports_runways",
+        "provider_repository": "davidmegginson/ourairports-data",
+        "provider_commit": "1e084138da34cf3497ced75ab0077dab8bed531b",
+        "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/1e084138da34cf3497ced75ab0077dab8bed531b/runways.csv",
+        "accessed_at_utc": "2026-11-28T12:18:10.541392+00:00",
+        "status": "downloaded",
+        "cache_file": "ourairports_runways.csv",
+        "bytes": 4090686,
+        "sha256": "e51215a90679dcbb653e8df68dde617b19c3f32754bddafe3a98505e6d3cdead"
+      },
+      {
+        "key": "openap_a388",
+        "provider_repository": "junzis/openap",
+        "provider_commit": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/a388.yml",
+        "accessed_at_utc": "2026-11-28T12:18:13.981924+00:00",
+        "status": "downloaded",
+        "cache_file": "openap_a388.yml",
+        "bytes": 646,
+        "sha256": "1281a4ca4c6bb24bbd14b91cba798da198b407b91f37a425c15111d727b7e8aa"
+      },
+      {
+        "key": "openap_b77w",
+        "provider_repository": "junzis/openap",
+        "provider_commit": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/b77w.yml",
+        "accessed_at_utc": "2026-11-28T12:18:14.529742+00:00",
+        "status": "downloaded",
+        "cache_file": "openap_b77w.yml",
+        "bytes": 594,
+        "sha256": "677a6d6cc848e2497eecb531a7d922e5a59ab6582e9af0e420dac1855dfd2807"
+      },
+      {
+        "key": "openap_b789",
+        "provider_repository": "junzis/openap",
+        "provider_commit": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/b789.yml",
+        "accessed_at_utc": "2026-11-28T12:18:15.041656+00:00",
+        "status": "downloaded",
+        "cache_file": "openap_b789.yml",
+        "bytes": 668,
+        "sha256": "648bbb3887c3dc746d0738e7916eac75b5d549098b2a2081b2e3f2b85a66d0de"
+      },
+      {
+        "key": "openap_a320",
+        "provider_repository": "junzis/openap",
+        "provider_commit": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/a320.yml",
+        "accessed_at_utc": "2026-11-28T12:18:15.556979+00:00",
+        "status": "downloaded",
+        "cache_file": "openap_a320.yml",
+        "bytes": 834,
+        "sha256": "b78f5073cb07f55ad6a84a921307b927104cd4e5cdb600de6e0f394a4f4d0fda"
+      },
+      {
+        "key": "openap_b738",
+        "provider_repository": "junzis/openap",
+        "provider_commit": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/b738.yml",
+        "accessed_at_utc": "2026-11-28T12:18:16.046607+00:00",
+        "status": "downloaded",
+        "cache_file": "openap_b738.yml",
+        "bytes": 674,
+        "sha256": "be9001602c3677298315d52bbb373782d892e04f0b32d08167f53f025ba3ab30"
+      },
+      {
+        "key": "openap_at76",
+        "provider_repository": "junzis/openap",
+        "provider_commit": "a19a1cd559aa51c2ff385a71ee1884a53d866a33",
+        "url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/at76.yml",
+        "accessed_at_utc": "2026-11-28T12:18:16.559860+00:00",
+        "status": "unavailable_at_pinned_path",
+        "http_status": 404
+      }
+    ]
+  },
+  "thresholds": {
+    "coordinate_distance_km": 1.0,
+    "longest_runway_absolute_difference_m": 50.0
+  },
+  "airports": [
+    {
+      "icao": "OPIS",
+      "iata": "ISB",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPIS",
+      "source_iata": "ISB",
+      "source_icao": "OPIS",
+      "source_name": "Islamabad International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPIS/",
+      "curated_latitude": 33.5607,
+      "curated_longitude": 72.8516,
+      "source_latitude": 33.549,
+      "source_longitude": 72.82566,
+      "coordinate_distance_km": 2.7332,
+      "coordinate_status": "review_difference",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3658,
+      "source_longest_open_runway_m": 3657.9,
+      "longest_runway_delta_m": 0.1,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OPKC",
+      "iata": "KHI",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPKC",
+      "source_iata": "KHI",
+      "source_icao": "OPKC",
+      "source_name": "Jinnah International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPKC/",
+      "curated_latitude": 24.9065,
+      "curated_longitude": 67.1608,
+      "source_latitude": 24.9065,
+      "source_longitude": 67.160797,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3400,
+      "source_longest_open_runway_m": 3400.04,
+      "longest_runway_delta_m": -0.04,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OPLA",
+      "iata": "LHE",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPLA",
+      "source_iata": "LHE",
+      "source_icao": "OPLA",
+      "source_name": "Allama Iqbal International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPLA/",
+      "curated_latitude": 31.5216,
+      "curated_longitude": 74.4036,
+      "source_latitude": 31.521601,
+      "source_longitude": 74.403603,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3360,
+      "source_longest_open_runway_m": 3360.12,
+      "longest_runway_delta_m": -0.12,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OPPS",
+      "iata": "PEW",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPPS",
+      "source_iata": "PEW",
+      "source_icao": "OPPS",
+      "source_name": "Bacha Khan International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPPS/",
+      "curated_latitude": 33.9939,
+      "curated_longitude": 71.5146,
+      "source_latitude": 33.9939,
+      "source_longitude": 71.514603,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 2743,
+      "source_longest_open_runway_m": 2743.2,
+      "longest_runway_delta_m": -0.2,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OPMT",
+      "iata": "MUX",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPMT",
+      "source_iata": "MUX",
+      "source_icao": "OPMT",
+      "source_name": "Multan International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPMT/",
+      "curated_latitude": 30.2032,
+      "curated_longitude": 71.4191,
+      "source_latitude": 30.203199,
+      "source_longitude": 71.419098,
+      "coordinate_distance_km": 0.0002,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 3200,
+      "source_longest_open_runway_m": 3765.19,
+      "longest_runway_delta_m": -565.19,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OPFA",
+      "iata": "FSD",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPFA",
+      "source_iata": "LYP",
+      "source_icao": "OPFA",
+      "source_name": "Faisalabad International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPFA/",
+      "curated_latitude": 31.365,
+      "curated_longitude": 72.9948,
+      "source_latitude": 31.364923,
+      "source_longitude": 72.995319,
+      "coordinate_distance_km": 0.05,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3050,
+      "source_longest_open_runway_m": 2841.96,
+      "longest_runway_delta_m": 208.04,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OPQT",
+      "iata": "UET",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPQT",
+      "source_iata": "UET",
+      "source_icao": "OPQT",
+      "source_name": "Quetta International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPQT/",
+      "curated_latitude": 30.2514,
+      "curated_longitude": 66.9378,
+      "source_latitude": 30.2514,
+      "source_longitude": 66.937798,
+      "coordinate_distance_km": 0.0002,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3000,
+      "source_longest_open_runway_m": 3657.9,
+      "longest_runway_delta_m": -657.9,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OPSD",
+      "iata": "KDU",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPSD",
+      "source_iata": "KDU",
+      "source_icao": "OPSD",
+      "source_name": "Skardu International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPSD/",
+      "curated_latitude": 35.3355,
+      "curated_longitude": 75.536,
+      "source_latitude": 35.33866,
+      "source_longitude": 75.538648,
+      "coordinate_distance_km": 0.4256,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 2743,
+      "source_longest_open_runway_m": 3656.08,
+      "longest_runway_delta_m": -913.08,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OPGT",
+      "iata": "GIL",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPGT",
+      "source_iata": "GIL",
+      "source_icao": "OPGT",
+      "source_name": "Gilgit Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPGT/",
+      "curated_latitude": 35.9188,
+      "curated_longitude": 74.3336,
+      "source_latitude": 35.918800354003906,
+      "source_longitude": 74.33360290527344,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 1830,
+      "source_longest_open_runway_m": 1645.92,
+      "longest_runway_delta_m": 184.08,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "false",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OPCH",
+      "iata": "CJL",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OPCH",
+      "source_iata": "CJL",
+      "source_icao": "OPCH",
+      "source_name": "Chitral Airport",
+      "source_airport_url": "https://ourairports.com/airports/OPCH/",
+      "curated_latitude": 35.8866,
+      "curated_longitude": 71.8006,
+      "source_latitude": 35.886213,
+      "source_longitude": 71.799922,
+      "coordinate_distance_km": 0.0747,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 1524,
+      "source_longest_open_runway_m": 1749.86,
+      "longest_runway_delta_m": -225.86,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OMDB",
+      "iata": "DXB",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OMDB",
+      "source_iata": "DXB",
+      "source_icao": "OMDB",
+      "source_name": "Dubai International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OMDB/",
+      "curated_latitude": 25.2528,
+      "curated_longitude": 55.3644,
+      "source_latitude": 25.24979,
+      "source_longitude": 55.370992,
+      "coordinate_distance_km": 0.7427,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4447,
+      "source_longest_open_runway_m": 4447.03,
+      "longest_runway_delta_m": -0.03,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OMAA",
+      "iata": "AUH",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OMAA",
+      "source_iata": "AUH",
+      "source_icao": "OMAA",
+      "source_name": "Zayed International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OMAA/",
+      "curated_latitude": 24.433,
+      "curated_longitude": 54.6511,
+      "source_latitude": 24.440966,
+      "source_longitude": 54.649237,
+      "coordinate_distance_km": 0.9056,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4100,
+      "source_longest_open_runway_m": 4105.96,
+      "longest_runway_delta_m": -5.96,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OMSJ",
+      "iata": "SHJ",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OMSJ",
+      "source_iata": "SHJ",
+      "source_icao": "OMSJ",
+      "source_name": "Sharjah International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OMSJ/",
+      "curated_latitude": 25.3286,
+      "curated_longitude": 55.5172,
+      "source_latitude": 25.3286,
+      "source_longitude": 55.5172,
+      "coordinate_distance_km": 0.0,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 4060,
+      "source_longest_open_runway_m": 4059.94,
+      "longest_runway_delta_m": 0.06,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OTHH",
+      "iata": "DOH",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OTHH",
+      "source_iata": "DOH",
+      "source_icao": "OTHH",
+      "source_name": "Hamad International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OTHH/",
+      "curated_latitude": 25.2731,
+      "curated_longitude": 51.6081,
+      "source_latitude": 25.273056,
+      "source_longitude": 51.608056,
+      "coordinate_distance_km": 0.0066,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4850,
+      "source_longest_open_runway_m": 4849.98,
+      "longest_runway_delta_m": 0.02,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OBBI",
+      "iata": "BAH",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OBBI",
+      "source_iata": "BAH",
+      "source_icao": "OBBI",
+      "source_name": "Bahrain International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OBBI/",
+      "curated_latitude": 26.2708,
+      "curated_longitude": 50.6336,
+      "source_latitude": 26.267295,
+      "source_longitude": 50.63764,
+      "coordinate_distance_km": 0.5605,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3964,
+      "source_longest_open_runway_m": 3956.0,
+      "longest_runway_delta_m": 8.0,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OKBK",
+      "iata": "KWI",
+      "match_method": "iata_fallback",
+      "source_ident": "OKKK",
+      "source_iata": "KWI",
+      "source_icao": "OKKK",
+      "source_name": "Kuwait International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OKKK/",
+      "curated_latitude": 29.2266,
+      "curated_longitude": 47.9689,
+      "source_latitude": 29.224487,
+      "source_longitude": 47.969813,
+      "coordinate_distance_km": 0.2511,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 3,
+      "curated_longest_runway_m": 3500,
+      "source_longest_open_runway_m": 4579.92,
+      "longest_runway_delta_m": -1079.92,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OOMS",
+      "iata": "MCT",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OOMS",
+      "source_iata": "MCT",
+      "source_icao": "OOMS",
+      "source_name": "Muscat International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OOMS/",
+      "curated_latitude": 23.5933,
+      "curated_longitude": 58.2844,
+      "source_latitude": 23.600218,
+      "source_longitude": 58.285268,
+      "coordinate_distance_km": 0.7743,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 4080.05,
+      "longest_runway_delta_m": -80.05,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "OERK",
+      "iata": "RUH",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OERK",
+      "source_iata": "RUH",
+      "source_icao": "OERK",
+      "source_name": "King Khalid International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OERK/",
+      "curated_latitude": 24.9576,
+      "curated_longitude": 46.6988,
+      "source_latitude": 24.9576,
+      "source_longitude": 46.698799,
+      "coordinate_distance_km": 0.0001,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4205,
+      "source_longest_open_runway_m": 4205.02,
+      "longest_runway_delta_m": -0.02,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OEJN",
+      "iata": "JED",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OEJN",
+      "source_iata": "JED",
+      "source_icao": "OEJN",
+      "source_name": "King Abdulaziz International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OEJN/",
+      "curated_latitude": 21.6796,
+      "curated_longitude": 39.1565,
+      "source_latitude": 21.680241,
+      "source_longitude": 39.157436,
+      "coordinate_distance_km": 0.1201,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 3,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 3999.89,
+      "longest_runway_delta_m": 0.11,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OEDF",
+      "iata": "DMM",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OEDF",
+      "source_iata": "DMM",
+      "source_icao": "OEDF",
+      "source_name": "King Fahd International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OEDF/",
+      "curated_latitude": 26.4712,
+      "curated_longitude": 49.7979,
+      "source_latitude": 26.4691,
+      "source_longitude": 49.798209,
+      "coordinate_distance_km": 0.2355,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 4000.2,
+      "longest_runway_delta_m": -0.2,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "VIDP",
+      "iata": "DEL",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VIDP",
+      "source_iata": "DEL",
+      "source_icao": "VIDP",
+      "source_name": "Indira Gandhi International Airport",
+      "source_airport_url": "https://ourairports.com/airports/VIDP/",
+      "curated_latitude": 28.5562,
+      "curated_longitude": 77.1,
+      "source_latitude": 28.55563,
+      "source_longitude": 77.09519,
+      "coordinate_distance_km": 0.474,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 3,
+      "source_open_runway_count": 4,
+      "curated_longest_runway_m": 4430,
+      "source_longest_open_runway_m": 4429.96,
+      "longest_runway_delta_m": 0.04,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "VABB",
+      "iata": "BOM",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VABB",
+      "source_iata": "BOM",
+      "source_icao": "VABB",
+      "source_name": "Chhatrapati Shivaji Maharaj International Airport",
+      "source_airport_url": "https://ourairports.com/airports/VABB/",
+      "curated_latitude": 19.0887,
+      "curated_longitude": 72.8679,
+      "source_latitude": 19.088699,
+      "source_longitude": 72.867897,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3445,
+      "source_longest_open_runway_m": 3508.55,
+      "longest_runway_delta_m": -63.55,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "VIAR",
+      "iata": "ATQ",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VIAR",
+      "source_iata": "ATQ",
+      "source_icao": "VIAR",
+      "source_name": "Sri Guru Ram Das Ji International Airport",
+      "source_airport_url": "https://ourairports.com/airports/VIAR/",
+      "curated_latitude": 31.7096,
+      "curated_longitude": 74.7973,
+      "source_latitude": 31.7096,
+      "source_longitude": 74.797302,
+      "coordinate_distance_km": 0.0002,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 3658,
+      "source_longest_open_runway_m": 3657.6,
+      "longest_runway_delta_m": 0.4,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "VIJP",
+      "iata": "JAI",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VIJP",
+      "source_iata": "JAI",
+      "source_icao": "VIJP",
+      "source_name": "Jaipur International Airport",
+      "source_airport_url": "https://ourairports.com/airports/VIJP/",
+      "curated_latitude": 26.8242,
+      "curated_longitude": 75.8122,
+      "source_latitude": 26.8242,
+      "source_longitude": 75.812202,
+      "coordinate_distance_km": 0.0002,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 2743,
+      "source_longest_open_runway_m": 2797.15,
+      "longest_runway_delta_m": -54.15,
+      "runway_status": "review_difference",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "VAAH",
+      "iata": "AMD",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VAAH",
+      "source_iata": "AMD",
+      "source_icao": "VAAH",
+      "source_name": "Sardar Vallabh Patel International Airport",
+      "source_airport_url": "https://ourairports.com/airports/VAAH/",
+      "curated_latitude": 23.0772,
+      "curated_longitude": 72.6347,
+      "source_latitude": 23.0772,
+      "source_longitude": 72.634697,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 3505,
+      "source_longest_open_runway_m": 3504.9,
+      "longest_runway_delta_m": 0.1,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OAKB",
+      "iata": "KBL",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OAKB",
+      "source_iata": "KBL",
+      "source_icao": "OAKB",
+      "source_name": "Kabul International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OAKB/",
+      "curated_latitude": 34.5659,
+      "curated_longitude": 69.2123,
+      "source_latitude": 34.565899,
+      "source_longitude": 69.212303,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 3500,
+      "source_longest_open_runway_m": 3500.02,
+      "longest_runway_delta_m": -0.02,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "OIIE",
+      "iata": "IKA",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "OIIE",
+      "source_iata": "IKA",
+      "source_icao": "OIIE",
+      "source_name": "Imam Khomeini International Airport",
+      "source_airport_url": "https://ourairports.com/airports/OIIE/",
+      "curated_latitude": 35.4161,
+      "curated_longitude": 51.1522,
+      "source_latitude": 35.416099548339844,
+      "source_longitude": 51.152198791503906,
+      "coordinate_distance_km": 0.0001,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4200,
+      "source_longest_open_runway_m": 4197.71,
+      "longest_runway_delta_m": 2.29,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "UTTT",
+      "iata": "TAS",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "UTTT",
+      "source_iata": "TAS",
+      "source_icao": "UZTT",
+      "source_name": "Tashkent International Airport",
+      "source_airport_url": "https://ourairports.com/airports/UTTT/",
+      "curated_latitude": 41.2579,
+      "curated_longitude": 69.2812,
+      "source_latitude": 41.2579,
+      "source_longitude": 69.281197,
+      "coordinate_distance_km": 0.0003,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 3999.89,
+      "longest_runway_delta_m": 0.11,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "LTFM",
+      "iata": "IST",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "LTFM",
+      "source_iata": "IST",
+      "source_icao": "LTFM",
+      "source_name": "\u0130stanbul Airport",
+      "source_airport_url": "https://ourairports.com/airports/LTFM/",
+      "curated_latitude": 41.2753,
+      "curated_longitude": 28.7519,
+      "source_latitude": 41.274874,
+      "source_longitude": 28.732136,
+      "coordinate_distance_km": 1.6523,
+      "coordinate_status": "review_difference",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 6,
+      "curated_longest_runway_m": 4100,
+      "source_longest_open_runway_m": 4099.86,
+      "longest_runway_delta_m": 0.14,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "EGLL",
+      "iata": "LHR",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "EGLL",
+      "source_iata": "LHR",
+      "source_icao": "EGLL",
+      "source_name": "London Heathrow Airport",
+      "source_airport_url": "https://ourairports.com/airports/EGLL/",
+      "curated_latitude": 51.47,
+      "curated_longitude": -0.4543,
+      "source_latitude": 51.470748,
+      "source_longitude": -0.459909,
+      "coordinate_distance_km": 0.3973,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 2,
+      "curated_longest_runway_m": 3902,
+      "source_longest_open_runway_m": 3901.14,
+      "longest_runway_delta_m": 0.86,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "EDDF",
+      "iata": "FRA",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "EDDF",
+      "source_iata": "FRA",
+      "source_icao": "EDDF",
+      "source_name": "Frankfurt Main Airport",
+      "source_airport_url": "https://ourairports.com/airports/EDDF/",
+      "curated_latitude": 50.0379,
+      "curated_longitude": 8.5622,
+      "source_latitude": 50.026706,
+      "source_longitude": 8.55835,
+      "coordinate_distance_km": 1.2747,
+      "coordinate_status": "review_difference",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 4,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 3999.89,
+      "longest_runway_delta_m": 0.11,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "LFPG",
+      "iata": "CDG",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "LFPG",
+      "source_iata": "CDG",
+      "source_icao": "LFPG",
+      "source_name": "Charles de Gaulle International Airport",
+      "source_airport_url": "https://ourairports.com/airports/LFPG/",
+      "curated_latitude": 49.0097,
+      "curated_longitude": 2.5479,
+      "source_latitude": 49.00896,
+      "source_longitude": 2.554117,
+      "coordinate_distance_km": 0.4609,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 5,
+      "curated_longest_runway_m": 4215,
+      "source_longest_open_runway_m": 4215.08,
+      "longest_runway_delta_m": -0.08,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "VTBS",
+      "iata": "BKK",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VTBS",
+      "source_iata": "BKK",
+      "source_icao": "VTBS",
+      "source_name": "Suvarnabhumi Airport",
+      "source_airport_url": "https://ourairports.com/airports/VTBS/",
+      "curated_latitude": 13.69,
+      "curated_longitude": 100.7501,
+      "source_latitude": 13.6811,
+      "source_longitude": 100.747002,
+      "coordinate_distance_km": 1.0447,
+      "coordinate_status": "review_difference",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 3,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 3999.89,
+      "longest_runway_delta_m": 0.11,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "WSSS",
+      "iata": "SIN",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "WSSS",
+      "source_iata": "SIN",
+      "source_icao": "WSSS",
+      "source_name": "Singapore Changi Airport",
+      "source_airport_url": "https://ourairports.com/airports/WSSS/",
+      "curated_latitude": 1.3644,
+      "curated_longitude": 103.9915,
+      "source_latitude": 1.35019,
+      "source_longitude": 103.994003,
+      "coordinate_distance_km": 1.6044,
+      "coordinate_status": "review_difference",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 3,
+      "curated_longest_runway_m": 4000,
+      "source_longest_open_runway_m": 3999.89,
+      "longest_runway_delta_m": 0.11,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "review_difference"
+    },
+    {
+      "icao": "WMKK",
+      "iata": "KUL",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "WMKK",
+      "source_iata": "KUL",
+      "source_icao": "WMKK",
+      "source_name": "Kuala Lumpur International Airport",
+      "source_airport_url": "https://ourairports.com/airports/WMKK/",
+      "curated_latitude": 2.7456,
+      "curated_longitude": 101.7099,
+      "source_latitude": 2.74558,
+      "source_longitude": 101.709999,
+      "coordinate_distance_km": 0.0112,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 3,
+      "curated_longest_runway_m": 4124,
+      "source_longest_open_runway_m": 4123.94,
+      "longest_runway_delta_m": 0.06,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "ZBAA",
+      "iata": "PEK",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "ZBAA",
+      "source_iata": "PEK",
+      "source_icao": "ZBAA",
+      "source_name": "Beijing Capital International Airport",
+      "source_airport_url": "https://ourairports.com/airports/ZBAA/",
+      "curated_latitude": 40.0799,
+      "curated_longitude": 116.6031,
+      "source_latitude": 40.077349,
+      "source_longitude": 116.596702,
+      "coordinate_distance_km": 0.6138,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 2,
+      "source_open_runway_count": 3,
+      "curated_longest_runway_m": 3800,
+      "source_longest_open_runway_m": 3799.94,
+      "longest_runway_delta_m": 0.06,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "VGHS",
+      "iata": "DAC",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VGHS",
+      "source_iata": "DAC",
+      "source_icao": "VGHS",
+      "source_name": "Hazrat Shahjalal International Airport",
+      "source_airport_url": "https://ourairports.com/airports/VGHS/",
+      "curated_latitude": 23.8433,
+      "curated_longitude": 90.3978,
+      "source_latitude": 23.843347,
+      "source_longitude": 90.397783,
+      "coordinate_distance_km": 0.0055,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 3200,
+      "source_longest_open_runway_m": 3200.1,
+      "longest_runway_delta_m": -0.1,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    },
+    {
+      "icao": "VCBI",
+      "iata": "CMB",
+      "match_method": "icao_or_provider_identifier",
+      "source_ident": "VCBI",
+      "source_iata": "CMB",
+      "source_icao": "VCBI",
+      "source_name": "Bandaranaike International Colombo Airport",
+      "source_airport_url": "https://ourairports.com/airports/VCBI/",
+      "curated_latitude": 7.1808,
+      "curated_longitude": 79.8841,
+      "source_latitude": 7.180759906768799,
+      "source_longitude": 79.88410186767578,
+      "coordinate_distance_km": 0.0045,
+      "coordinate_status": "within_1_km",
+      "curated_runway_count": 1,
+      "source_open_runway_count": 1,
+      "curated_longest_runway_m": 3350,
+      "source_longest_open_runway_m": 3350.06,
+      "longest_runway_delta_m": -0.06,
+      "runway_status": "within_50_m",
+      "curated_operational_flag": "true",
+      "operational_status_verification": "not_attempted; fictional snapshot flag, not live operational data",
+      "status": "reference_agreement_within_declared_tolerances"
+    }
+  ],
+  "runways": [
+    {
+      "airport_icao": "OPIS",
+      "designator": "15/33",
+      "curated_length_m": 3658,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "OPKC",
+      "designator": "07R/25L",
+      "curated_length_m": 3200,
+      "matched_source_runways": [
+        {
+          "le_ident": "07R",
+          "he_ident": "25L",
+          "closed": "0",
+          "length_m": 3400.04
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OPKC",
+      "designator": "07L/25R",
+      "curated_length_m": 3400,
+      "matched_source_runways": [
+        {
+          "le_ident": "07L",
+          "he_ident": "25R",
+          "closed": "0",
+          "length_m": 3200.4
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OPLA",
+      "designator": "18R/36L",
+      "curated_length_m": 3360,
+      "matched_source_runways": [
+        {
+          "le_ident": "18R",
+          "he_ident": "36L",
+          "closed": "0",
+          "length_m": 2743.2
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OPLA",
+      "designator": "18L/36R",
+      "curated_length_m": 2743,
+      "matched_source_runways": [
+        {
+          "le_ident": "18L",
+          "he_ident": "36R",
+          "closed": "0",
+          "length_m": 3360.12
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OPPS",
+      "designator": "17/35",
+      "curated_length_m": 2743,
+      "matched_source_runways": [
+        {
+          "le_ident": "17",
+          "he_ident": "35",
+          "closed": "0",
+          "length_m": 2743.2
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OPMT",
+      "designator": "18/36",
+      "curated_length_m": 3200,
+      "matched_source_runways": [
+        {
+          "le_ident": "18",
+          "he_ident": "36",
+          "closed": "0",
+          "length_m": 3765.19
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OPFA",
+      "designator": "03/21",
+      "curated_length_m": 3050,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "OPQT",
+      "designator": "12/30",
+      "curated_length_m": 3000,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "OPSD",
+      "designator": "14/32",
+      "curated_length_m": 2743,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "OPGT",
+      "designator": "07/25",
+      "curated_length_m": 1830,
+      "matched_source_runways": [
+        {
+          "le_ident": "07",
+          "he_ident": "25",
+          "closed": "0",
+          "length_m": 1645.92
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OPCH",
+      "designator": "04/22",
+      "curated_length_m": 1524,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "OMDB",
+      "designator": "12L/30R",
+      "curated_length_m": 4447,
+      "matched_source_runways": [
+        {
+          "le_ident": "12L",
+          "he_ident": "30R",
+          "closed": "0",
+          "length_m": 4351.02
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OMDB",
+      "designator": "12R/30L",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "12R",
+          "he_ident": "30L",
+          "closed": "0",
+          "length_m": 4447.03
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OMAA",
+      "designator": "13L/31R",
+      "curated_length_m": 4100,
+      "matched_source_runways": [
+        {
+          "le_ident": "13L",
+          "he_ident": "31R",
+          "closed": "0",
+          "length_m": 4099.86
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OMAA",
+      "designator": "13R/31L",
+      "curated_length_m": 4100,
+      "matched_source_runways": [
+        {
+          "le_ident": "13R",
+          "he_ident": "31L",
+          "closed": "0",
+          "length_m": 4105.96
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OMSJ",
+      "designator": "12/30",
+      "curated_length_m": 4060,
+      "matched_source_runways": [
+        {
+          "le_ident": "12",
+          "he_ident": "30",
+          "closed": "0",
+          "length_m": 4059.94
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OTHH",
+      "designator": "16R/34L",
+      "curated_length_m": 4850,
+      "matched_source_runways": [
+        {
+          "le_ident": "16R",
+          "he_ident": "34L",
+          "closed": "0",
+          "length_m": 4250.13
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OTHH",
+      "designator": "16L/34R",
+      "curated_length_m": 4250,
+      "matched_source_runways": [
+        {
+          "le_ident": "16L",
+          "he_ident": "34R",
+          "closed": "0",
+          "length_m": 4849.98
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OBBI",
+      "designator": "12R/30L",
+      "curated_length_m": 3964,
+      "matched_source_runways": [
+        {
+          "le_ident": "12R",
+          "he_ident": "30L",
+          "closed": "0",
+          "length_m": 2530.45
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OKBK",
+      "designator": "15R/33L",
+      "curated_length_m": 3500,
+      "matched_source_runways": [
+        {
+          "le_ident": "15R",
+          "he_ident": "33L",
+          "closed": "0",
+          "length_m": 3400.04
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OKBK",
+      "designator": "15L/33R",
+      "curated_length_m": 3400,
+      "matched_source_runways": [
+        {
+          "le_ident": "15L",
+          "he_ident": "33R",
+          "closed": "0",
+          "length_m": 3500.02
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OOMS",
+      "designator": "08R/26L",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "08R",
+          "he_ident": "26L",
+          "closed": "0",
+          "length_m": 4080.05
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OERK",
+      "designator": "15L/33R",
+      "curated_length_m": 4205,
+      "matched_source_runways": [
+        {
+          "le_ident": "15L",
+          "he_ident": "33R",
+          "closed": "0",
+          "length_m": 4205.02
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OERK",
+      "designator": "15R/33L",
+      "curated_length_m": 4205,
+      "matched_source_runways": [
+        {
+          "le_ident": "15R",
+          "he_ident": "33L",
+          "closed": "0",
+          "length_m": 4205.02
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OEJN",
+      "designator": "16L/34R",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "16L",
+          "he_ident": "34R",
+          "closed": "0",
+          "length_m": 3999.89
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OEJN",
+      "designator": "16R/34L",
+      "curated_length_m": 3800,
+      "matched_source_runways": [
+        {
+          "le_ident": "16R",
+          "he_ident": "34L",
+          "closed": "0",
+          "length_m": 3799.94
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OEDF",
+      "designator": "16L/34R",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "16L",
+          "he_ident": "34R",
+          "closed": "0",
+          "length_m": 4000.2
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OEDF",
+      "designator": "16R/34L",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "16R",
+          "he_ident": "34L",
+          "closed": "0",
+          "length_m": 4000.2
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "VIDP",
+      "designator": "11/29",
+      "curated_length_m": 4430,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "VIDP",
+      "designator": "10/28",
+      "curated_length_m": 3810,
+      "matched_source_runways": [
+        {
+          "le_ident": "10",
+          "he_ident": "28",
+          "closed": "0",
+          "length_m": 3813.05
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "VIDP",
+      "designator": "09/27",
+      "curated_length_m": 3810,
+      "matched_source_runways": [
+        {
+          "le_ident": "09",
+          "he_ident": "27",
+          "closed": "0",
+          "length_m": 2816.05
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "VABB",
+      "designator": "09/27",
+      "curated_length_m": 3445,
+      "matched_source_runways": [
+        {
+          "le_ident": "09",
+          "he_ident": "27",
+          "closed": "0",
+          "length_m": 3508.55
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "VABB",
+      "designator": "14/32",
+      "curated_length_m": 2925,
+      "matched_source_runways": [
+        {
+          "le_ident": "14",
+          "he_ident": "32",
+          "closed": "0",
+          "length_m": 2870.91
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "VIAR",
+      "designator": "16/34",
+      "curated_length_m": 3658,
+      "matched_source_runways": [
+        {
+          "le_ident": "16",
+          "he_ident": "34",
+          "closed": "0",
+          "length_m": 3657.6
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "VIJP",
+      "designator": "09/27",
+      "curated_length_m": 2743,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "VAAH",
+      "designator": "05/23",
+      "curated_length_m": 3505,
+      "matched_source_runways": [
+        {
+          "le_ident": "05",
+          "he_ident": "23",
+          "closed": "0",
+          "length_m": 3504.9
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OAKB",
+      "designator": "11/29",
+      "curated_length_m": 3500,
+      "matched_source_runways": [
+        {
+          "le_ident": "11",
+          "he_ident": "29",
+          "closed": "0",
+          "length_m": 3500.02
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "OIIE",
+      "designator": "11R/29L",
+      "curated_length_m": 4200,
+      "matched_source_runways": [
+        {
+          "le_ident": "11R",
+          "he_ident": "29L",
+          "closed": "0",
+          "length_m": 4091.94
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "OIIE",
+      "designator": "11L/29R",
+      "curated_length_m": 4200,
+      "matched_source_runways": [
+        {
+          "le_ident": "11L",
+          "he_ident": "29R",
+          "closed": "0",
+          "length_m": 4197.71
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "UTTT",
+      "designator": "08L/26R",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "08L",
+          "he_ident": "26R",
+          "closed": "0",
+          "length_m": 3999.89
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "UTTT",
+      "designator": "08R/26L",
+      "curated_length_m": 3000,
+      "matched_source_runways": [
+        {
+          "le_ident": "08R",
+          "he_ident": "26L",
+          "closed": "0",
+          "length_m": 3905.1
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "LTFM",
+      "designator": "16L/34R",
+      "curated_length_m": 4100,
+      "matched_source_runways": [
+        {
+          "le_ident": "16L",
+          "he_ident": "34R",
+          "closed": "0",
+          "length_m": 3749.95
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "LTFM",
+      "designator": "17R/35L",
+      "curated_length_m": 3750,
+      "matched_source_runways": [
+        {
+          "le_ident": "17R",
+          "he_ident": "35L",
+          "closed": "0",
+          "length_m": 4099.86
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "EGLL",
+      "designator": "09L/27R",
+      "curated_length_m": 3902,
+      "matched_source_runways": [
+        {
+          "le_ident": "09L",
+          "he_ident": "27R",
+          "closed": "0",
+          "length_m": 3901.14
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "EGLL",
+      "designator": "09R/27L",
+      "curated_length_m": 3660,
+      "matched_source_runways": [
+        {
+          "le_ident": "09R",
+          "he_ident": "27L",
+          "closed": "0",
+          "length_m": 3657.9
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "EDDF",
+      "designator": "07C/25C",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "07C",
+          "he_ident": "25C",
+          "closed": "0",
+          "length_m": 3999.89
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "EDDF",
+      "designator": "07L/25R",
+      "curated_length_m": 2800,
+      "matched_source_runways": [
+        {
+          "le_ident": "07L",
+          "he_ident": "25R",
+          "closed": "0",
+          "length_m": 2799.89
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "LFPG",
+      "designator": "08R/26L",
+      "curated_length_m": 4215,
+      "matched_source_runways": [
+        {
+          "le_ident": "08R",
+          "he_ident": "26L",
+          "closed": "0",
+          "length_m": 2699.92
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "LFPG",
+      "designator": "09L/27R",
+      "curated_length_m": 2700,
+      "matched_source_runways": [
+        {
+          "le_ident": "09L",
+          "he_ident": "27R",
+          "closed": "0",
+          "length_m": 2699.92
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "VTBS",
+      "designator": "01L/19R",
+      "curated_length_m": 4000,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "VTBS",
+      "designator": "01R/19L",
+      "curated_length_m": 3700,
+      "matched_source_runways": [],
+      "status": "unmatched_or_ambiguous_designator"
+    },
+    {
+      "airport_icao": "WSSS",
+      "designator": "02L/20R",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "02L",
+          "he_ident": "20R",
+          "closed": "0",
+          "length_m": 3999.89
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "WSSS",
+      "designator": "02C/20C",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "02C",
+          "he_ident": "20C",
+          "closed": "0",
+          "length_m": 3999.89
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "WMKK",
+      "designator": "14L/32R",
+      "curated_length_m": 4124,
+      "matched_source_runways": [
+        {
+          "le_ident": "14L",
+          "he_ident": "32R",
+          "closed": "0",
+          "length_m": 4123.94
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "WMKK",
+      "designator": "14R/32L",
+      "curated_length_m": 4000,
+      "matched_source_runways": [
+        {
+          "le_ident": "14R",
+          "he_ident": "32L",
+          "closed": "0",
+          "length_m": 4050.18
+        }
+      ],
+      "status": "review_difference"
+    },
+    {
+      "airport_icao": "ZBAA",
+      "designator": "01/19",
+      "curated_length_m": 3800,
+      "matched_source_runways": [
+        {
+          "le_ident": "01",
+          "he_ident": "19",
+          "closed": "0",
+          "length_m": 3799.94
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "ZBAA",
+      "designator": "18R/36L",
+      "curated_length_m": 3200,
+      "matched_source_runways": [
+        {
+          "le_ident": "18R",
+          "he_ident": "36L",
+          "closed": "0",
+          "length_m": 3200.1
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "VGHS",
+      "designator": "14/32",
+      "curated_length_m": 3200,
+      "matched_source_runways": [
+        {
+          "le_ident": "14",
+          "he_ident": "32",
+          "closed": "0",
+          "length_m": 3200.1
+        }
+      ],
+      "status": "within_50_m"
+    },
+    {
+      "airport_icao": "VCBI",
+      "designator": "04/22",
+      "curated_length_m": 3350,
+      "matched_source_runways": [
+        {
+          "le_ident": "04",
+          "he_ident": "22",
+          "closed": "0",
+          "length_m": 3350.06
+        }
+      ],
+      "status": "within_50_m"
+    }
+  ],
+  "aircraft": [
+    {
+      "id": "A380-800",
+      "icao_type": "A388",
+      "source_status": "downloaded",
+      "source_url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/a388.yml",
+      "curated_range_km": 15200,
+      "openap_cruise_range_km": 14800.0,
+      "numeric_range_delta_km": 400.0,
+      "range_verification": "reference_model_value_only; different range semantics; curated maximum not certified by this comparison",
+      "curated_cruise_kmh": 903,
+      "openap_cruise_mach": 0.85,
+      "cruise_verification": "not_directly_comparable; Mach-to-TAS depends on atmospheric conditions",
+      "curated_min_runway_m": 3000,
+      "runway_minimum_verification": "unverified simplified educational threshold; no universal certified minimum derived from OpenAP"
+    },
+    {
+      "id": "B777-300ER",
+      "icao_type": "B77W",
+      "source_status": "downloaded",
+      "source_url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/b77w.yml",
+      "curated_range_km": 13650,
+      "openap_cruise_range_km": 14700.0,
+      "numeric_range_delta_km": -1050.0,
+      "range_verification": "reference_model_value_only; different range semantics; curated maximum not certified by this comparison",
+      "curated_cruise_kmh": 905,
+      "openap_cruise_mach": 0.84,
+      "cruise_verification": "not_directly_comparable; Mach-to-TAS depends on atmospheric conditions",
+      "curated_min_runway_m": 3050,
+      "runway_minimum_verification": "unverified simplified educational threshold; no universal certified minimum derived from OpenAP"
+    },
+    {
+      "id": "B787-9",
+      "icao_type": "B789",
+      "source_status": "downloaded",
+      "source_url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/b789.yml",
+      "curated_range_km": 14010,
+      "openap_cruise_range_km": 14000.0,
+      "numeric_range_delta_km": 10.0,
+      "range_verification": "reference_model_value_only; different range semantics; curated maximum not certified by this comparison",
+      "curated_cruise_kmh": 903,
+      "openap_cruise_mach": 0.85,
+      "cruise_verification": "not_directly_comparable; Mach-to-TAS depends on atmospheric conditions",
+      "curated_min_runway_m": 2800,
+      "runway_minimum_verification": "unverified simplified educational threshold; no universal certified minimum derived from OpenAP"
+    },
+    {
+      "id": "A320-200",
+      "icao_type": "A320",
+      "source_status": "downloaded",
+      "source_url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/a320.yml",
+      "curated_range_km": 6150,
+      "openap_cruise_range_km": 5000.0,
+      "numeric_range_delta_km": 1150.0,
+      "range_verification": "reference_model_value_only; different range semantics; curated maximum not certified by this comparison",
+      "curated_cruise_kmh": 828,
+      "openap_cruise_mach": 0.78,
+      "cruise_verification": "not_directly_comparable; Mach-to-TAS depends on atmospheric conditions",
+      "curated_min_runway_m": 2100,
+      "runway_minimum_verification": "unverified simplified educational threshold; no universal certified minimum derived from OpenAP"
+    },
+    {
+      "id": "B737-800",
+      "icao_type": "B738",
+      "source_status": "downloaded",
+      "source_url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/b738.yml",
+      "curated_range_km": 5436,
+      "openap_cruise_range_km": 3700.0,
+      "numeric_range_delta_km": 1736.0,
+      "range_verification": "reference_model_value_only; different range semantics; curated maximum not certified by this comparison",
+      "curated_cruise_kmh": 842,
+      "openap_cruise_mach": 0.789,
+      "cruise_verification": "not_directly_comparable; Mach-to-TAS depends on atmospheric conditions",
+      "curated_min_runway_m": 2300,
+      "runway_minimum_verification": "unverified simplified educational threshold; no universal certified minimum derived from OpenAP"
+    },
+    {
+      "id": "ATR72-600",
+      "icao_type": "AT76",
+      "source_status": "unavailable_at_pinned_path",
+      "source_url": "https://raw.githubusercontent.com/junzis/openap/a19a1cd559aa51c2ff385a71ee1884a53d866a33/openap/data/aircraft/at76.yml",
+      "curated_range_km": 1528,
+      "openap_cruise_range_km": null,
+      "numeric_range_delta_km": null,
+      "range_verification": "not_verified_no_pinned_model_value",
+      "curated_cruise_kmh": 510,
+      "openap_cruise_mach": null,
+      "cruise_verification": "not_directly_comparable; Mach-to-TAS depends on atmospheric conditions",
+      "curated_min_runway_m": 1333,
+      "runway_minimum_verification": "unverified simplified educational threshold; no universal certified minimum derived from OpenAP",
+      "manufacturer_reference": {
+        "key": "atr72_manufacturer",
+        "url": "https://www.atr-aircraft.com/wp-content/uploads/2026/11/260611-Digital-72_600Brochure-3.pdf",
+        "cache_file": "atr72_manufacturer.pdf",
+        "sha256": "a6ea6c7cfc56d8d0330baee96a6bb380170aec6c1b0ec9596e2a15c1903b84f8",
+        "cached_at_utc": "2026-11-28T12:23:57.879535+00:00",
+        "reviewed_sha256": "a6ea6c7cfc56d8d0330baee96a6bb380170aec6c1b0ec9596e2a15c1903b84f8",
+        "extraction_status": "visually_reviewed_hash_match",
+        "pdf_page": 2,
+        "extraction_method": "manual visual inspection of the manufacturer's published table, bound to reviewed SHA-256",
+        "range_max_pax_long_range_cruise_km": 1341,
+        "range_conditions": "95 kg passenger weight; EASA reserves; 100 NM alternate; 10 minute taxi",
+        "maximum_cruise_kmh": 500,
+        "maximum_cruise_conditions": "95% MTOW, ISA, FL200",
+        "takeoff_field_length_mtow_isa_sea_level_m": 1304,
+        "interpretation": "manufacturer marketing performance under stated conditions; not a universal minimum runway or a certified dispatch maximum"
+      }
+    }
+  ],
+  "manufacturer_references": [
+    {
+      "key": "atr72_manufacturer",
+      "url": "https://www.atr-aircraft.com/wp-content/uploads/2026/11/260611-Digital-72_600Brochure-3.pdf",
+      "cache_file": "atr72_manufacturer.pdf",
+      "sha256": "a6ea6c7cfc56d8d0330baee96a6bb380170aec6c1b0ec9596e2a15c1903b84f8",
+      "cached_at_utc": "2026-11-28T12:23:57.879535+00:00",
+      "reviewed_sha256": "a6ea6c7cfc56d8d0330baee96a6bb380170aec6c1b0ec9596e2a15c1903b84f8",
+      "extraction_status": "visually_reviewed_hash_match",
+      "pdf_page": 2,
+      "extraction_method": "manual visual inspection of the manufacturer's published table, bound to reviewed SHA-256",
+      "range_max_pax_long_range_cruise_km": 1341,
+      "range_conditions": "95 kg passenger weight; EASA reserves; 100 NM alternate; 10 minute taxi",
+      "maximum_cruise_kmh": 500,
+      "maximum_cruise_conditions": "95% MTOW, ISA, FL200",
+      "takeoff_field_length_mtow_isa_sea_level_m": 1304,
+      "interpretation": "manufacturer marketing performance under stated conditions; not a universal minimum runway or a certified dispatch maximum"
+    }
+  ],
+  "summary": {
+    "airport_records": 38,
+    "airport_statuses": {
+      "review_difference": 15,
+      "reference_agreement_within_declared_tolerances": 23
+    },
+    "runway_records": 60,
+    "runway_statuses": {
+      "unmatched_or_ambiguous_designator": 9,
+      "review_difference": 23,
+      "within_50_m": 28
+    },
+    "aircraft_records": 6,
+    "openap_models_downloaded": 5
+  },
+  "classification": {
+    "airport_and_runway_source": "OurAirports primary-provider community data; public domain; no accuracy guarantee; not an aviation authority",
+    "network": "153 curated synthetic network links, not downloaded scheduled-service records",
+    "zones_and_hazards": "fictional illustrative polygons; not Natural Earth airspace or live weather",
+    "scenarios_and_operational_flags": "fictional study snapshot; not assertions of current closures",
+    "aircraft": "curated limits checked for available reference-model values; minimum runway and constant cruise speed remain simplified assumptions"
+  },
+  "dataset_modified": false,
+  "limitations": [
+    "Agreement within chosen tolerances is a consistency check, not certified accuracy.",
+    "Published runway lengths are converted exactly from feet using 0.3048; runway identifiers and completeness may differ.",
+    "OurAirports open/closed fields are provider snapshot attributes, not current NOTAM or dispatch clearance.",
+    "A model cruise range is not interchangeable with aircraft maximum range under specified payload/reserve/weather conditions.",
+    "No operational flight planning, airworthiness or airport suitability certification is performed."
+  ]
+}

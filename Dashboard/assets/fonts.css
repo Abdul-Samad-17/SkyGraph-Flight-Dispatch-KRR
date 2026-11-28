@@ -1,0 +1,2 @@
+/* Uses local system fonts so the dashboard works without font-network access. */
+@font-face{font-family:'Sky Sans';src:local('Aptos'),local('Segoe UI');font-style:normal;font-weight:100 900;font-display:swap}

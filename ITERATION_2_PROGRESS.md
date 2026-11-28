@@ -50,6 +50,17 @@ The brief defines M4 (modern KG reasoning) and M5 (grounded LLM application and 
 
 ## Current outcome and next actions
 
+### Expanded dashboard and completion work requested 28 November
+
+- [x] Implement local Python dashboard API for routing, actual SPARQL/CQ retrieval, airport facts, model proposals, results and evidence readiness.
+- [x] Implement responsive visual dashboard with Operations, Knowledge explorer, Hybrid reasoning, Evaluation studio and Completion center.
+- [x] Perform browser checks of real route, CQ7 and embedding proposals; keep live API results explicitly pending.
+- [x] Audit all 38 airports, 60 local runway designators and six aircraft references against pinned public-provider snapshots, with source hashes and disclosed assumptions. Dataset stays the submitted curated scenario; provider differences are review findings, not silent replacements.
+- [ ] Finish dashboard API/security regression checks and final desktop/mobile visual QA.
+- [ ] Add a complete step-by-step GraphDB, Protege, Anthropic, screenshot, contribution and submission guide.
+- [ ] Add demo/viva playbook, GraphDB verification helper and final artifact packaging.
+- [ ] Refresh report with dashboard/source-audit evidence, run complete verification and create final commits.
+
 Implementation and offline verification are complete. The post-Iteration-1 work is ready to review and reproduce. These external completion items remain open:
 
 - [ ] Set ANTHROPIC_API_KEY and LLM_MODEL, then run `python src/grounded_qa.py --compare --live` for 20 actual model calls. Inspect the timestamped raw responses and write the discussion from measured results; prepared artifacts deliberately contain null accuracy.
