@@ -11,19 +11,21 @@ Set-Location 'C:\Users\Hp\OneDrive\Documents\ChatGPT\KRR_Iteration_2\SkyGraph'
 
 Preflight reports graph size, query count, three proofs, model freshness, GraphDB availability, API configuration and matching comparison completeness. Configuration presence does not prove a successful API call.
 
-## 2 Configure and measure Anthropic
+## 2 Configure a free-tier Gemini or Groq model
 
-Do not paste a key into chat, commit it or show it in screenshots. In PowerShell:
+Follow FREE_LLM_SETUP.md. Gemini is recommended; Groq is an alternative. Both require your own free-tier API key and have account quotas. The application never enables billing or switches providers after a failure.
 
 ```powershell
-$skyGraphSecret = Read-Host 'Anthropic API key' -AsSecureString
-$env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new('', $skyGraphSecret).Password
+$env:LLM_PROVIDER = 'gemini'
+$skyGraphSecret = Read-Host 'Gemini API key' -AsSecureString
+$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $skyGraphSecret).Password
 Remove-Variable skyGraphSecret
-$env:LLM_MODEL = Read-Host 'Available Anthropic model ID'
+$env:LLM_MODEL = 'gemini-3.5-flash-lite'
+$env:LLM_REQUEST_INTERVAL = '13'
 .\.venv\Scripts\python.exe src/grounded_qa.py --compare --live
 ```
 
-This makes twenty billable calls using your account. Both settings use the same model/settings; B additionally receives KG evidence. Wait for ten pairs with two successes each. Inspect the new Results/llm_comparison/run-*/comparison.json and .md. Prepared data/API failures are not model answers. Review all ten correctness results, unsupported rows, and generated explanations for CQ4/CQ5/CQ10. Discuss a real error, abstention or limit. Do not claim improvement without measured support.
+Confirm this model is available on your account's Free tier. A new experiment needs twenty requests and takes several minutes with pacing. If quota/network interrupts it, use the printed --resume command with the same provider/model/dataset. Successful responses are reused. Review all ten actual pairs, unsupported answers and CQ4/CQ5/CQ10 explanations in the timestamped run. Prepared data/API errors are not model answers. Do not claim improvement without measured support.
 
 Commit real results, then generate the Word template BEFORE inserting screenshots:
 
@@ -88,7 +90,7 @@ Keep that terminal running. Open http://127.0.0.1:8765. A separately double-clic
 
 ## 8 Answer the instructor and show insufficient evidence
 
-In Knowledge explorer use Or ask an unseen question, enable Anthropic, and enter the instructor's actual question. Show retrieved rows, SPARQL, generated response and evidence IDs. Retrieval resolves supported airport/aircraft entities; explain unsupported question types honestly.
+In Knowledge explorer use Or ask an unseen question, enable the configured model, and enter the instructor's actual question. Show retrieved rows, SPARQL, generated response and evidence IDs. Retrieval resolves supported airport/aircraft entities; explain unsupported question types honestly.
 
 For insufficient evidence ask `What is the live fuel price for an A320 at Islamabad?`. The graph has no live price. The model should abstain; if it invents a value, record an error. Also try a completely unknown airport for deterministic abstention without a model call. Missing evidence is not proof of real-world absence.
 
