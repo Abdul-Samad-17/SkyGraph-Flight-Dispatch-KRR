@@ -82,3 +82,16 @@ Current report: [Report/ITERATION_2_IMPLEMENTATION.md](Report/ITERATION_2_IMPLEM
 - [ ] Commit final human-completed metadata/results, regenerate PDF against that source hash, check links/access, and upload ONLY the PDF. Do not submit the backup ZIP to Classroom.
 
 Publication checkpoint: the implementation branch `codex/iteration-2` was successfully pushed to origin on 28 November 2026. Main was not merged. Screenshot viewport capture was corrected for GraphDB 07/08 to retain visible results; complete endpoint CSVs remain the primary query evidence. The consolidated PDF remains a review copy pending the six external readiness items.
+
+
+## 29 November live demo update
+
+The instructor update supersedes mandatory video: live laptop execution is required; video is optional contingency evidence.
+
+- [x] Added actual CSV-to-original-RDF tracing, graph-size check (2,105 instance triples), three explicit/inferred proof examples, live preflight and runtime edited-query execution.
+- [x] Added a practice SELECT and regression checks proving a threshold change changes actual result rows; sixteen original benchmark query files remain available.
+- [x] Expanded report generator with an editable Word export and twenty numbered screenshot spaces; Word rendering inspected. Added current run/capture instructions and a TBox/ABox conceptual reference.
+- [x] Full offline rebuild and 65 tests passed. Real Anthropic experiment remains pending credentials; no synthetic model scores substituted.
+- [x] Verified GitHub links the existing commit authorship to Huzaifa1102. Continue genuine commits under that identity; default-branch contribution displays may require owner merge.
+- [ ] Start/rehearse GraphDB, Protege and the configured model live; capture new evidence; complete all ten actual A/B answers and discuss a real error/limitation.
+- [ ] Fill real contribution confirmations, invitation status and Shaheed username; insert screenshots into the Word report, review every page and export DELIVERABLES/FINAL_REPORT.pdf. Only that PDF is uploaded.

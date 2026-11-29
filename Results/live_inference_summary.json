@@ -1,0 +1,95 @@
+[
+  {
+    "cq": "CQ4",
+    "rule": "R1",
+    "inferred_conclusion": [
+      "https://krr.example.org/fd/data/airport-OPIS",
+      "https://krr.example.org/fd/ontology#isSuitableFor",
+      "https://krr.example.org/fd/data/aircraft-A380-800"
+    ],
+    "explicit_premise_examples": [
+      [
+        "https://krr.example.org/fd/data/airport-OPIS",
+        "https://krr.example.org/fd/ontology#hasRunway",
+        "https://krr.example.org/fd/data/runway-OPIS-15-33"
+      ],
+      [
+        "https://krr.example.org/fd/data/runway-OPIS-15-33",
+        "https://krr.example.org/fd/ontology#runwayLengthM",
+        {
+          "value": "3658",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      ],
+      [
+        "https://krr.example.org/fd/data/aircraft-A380-800",
+        "https://krr.example.org/fd/ontology#minRunwayM",
+        {
+          "value": "3000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      ]
+    ],
+    "all_premises_command": "python src/live_demo.py proofs"
+  },
+  {
+    "cq": "CQ5",
+    "rule": "R2",
+    "inferred_conclusion": [
+      "https://krr.example.org/fd/data/segment-OPKC-OMDB",
+      "https://krr.example.org/fd/ontology#blockedBy",
+      "https://krr.example.org/fd/data/zone-RZ-ALPHA"
+    ],
+    "explicit_premise_examples": [
+      [
+        "https://krr.example.org/fd/data/segment-OPKC-OMDB",
+        "https://krr.example.org/fd/ontology#crossesZone",
+        "https://krr.example.org/fd/data/zone-RZ-ALPHA"
+      ],
+      [
+        "https://krr.example.org/fd/data/zone-RZ-ALPHA",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "https://krr.example.org/fd/ontology#RestrictedZone"
+      ],
+      [
+        "https://krr.example.org/fd/data/zone-RZ-ALPHA",
+        "https://krr.example.org/fd/ontology#isActive",
+        {
+          "value": "true",
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean"
+        }
+      ]
+    ],
+    "all_premises_command": "python src/live_demo.py proofs"
+  },
+  {
+    "cq": "CQ10",
+    "rule": "R5",
+    "inferred_conclusion": [
+      "https://krr.example.org/fd/data/scenario-S1",
+      "https://krr.example.org/fd/ontology#hasDiversionCandidate",
+      "https://krr.example.org/fd/data/airport-OPKC"
+    ],
+    "explicit_premise_examples": [
+      [
+        "https://krr.example.org/fd/data/scenario-S1",
+        "https://krr.example.org/fd/ontology#forAircraft",
+        "https://krr.example.org/fd/data/aircraft-A380-800"
+      ],
+      [
+        "https://krr.example.org/fd/data/scenario-S1",
+        "https://krr.example.org/fd/ontology#remainingRangeKm",
+        {
+          "value": "1500",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      ],
+      [
+        "https://krr.example.org/fd/data/dist-S1-OPKC",
+        "https://krr.example.org/fd/ontology#ofScenario",
+        "https://krr.example.org/fd/data/scenario-S1"
+      ]
+    ],
+    "all_premises_command": "python src/live_demo.py proofs"
+  }
+]

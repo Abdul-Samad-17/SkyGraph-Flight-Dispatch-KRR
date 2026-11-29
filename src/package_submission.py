@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 from data_access import ROOT
 
-EXCLUDE = {".git", ".venv", "__pycache__", ".cache", "outputs", "node_modules", ".review", ".pytest_cache"}
+EXCLUDE = {".git", ".venv", "__pycache__", ".cache", "outputs", "DELIVERABLES", "node_modules", ".review", ".pytest_cache"}
 
 
 def package(output=None):

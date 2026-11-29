@@ -8,7 +8,7 @@ Start with the [progress log](ITERATION_2_PROGRESS.md), [source audit and requir
 
 ## Final report and personal completion
 
-The 29 November brief requires **only one consolidated PDF in Classroom**, due 29 November 2026 at 11:55 PM PKT. Full source and artifacts belong on GitHub. Start with [COMPLETION_GUIDE.md](COMPLETION_GUIDE.md) for API setup, instructor invitation to `mehreenjavaid75-collab`, the 3–5 minute external demo and genuine team confirmation.
+The 29 November brief requires **only one consolidated PDF in Classroom**, due 29 November 2026 at 11:55 PM PKT. Full source and artifacts belong on GitHub. Start with [COMPLETION_GUIDE.md](COMPLETION_GUIDE.md) for API setup, instructor invitation to `mehreenjavaid75-collab`, live laptop rehearsal (video optional) and genuine team confirmation.
 
 Actual GraphDB 11.5.1 endpoint verification now passes all sixteen queries. Protégé 5.6.9 HermiT classification and application screenshots are recorded in Evidence/. Live Anthropic measurements are still pending credentials.
 
@@ -26,7 +26,7 @@ The PDF is written to `outputs/SkyGraph_Consolidated_Report.pdf`. It identifies 
 
 - 2,105 explicit instance triples, 259 schema triples and 3,048 materialised inferences.
 - All 16 actual SPARQL queries match the corrected reference on two materialisation paths; SPARQL Update rules match the Python rules and are idempotent.
-- 62 automated tests pass; the deterministic dispatcher answers 12/12 benchmark requests correctly.
+- 65 automated tests pass; the deterministic dispatcher answers 12/12 benchmark requests correctly.
 - TransE test MRR across seeds 7/17/27: **0.346 ± 0.032**. Degree popularity scores **0.503**, random **0.200**. These are small curated-graph results, not evidence that TransE is the strongest predictor.
 - Rules reject **692/1128 (61.35%)** raw top-five novel proposals. Accepted predictions remain hypotheses outside the routing graph.
 - The ten-CQ paired Anthropic experiment is **implemented and prepared, not measured**. No API key or model was configured during this build.
@@ -130,3 +130,18 @@ Novel proposals exclude all existing graph links. The saved `.npz` includes enti
 Complete the real Anthropic comparison, confirm source data against authoritative aviation datasets, obtain any required GraphDB/Protege screenshots, confirm each member's actual contribution and prepare the live viva. The progress log tracks these items. No GitHub push, submission or deployment was performed.
 
 This is an academic prototype with curated values, fictional hazards and simplified range/runway/geometry assumptions. Live feeds, 4D trajectories, ETOPS/MEL, GNNs and operational flight planning remain outside this implementation.
+
+
+## Live demo update 29 November
+
+The instructor now requires live execution. A recording is optional contingency material and cannot replace the demo. Use [LIVE_DEMO_AND_SCREENSHOTS.md](LIVE_DEMO_AND_SCREENSHOTS.md) for the exact live sequence and all twenty screenshot slots. [DEMO_DESK_REFERENCE.md](DEMO_DESK_REFERENCE.md) explains the TBox/ABox conceptual design. The clean DELIVERABLES folder contains the editable report, matching preview, instructions and conceptual reference; the code ZIP is a backup.
+
+```powershell
+python src/live_demo.py preflight
+python src/live_demo.py trace --airport OPIS
+python src/live_demo.py proofs --compact
+python src/live_demo.py query --id q09
+python src/live_demo.py query --file outputs/runtime_practice.rq
+```
+
+Build the editable template with `python src/build_final_report.py --screenshot-placeholders --docx` before inserting images. Do not regenerate over an edited report without a backup. Export the completed document as `DELIVERABLES/FINAL_REPORT.pdf`; only that completed PDF goes to Classroom. The template and review PDFs are not submission-ready.

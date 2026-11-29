@@ -1,6 +1,6 @@
 # Submission readiness
 
-31 / 37 recorded checks passed. Ready: False.
+30 / 44 recorded checks passed. Ready: False.
 
 Artifact presence and recorded outcomes are checked; screenshot authenticity, personal understanding, submission upload and external source authority are not certified.
 
@@ -21,7 +21,7 @@ Artifact presence and recorded outcomes are checked; screenshot authenticity, pe
 | Results/sparql/verification.json | PRESENT / PASSED | Required project artifact present |
 | Results/source_audit.json | PRESENT / PASSED | Required project artifact present |
 | Results/protege_combined.ttl | PRESENT / PASSED | Required project artifact present |
-| Offline verification | PRESENT / PASSED | Last recorded suite: 62 tests; fingerprint must match current sources |
+| Offline verification | PRESENT / PASSED | Last recorded suite: 65 tests; fingerprint must match current sources |
 | Actual local SPARQL parity | PRESENT / PASSED | Actual 16-query execution and rule parity for this dataset |
 | Real ten-CQ Anthropic experiment | PENDING | No complete matching real model run; prepared data is excluded |
 | Actual GraphDB query run | PRESENT / PASSED | Requires real endpoint results; local RDFLib verification alone does not satisfy this evidence item |
@@ -38,8 +38,15 @@ Artifact presence and recorded outcomes are checked; screenshot authenticity, pe
 | Screenshot 11_protege_properties | PRESENT / PASSED | Presence only; inspect content, readability, dates and application context manually |
 | Screenshot 12_protege_reasoner | PRESENT / PASSED | Presence only; inspect content, readability, dates and application context manually |
 | Screenshot 13_anthropic_comparison | PENDING | Presence only; inspect content, readability, dates and application context manually |
-| Consolidated PDF | PRESENT / PASSED | Upload only this PDF to Classroom, not the ZIP |
+| Screenshot 14_source_to_graph | PENDING | Presence only; inspect content, readability, dates and application context manually |
+| Screenshot 15_three_inferred_facts | PENDING | Presence only; inspect content, readability, dates and application context manually |
+| Screenshot 16_unseen_question | PENDING | Presence only; inspect content, readability, dates and application context manually |
+| Screenshot 17_insufficient_evidence | PENDING | Presence only; inspect content, readability, dates and application context manually |
+| Screenshot 18_runtime_query_change | PENDING | Presence only; inspect content, readability, dates and application context manually |
+| Screenshot 19_github_revision | PENDING | Presence only; inspect content, readability, dates and application context manually |
+| Consolidated PDF | PENDING | Export the completed Word report here; blank-space previews do not qualify |
 | Instructor invitation recorded | PENDING | Owner must invite mehreenjavaid75-collab before 29 November 2026 23:55 PKT; self-attestation only |
-| External 3-5 minute demo | PENDING | Check instructor viewing access manually |
 | All GitHub usernames | PENDING | Shaheed username intentionally pending until supplied |
+| Final report personally reviewed | PENDING | Confirm every screenshot, actual model answer, citation and source hash; self-attestation only |
+| Live laptop rehearsal | PENDING | Live tools, instructor-style question, abstention, three proofs and runtime query edit; video is optional |
 | Team-confirmed contributions | PENDING | Self-attestation only; all three members must confirm actual work and understand the viva |

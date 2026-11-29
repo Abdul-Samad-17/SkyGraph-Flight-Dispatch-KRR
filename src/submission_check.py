@@ -10,7 +10,8 @@ from data_access import ROOT, fingerprint
 SCREENSHOTS = ("01_dashboard_operations", "02_dashboard_knowledge", "03_dashboard_hybrid", "04_dashboard_evaluation",
                "05_graphdb_repository", "06_graphdb_import", "07_graphdb_query_q09", "08_graphdb_inference",
                "09_graphdb_visual_graph", "10_protege_hierarchy", "11_protege_properties", "12_protege_reasoner",
-               "13_anthropic_comparison")
+               "13_anthropic_comparison", "14_source_to_graph", "15_three_inferred_facts", "16_unseen_question",
+               "17_insufficient_evidence", "18_runtime_query_change", "19_github_revision")
 
 
 def read(path):
@@ -48,17 +49,19 @@ def check(root=ROOT, write=True):
     add("Actual GraphDB query run", graphdb.get("passed") and len(graphdb.get("queries", [])) == 16 and graphdb.get("dataset_sha256") == current,
         "Requires real endpoint results; local RDFLib verification alone does not satisfy this evidence item")
     for name in SCREENSHOTS:
-        matches = [p for ext in ("png", "jpg", "jpeg") for p in (root / "Evidence").glob(name + "." + ext) if p.stat().st_size > 0]
+        matches = [p for folder in (root / "Evidence", root / "DELIVERABLES/SCREENSHOTS_READY")
+                   for ext in ("png", "jpg", "jpeg") for p in folder.glob(name + "." + ext) if p.stat().st_size > 0]
         add("Screenshot " + name, bool(matches), "Presence only; inspect content, readability, dates and application context manually")
     metadata = read(root / "Report/submission_metadata.json")
-    add("Consolidated PDF", (root / "outputs/SkyGraph_Consolidated_Report.pdf").is_file(), "Upload only this PDF to Classroom, not the ZIP")
+    add("Consolidated PDF", (root / "DELIVERABLES/FINAL_REPORT.pdf").is_file(), "Export the completed Word report here; blank-space previews do not qualify")
     add("Instructor invitation recorded", metadata.get("instructor_invitation_sent") is True,
         "Owner must invite mehreenjavaid75-collab before 29 November 2026 23:55 PKT; self-attestation only")
-    duration = metadata.get("demo_duration_seconds")
-    add("External 3-5 minute demo", str(metadata.get("demo_video_url", "")).startswith("https://") and
-        isinstance(duration, (int, float)) and 180 <= duration <= 300, "Check instructor viewing access manually")
     add("All GitHub usernames", len(metadata.get("team", {})) == 3 and all(metadata.get("team", {}).values()),
         "Shaheed username intentionally pending until supplied")
+    add("Final report personally reviewed", metadata.get("final_report_reviewed") is True,
+        "Confirm every screenshot, actual model answer, citation and source hash; self-attestation only")
+    add("Live laptop rehearsal", metadata.get("live_demo_rehearsed") is True,
+        "Live tools, instructor-style question, abstention, three proofs and runtime query edit; video is optional")
     contributions = root / "Report/TEAM_CONTRIBUTIONS.md"
     text = contributions.read_text(encoding="utf-8") if contributions.exists() else ""
     add("Team-confirmed contributions", bool(re.search(r"(?m)^Status:\s*CONFIRMED_BY_TEAM\s*$", text)),

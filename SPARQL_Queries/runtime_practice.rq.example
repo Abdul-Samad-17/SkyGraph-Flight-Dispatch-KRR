@@ -1,0 +1,10 @@
+PREFIX fd: <https://krr.example.org/fd/ontology#>
+PREFIX fdr: <https://krr.example.org/fd/data/>
+# Safe practice copy. Change 3500 to 3000 or 4000 during the viva.
+SELECT ?airport ?designator ?length
+WHERE {
+  ?a fd:iataCode ?airport ; fd:hasRunway ?runway .
+  ?runway fd:designator ?designator ; fd:runwayLengthM ?length .
+  FILTER (?length > 3500)
+}
+ORDER BY DESC(?length) ?airport

@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-11-28T18:44:26.158186+00:00",
+  "checked_at_utc": "2026-11-29T10:56:42.212867+00:00",
   "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
   "ready": false,
-  "passed": 31,
-  "total": 37,
+  "passed": 30,
+  "total": 44,
   "items": [
     {
       "item": "README.md",
@@ -83,7 +83,7 @@
     {
       "item": "Offline verification",
       "passed": true,
-      "detail": "Last recorded suite: 62 tests; fingerprint must match current sources"
+      "detail": "Last recorded suite: 65 tests; fingerprint must match current sources"
     },
     {
       "item": "Actual local SPARQL parity",
@@ -166,9 +166,39 @@
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
+      "item": "Screenshot 14_source_to_graph",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 15_three_inferred_facts",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 16_unseen_question",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 17_insufficient_evidence",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 18_runtime_query_change",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
+      "item": "Screenshot 19_github_revision",
+      "passed": false,
+      "detail": "Presence only; inspect content, readability, dates and application context manually"
+    },
+    {
       "item": "Consolidated PDF",
-      "passed": true,
-      "detail": "Upload only this PDF to Classroom, not the ZIP"
+      "passed": false,
+      "detail": "Export the completed Word report here; blank-space previews do not qualify"
     },
     {
       "item": "Instructor invitation recorded",
@@ -176,14 +206,19 @@
       "detail": "Owner must invite mehreenjavaid75-collab before 29 November 2026 23:55 PKT; self-attestation only"
     },
     {
-      "item": "External 3-5 minute demo",
-      "passed": false,
-      "detail": "Check instructor viewing access manually"
-    },
-    {
       "item": "All GitHub usernames",
       "passed": false,
       "detail": "Shaheed username intentionally pending until supplied"
+    },
+    {
+      "item": "Final report personally reviewed",
+      "passed": false,
+      "detail": "Confirm every screenshot, actual model answer, citation and source hash; self-attestation only"
+    },
+    {
+      "item": "Live laptop rehearsal",
+      "passed": false,
+      "detail": "Live tools, instructor-style question, abstention, three proofs and runtime query edit; video is optional"
     },
     {
       "item": "Team-confirmed contributions",

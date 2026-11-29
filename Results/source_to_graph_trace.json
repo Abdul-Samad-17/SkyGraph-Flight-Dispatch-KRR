@@ -1,0 +1,61 @@
+{
+  "source_file": "Dataset/airports.csv",
+  "source_row": {
+    "icao": "OPIS",
+    "iata": "ISB",
+    "name": "Islamabad International Airport",
+    "city": "Islamabad",
+    "country_code": "PK",
+    "latitude": "33.5607",
+    "longitude": "72.8516",
+    "operational": "true",
+    "category": "I"
+  },
+  "related_runways": [
+    {
+      "airport_icao": "OPIS",
+      "designator": "15/33",
+      "length_m": "3658"
+    }
+  ],
+  "etl": "src/build_kg.py",
+  "instance_file": "RDF_Knowledge_Graph/flight_dispatch_kg.ttl",
+  "instance_triples": 2105,
+  "meets_500_triples": true,
+  "uri": "https://krr.example.org/fd/data/airport-OPIS",
+  "stored_triples": [
+    "<https://krr.example.org/fd/data/airport-OPIS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://krr.example.org/fd/ontology#Airport> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://krr.example.org/fd/ontology#InternationalAirport> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <http://www.w3.org/2000/01/rdf-schema#label> \"Islamabad International Airport\" .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-EGLL> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-LTFM> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OAKB> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OEJN> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OERK> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OMAA> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OMDB> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OMSJ> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OOMS> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPCH> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPFA> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPGT> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPKC> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPLA> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPMT> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPPS> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPQT> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OPSD> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-OTHH> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-UTTT> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-VTBS> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-WMKK> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#connectedTo> <https://krr.example.org/fd/data/airport-ZBAA> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#hasRunway> <https://krr.example.org/fd/data/runway-OPIS-15-33> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#iataCode> \"ISB\" .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#icaoCode> \"OPIS\" .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#isOperational> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#latitude> \"33.5607\"^^<http://www.w3.org/2001/XMLSchema#decimal> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#locatedIn> <https://krr.example.org/fd/data/country-PK> .",
+    "<https://krr.example.org/fd/data/airport-OPIS> <https://krr.example.org/fd/ontology#longitude> \"72.8516\"^^<http://www.w3.org/2001/XMLSchema#decimal> ."
+  ]
+}
