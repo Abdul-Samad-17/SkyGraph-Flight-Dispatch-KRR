@@ -146,7 +146,11 @@ def main():
             for border in list(st.element.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pBdr')):
                 border.getparent().remove(border)
         DOC.styles['Normal'].font.size=Pt(10);DOC.styles['Normal'].paragraph_format.space_after=Pt(6)
-        sec.footer.paragraphs[0].text='SkyGraph | AI3001 | Consolidated Iterations 1 and 2'
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        footer=sec.footer.paragraphs[0]
+        footer.text='SkyGraph | AI3001 | Consolidated Iterations 1 and 2 | Page '
+        field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
     meta=load('Report/submission_metadata.json')
     try:
         commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
@@ -192,7 +196,7 @@ def main():
     para('Source trace: Dataset/airports.csv row OPIS/ISB (latitude 33.5607, longitude 72.8516) is mapped by src/build_kg.py to fdr:airport-OPIS in the 2,105-triple original ABox. Run src/live_demo.py trace --airport OPIS to print the current row, its runway rows and the actually stored subject triples. The separate schema has 259 triples; inferred facts are not part of this original ABox count.')
     image(Path('Evidence/14_source_to_graph.png'),'Source CSV row, URI mapping and original graph count of at least 500 triples.')
     image(Path('Evidence/15_three_inferred_facts.png'),'Three actual recursive rule derivations, distinguishing stored premises from inferred conclusions.')
-    image(Path('Evidence/16_unseen_question.png'),'Instructor-selected question with actual retrieved evidence and generated or labelled KG-only answer.')
+    image(Path('Evidence/16_unseen_question.png'),'Unseen-question rehearsal with actual evidence and labelled answer; the instructor selects a fresh question during the live demo.')
     image(Path('Evidence/17_insufficient_evidence.png'),'Unanswerable question, evidence limitations and explicit insufficient-evidence handling.')
     image(Path('Evidence/18_runtime_query_change.png'),'Actual runtime query modification and changed results.')
     image(Path('Evidence/19_github_revision.png'),'Shared GitHub repository, setup instructions and the submitted source commit hash.')

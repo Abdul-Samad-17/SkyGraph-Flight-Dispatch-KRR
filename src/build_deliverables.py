@@ -15,6 +15,8 @@ from package_submission import package
 
 def reference_pdf(destination):
     report.story.clear()
+    report.styles['CodeSmall'].fontSize=8.5
+    report.styles['CodeSmall'].leading=10
     in_code=False
     block=[]
     for line in (ROOT/'DEMO_DESK_REFERENCE.md').read_text(encoding='utf-8-sig').splitlines():
@@ -72,7 +74,8 @@ def main():
         'Video is optional. Run the project LIVE. Export your completed Word document as FINAL_REPORT.pdf in this folder. '
         'ONLY that completed PDF is submitted to Classroom. Never mark pending results as measured.\n\n'
         'Template refresh preserves edited reports by default. --refresh-template creates backups under outputs/delivery_backups.\n',encoding='utf-8')
-    package(target/'05_SOURCE_CODE_BACKUP.zip')
+    archive=package(ROOT/'outputs/SkyGraph_Iteration2.zip')
+    shutil.copy2(archive['archive'],target/'05_SOURCE_CODE_BACKUP.zip')
     print('Delivery folder:',target)
 
 
