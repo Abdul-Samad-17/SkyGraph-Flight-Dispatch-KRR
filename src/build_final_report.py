@@ -154,7 +154,8 @@ def main():
     meta=load('Report/submission_metadata.json')
     try:
         commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
-        dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip())
+        changes=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).splitlines()
+        dirty=any(not line[3:].startswith(('DELIVERABLES/','Report/SkyGraph_Consolidated_Report_REVIEW.pdf')) for line in changes)
     except (OSError, subprocess.CalledProcessError):
         revision=ROOT/'SOURCE_REVISION.txt'
         commit=revision.read_text(encoding='utf-8').strip() if revision.exists() else ''
