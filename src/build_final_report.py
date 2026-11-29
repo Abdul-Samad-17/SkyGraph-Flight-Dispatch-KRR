@@ -148,9 +148,9 @@ def main():
         DOC.styles['Normal'].font.size=Pt(10);DOC.styles['Normal'].paragraph_format.space_after=Pt(6)
         from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
-        footer=sec.footer.paragraphs[0]
-        footer.text='SkyGraph | AI3001 | Consolidated Iterations 1 and 2 | Page '
-        field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
+        word_footer=sec.footer.paragraphs[0]
+        word_footer.text='SkyGraph | AI3001 | Consolidated Iterations 1 and 2 | Page '
+        field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');word_footer._p.append(field)
     meta=load('Report/submission_metadata.json')
     try:
         commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
