@@ -21,9 +21,9 @@ Artifact presence and recorded outcomes are checked; screenshot authenticity, pe
 | Results/sparql/verification.json | PRESENT / PASSED | Required project artifact present |
 | Results/source_audit.json | PRESENT / PASSED | Required project artifact present |
 | Results/protege_combined.ttl | PRESENT / PASSED | Required project artifact present |
-| Offline verification | PRESENT / PASSED | Last recorded suite: 65 tests; fingerprint must match current sources |
+| Offline verification | PRESENT / PASSED | Last recorded suite: 73 tests; fingerprint must match current sources |
 | Actual local SPARQL parity | PRESENT / PASSED | Actual 16-query execution and rule parity for this dataset |
-| Real ten-CQ Anthropic experiment | PENDING | No complete matching real model run; prepared data is excluded |
+| Real ten-CQ model experiment | PENDING | No complete matching real model run; prepared data is excluded |
 | Actual GraphDB query run | PRESENT / PASSED | Requires real endpoint results; local RDFLib verification alone does not satisfy this evidence item |
 | Screenshot 01_dashboard_operations | PRESENT / PASSED | Presence only; inspect content, readability, dates and application context manually |
 | Screenshot 02_dashboard_knowledge | PRESENT / PASSED | Presence only; inspect content, readability, dates and application context manually |

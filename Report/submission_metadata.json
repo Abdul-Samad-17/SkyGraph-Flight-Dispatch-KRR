@@ -12,5 +12,6 @@
   "demo_video_required": false,
   "live_demo_rehearsed": false,
   "final_report_reviewed": false,
-  "demo_instructions_updated": "2026-11-29"
+  "demo_instructions_updated": "2026-11-29",
+  "preferred_llm_provider": "gemini"
 }

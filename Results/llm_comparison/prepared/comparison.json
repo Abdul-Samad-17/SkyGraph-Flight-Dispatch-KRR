@@ -2,6 +2,13 @@
   "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
   "requested_live": false,
   "model": null,
+  "provider": "gemini",
+  "generation_config": {
+    "temperature": 0,
+    "max_tokens": 2400
+  },
+  "paused": false,
+  "same_response_model": true,
   "rows": [
     {
       "cq": "CQ1",
@@ -207,8 +214,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which airports are in Pakistan, and what are their IATA/ICAO codes and coordinates?\nCOLUMNS: [\"iata\", \"icao\", \"name\", \"lat\", \"lon\"]",
@@ -219,8 +227,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which airports are in Pakistan, and what are their IATA/ICAO codes and coordinates?\nCOLUMNS: [\"iata\", \"icao\", \"name\", \"lat\", \"lon\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"10 result rows from q01_airports_in_pakistan.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"CJL\", \"OPCH\", \"Chitral Airport\", \"35.8866\", \"71.8006\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"FSD\", \"OPFA\", \"Faisalabad International Airport\", \"31.365\", \"72.9948\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"GIL\", \"OPGT\", \"Gilgit Airport\", \"35.9188\", \"74.3336\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"OPIS\", \"Islamabad International Airport\", \"33.5607\", \"72.8516\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"KDU\", \"OPSD\", \"Skardu International Airport\", \"35.3355\", \"75.536\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"KHI\", \"OPKC\", \"Jinnah International Airport\", \"24.9065\", \"67.1608\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"LHE\", \"OPLA\", \"Allama Iqbal International Airport\", \"31.5216\", \"74.4036\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"MUX\", \"OPMT\", \"Multan International Airport\", \"30.2032\", \"71.4191\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"PEW\", \"OPPS\", \"Bacha Khan International Airport\", \"33.9939\", \"71.5146\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"UET\", \"OPQT\", \"Quetta International Airport\", \"30.2514\", \"66.9378\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ1 | basic graph pattern | Which airports are in Pakistan and what are their codes and coordinates?\nSELECT ?iata ?icao ?name ?lat ?lon\nWHERE {\n  ?a a fd:Airport ;\n     fd:locatedIn fdr:country-PK ;\n     fd:iataCode ?iata ;\n     fd:icaoCode ?icao ;\n     rdfs:label ?name ;\n     fd:latitude ?lat ;\n     fd:longitude ?lon .\n}\nORDER BY ?iata\n",
@@ -479,7 +488,7 @@
           "kind": "query_result",
           "row": [
             "RUH",
-            "15L/33R",
+            "15R/33L",
             "4205"
           ]
         },
@@ -488,7 +497,7 @@
           "kind": "query_result",
           "row": [
             "RUH",
-            "15R/33L",
+            "15L/33R",
             "4205"
           ]
         },
@@ -524,7 +533,7 @@
           "kind": "query_result",
           "row": [
             "AUH",
-            "13L/31R",
+            "13R/31L",
             "4.1E+3"
           ]
         },
@@ -533,7 +542,7 @@
           "kind": "query_result",
           "row": [
             "AUH",
-            "13R/31L",
+            "13L/31R",
             "4.1E+3"
           ]
         },
@@ -677,7 +686,7 @@
           "kind": "query_result",
           "row": [
             "DEL",
-            "10/28",
+            "09/27",
             "3.81E+3"
           ]
         },
@@ -686,7 +695,7 @@
           "kind": "query_result",
           "row": [
             "DEL",
-            "09/27",
+            "10/28",
             "3.81E+3"
           ]
         },
@@ -768,8 +777,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]",
@@ -780,11 +790,12 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
-        "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"37 result rows from q02_long_runways_filter.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16R/34L\", \"4.85E+3\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12L/30R\", \"4447\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"11/29\", \"4.43E+3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16L/34R\", \"4.25E+3\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"CDG\", \"08R/26L\", \"4215\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15L/33R\", \"4205\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15R/33L\", \"4205\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11R/29L\", \"4.2E+3\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11L/29R\", \"4.2E+3\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14L/32R\", \"4124\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13L/31R\", \"4.1E+3\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13R/31L\", \"4.1E+3\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"IST\", \"16L/34R\", \"4.1E+3\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"12/30\", \"4.06E+3\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01L/19R\", \"4E+3\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16R/34L\", \"4E+3\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12R/30L\", \"4E+3\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"FRA\", \"07C/25C\", \"4E+3\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14R/32L\", \"4E+3\"]}, {\"id\": \"E22\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"08R/26L\", \"4E+3\"]}, {\"id\": \"E23\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02L/20R\", \"4E+3\"]}, {\"id\": \"E24\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02C/20C\", \"4E+3\"]}, {\"id\": \"E25\", \"kind\": \"query_result\", \"row\": [\"TAS\", \"08L/26R\", \"4E+3\"]}, {\"id\": \"E26\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"12R/30L\", \"3964\"]}, {\"id\": \"E27\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09L/27R\", \"3902\"]}, {\"id\": \"E28\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"10/28\", \"3.81E+3\"]}, {\"id\": \"E29\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"09/27\", \"3.81E+3\"]}, {\"id\": \"E30\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16R/34L\", \"3.8E+3\"]}, {\"id\": \"E31\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"01/19\", \"3.8E+3\"]}, {\"id\": \"E32\", \"kind\": \"query_result\", \"row\": [\"IST\", \"17R/35L\", \"3.75E+3\"]}, {\"id\": \"E33\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01R/19L\", \"3.7E+3\"]}, {\"id\": \"E34\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09R/27L\", \"3.66E+3\"]}, {\"id\": \"E35\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"16/34\", \"3658\"]}, {\"id\": \"E36\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"15/33\", \"3658\"]}, {\"id\": \"E37\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"05/23\", \"3505\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ2 | FILTER | Which runways are longer than 3,500 m, and at which airport?\nSELECT ?iata ?designator ?length\nWHERE {\n  ?a fd:hasRunway ?r ;\n     fd:iataCode ?iata .\n  ?r fd:designator ?designator ;\n     fd:runwayLengthM ?length .\n  FILTER (?length > 3500)\n}\nORDER BY DESC(?length) ?iata\n",
+        "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"37 result rows from q02_long_runways_filter.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16R/34L\", \"4.85E+3\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12L/30R\", \"4447\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"11/29\", \"4.43E+3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16L/34R\", \"4.25E+3\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"CDG\", \"08R/26L\", \"4215\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15R/33L\", \"4205\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15L/33R\", \"4205\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11R/29L\", \"4.2E+3\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11L/29R\", \"4.2E+3\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14L/32R\", \"4124\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13R/31L\", \"4.1E+3\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13L/31R\", \"4.1E+3\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"IST\", \"16L/34R\", \"4.1E+3\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"12/30\", \"4.06E+3\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01L/19R\", \"4E+3\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16R/34L\", \"4E+3\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12R/30L\", \"4E+3\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"FRA\", \"07C/25C\", \"4E+3\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14R/32L\", \"4E+3\"]}, {\"id\": \"E22\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"08R/26L\", \"4E+3\"]}, {\"id\": \"E23\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02L/20R\", \"4E+3\"]}, {\"id\": \"E24\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02C/20C\", \"4E+3\"]}, {\"id\": \"E25\", \"kind\": \"query_result\", \"row\": [\"TAS\", \"08L/26R\", \"4E+3\"]}, {\"id\": \"E26\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"12R/30L\", \"3964\"]}, {\"id\": \"E27\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09L/27R\", \"3902\"]}, {\"id\": \"E28\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"09/27\", \"3.81E+3\"]}, {\"id\": \"E29\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"10/28\", \"3.81E+3\"]}, {\"id\": \"E30\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16R/34L\", \"3.8E+3\"]}, {\"id\": \"E31\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"01/19\", \"3.8E+3\"]}, {\"id\": \"E32\", \"kind\": \"query_result\", \"row\": [\"IST\", \"17R/35L\", \"3.75E+3\"]}, {\"id\": \"E33\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01R/19L\", \"3.7E+3\"]}, {\"id\": \"E34\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09R/27L\", \"3.66E+3\"]}, {\"id\": \"E35\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"16/34\", \"3658\"]}, {\"id\": \"E36\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"15/33\", \"3658\"]}, {\"id\": \"E37\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"05/23\", \"3505\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ2 | FILTER | Which runways are longer than 3,500 m, and at which airport?\nSELECT ?iata ?designator ?length\nWHERE {\n  ?a fd:hasRunway ?r ;\n     fd:iataCode ?iata .\n  ?r fd:designator ?designator ;\n     fd:runwayLengthM ?length .\n  FILTER (?length > 3500)\n}\nORDER BY DESC(?length) ?iata\n",
         "score": null,
         "evidence_available": true
       }
@@ -1105,8 +1116,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: How many airports and runways does each country have?\nCOLUMNS: [\"country\", \"airports\", \"runways\"]",
@@ -1117,8 +1129,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: How many airports and runways does each country have?\nCOLUMNS: [\"country\", \"airports\", \"runways\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"21 result rows from q05_airports_per_country_aggregation.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"Pakistan\", \"1E+1\", \"12\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"India\", \"5\", \"8\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"Saudi Arabia\", \"3\", \"6\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"United Arab Emirates\", \"3\", \"5\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"Afghanistan\", \"1\", \"1\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"Bahrain\", \"1\", \"1\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"Bangladesh\", \"1\", \"1\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"China\", \"1\", \"2\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"France\", \"1\", \"2\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"Germany\", \"1\", \"2\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"Iran\", \"1\", \"2\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"Kuwait\", \"1\", \"2\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"Malaysia\", \"1\", \"2\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"Oman\", \"1\", \"1\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"Qatar\", \"1\", \"2\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"Singapore\", \"1\", \"2\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"Sri Lanka\", \"1\", \"1\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"Thailand\", \"1\", \"2\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"Turkey\", \"1\", \"2\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"United Kingdom\", \"1\", \"2\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"Uzbekistan\", \"1\", \"2\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ3 | aggregation (COUNT, GROUP BY) | How many airports and runways does each country have?\nSELECT ?country (COUNT(DISTINCT ?a) AS ?airports) (COUNT(?r) AS ?runways)\nWHERE {\n  ?a fd:locatedIn ?c ;\n     fd:hasRunway ?r .\n  ?c rdfs:label ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?airports) ?country\n",
@@ -1232,8 +1245,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: How many airports can each aircraft type use (runway suitability)?\nCOLUMNS: [\"aircraft\", \"minRunway\", \"suitableAirports\"]",
@@ -1244,8 +1258,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: How many airports can each aircraft type use (runway suitability)?\nCOLUMNS: [\"aircraft\", \"minRunway\", \"suitableAirports\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"6 result rows from q12_suitable_airports_per_aircraft.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"Boeing 777-300ER\", \"3.05E+3\", \"32\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"Airbus A380-800\", \"3E+3\", \"33\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"Boeing 787-9 Dreamliner\", \"2.8E+3\", \"33\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"Boeing 737-800\", \"2.3E+3\", \"36\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"Airbus A320-200\", \"2.1E+3\", \"36\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"ATR 72-600\", \"1333\", \"38\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ4 | INFERENCE (R0+R1) + aggregation | How many airports are suitable for each aircraft type?\nSELECT ?aircraft ?minRunway (COUNT(DISTINCT ?a) AS ?suitableAirports)\nWHERE {\n  ?a fd:isSuitableFor ?ac .\n  ?ac rdfs:label ?aircraft ; fd:minRunwayM ?minRunway .\n}\nGROUP BY ?aircraft ?minRunway\nORDER BY DESC(?minRunway)\n",
@@ -1345,8 +1360,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which route segments are blocked and by which active zone or hazard?\nCOLUMNS: [\"cause\", \"label\", \"blockedSegments\"]",
@@ -1357,8 +1373,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which route segments are blocked and by which active zone or hazard?\nCOLUMNS: [\"cause\", \"label\", \"blockedSegments\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"5 result rows from q06_blocked_segments_per_cause.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"fdr:zone-RZ-ALPHA\", \"Restricted Zone Alpha (fictional naval exercise area)\", \"15\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"fdr:hazard-STORM-1\", \"Thunderstorm cell Punjab (fictional)\", \"13\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"fdr:hazard-STORM-2\", \"Thunderstorm line northern Gulf (fictional)\", \"1E+1\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"fdr:zone-PZ-BRAVO\", \"Prohibited Zone Bravo (fictional)\", \"7\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"fdr:hazard-ICE-5\", \"Icing band Hindu Kush (fictional)\", \"3\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ5/CQ12 | INFERENCE (R2) + aggregation | How many segments does each active zone/hazard block?\nSELECT ?cause ?label (COUNT(DISTINCT ?s) AS ?blockedSegments)\nWHERE {\n  ?s fd:blockedBy ?cause .\n  ?cause rdfs:label ?label .\n}\nGROUP BY ?cause ?label\nORDER BY DESC(?blockedSegments) ?label\n",
@@ -1555,8 +1572,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which countries contain airports at the end of a segment affected by an ACTIVE hazard?\nCOLUMNS: [\"country\", \"airportsAffected\"]",
@@ -1567,8 +1585,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which countries contain airports at the end of a segment affected by an ACTIVE hazard?\nCOLUMNS: [\"country\", \"airportsAffected\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"14 result rows from q07_countries_behind_hazard_multihop.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"Pakistan\", \"9\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"India\", \"3\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"United Arab Emirates\", \"3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"Saudi Arabia\", \"2\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"Afghanistan\", \"1\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"Bahrain\", \"1\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"France\", \"1\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"Germany\", \"1\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"Iran\", \"1\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"Kuwait\", \"1\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"Qatar\", \"1\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"Turkey\", \"1\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"United Kingdom\", \"1\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"Uzbekistan\", \"1\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ6 | MULTI-HOP (hazard -> segment -> airport -> country) | Which countries have airports at the end of a segment affected by an ACTIVE hazard?\nSELECT ?country (COUNT(DISTINCT ?a) AS ?airportsAffected)\nWHERE {\n  ?h a fd:WeatherHazard ;\n     fd:isActive true .\n  ?s fd:affectedByHazard ?h .\n  { ?s fd:connectsFrom ?a } UNION { ?s fd:connectsTo ?a }\n  ?a fd:locatedIn ?c .\n  ?c rdfs:label ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?airportsAffected) ?country\n",
@@ -1791,8 +1810,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: What two-leg routes exist from Islamabad to Dubai for an A380 where both legs are feasible?\nCOLUMNS: [\"via\", \"d1\", \"d2\", \"total\"]",
@@ -1803,8 +1823,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: What two-leg routes exist from Islamabad to Dubai for an A380 where both legs are feasible?\nCOLUMNS: [\"via\", \"d1\", \"d2\", \"total\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"12 result rows from q09_two_leg_feasible_routes.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"1908\", \"17.5\", \"1925.5\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"UET\", \"668.4\", \"1266.3\", \"1934.7\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"KBL\", \"353.4\", \"1686.4\", \"2039.8\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"MUX\", \"397.1\", \"1671.4\", \"2068.5\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"FSD\", \"244.5\", \"1852.1\", \"2096.6\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"1799.9\", \"348.5\", \"2148.4\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"2035.8\", \"116.1\", \"2151.9\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"2248.7\", \"377.7\", \"2626.4\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"2702\", \"873\", \"3575\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"JED\", \"3553\", \"1699\", \"5252\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"3921.2\", \"5846.6\", \"9767.8\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"4551.7\", \"5549.2\", \"10100.9\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ7 | MULTI-HOP + INFERENCE (R4) | Two-leg routes Islamabad -> Dubai for the A380 where BOTH legs are feasible\nSELECT ?via ?d1 ?d2 (?d1 + ?d2 AS ?total)\nWHERE {\n  ?s1 fd:isFeasibleFor fdr:aircraft-A380-800 ; fd:distanceKm ?d1 .\n  ?s2 fd:isFeasibleFor fdr:aircraft-A380-800 ; fd:distanceKm ?d2 .\n  { ?s1 fd:connectsFrom fdr:airport-OPIS ; fd:connectsTo ?m } UNION { ?s1 fd:connectsTo fdr:airport-OPIS ; fd:connectsFrom ?m }\n  { ?s2 fd:connectsFrom ?m ; fd:connectsTo fdr:airport-OMDB } UNION { ?s2 fd:connectsTo ?m ; fd:connectsFrom fdr:airport-OMDB }\n  FILTER (?s1 != ?s2)\n  ?m fd:iataCode ?via .\n}\nORDER BY ?total\n",
@@ -2086,8 +2107,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: For a diversion scenario (A380, 1,500 km remaining), which airports are valid diversion candidates?\nCOLUMNS: [\"iata\", \"name\", \"distance\"]",
@@ -2098,8 +2120,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: For a diversion scenario (A380, 1,500 km remaining), which airports are valid diversion candidates?\nCOLUMNS: [\"iata\", \"name\", \"distance\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"18 result rows from q10_diversion_candidates_s1.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"KHI\", \"Jinnah International Airport\", \"318.8\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"Muscat International Airport\", \"599.9\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"UET\", \"Quetta International Airport\", \"651.6\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"Sharjah International Airport\", \"854.4\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"Dubai International Airport\", \"869.7\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"Sardar Vallabhbhai Patel International Airport\", \"902.4\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"MUX\", \"Multan International Airport\", \"931.9\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"Zayed International Airport\", \"946.2\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"BOM\", \"Chhatrapati Shivaji Maharaj International Airport\", \"1125.2\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"FSD\", \"Faisalabad International Airport\", \"1129.7\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"KBL\", \"Hamid Karzai International Airport\", \"1176.1\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"Hamad International Airport\", \"1247.4\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"LHE\", \"Allama Iqbal International Airport\", \"1249.5\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"Islamabad International Airport\", \"1280.7\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"Sri Guru Ram Dass Jee International Airport\", \"1292.2\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"Bahrain International Airport\", \"1346.8\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"Indira Gandhi International Airport\", \"1358.3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"King Fahd International Airport\", \"1431.2\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ10 | INFERENCE (R5) | Diversion candidates for scenario S1 (A380, 1500 km remaining), nearest first\nSELECT ?iata ?name ?distance\nWHERE {\n  fdr:scenario-S1 fd:hasDiversionCandidate ?a .\n  ?a fd:iataCode ?iata ; rdfs:label ?name .\n  ?pd fd:ofScenario fdr:scenario-S1 ; fd:toAirport ?a ; fd:distanceKm ?distance .\n}\nORDER BY ?distance\n",
@@ -2157,8 +2180,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which airports can take the ATR 72 but not the A320?\nCOLUMNS: [\"iata\", \"name\", \"longestRunway\"]",
@@ -2169,8 +2193,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Which airports can take the ATR 72 but not the A320?\nCOLUMNS: [\"iata\", \"name\", \"longestRunway\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"2 result rows from q11_atr_only_airports.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"CJL\", \"Chitral Airport\", \"1524\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"GIL\", \"Gilgit Airport\", \"1.83E+3\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ11 | INFERENCE (R1) + FILTER NOT EXISTS | Airports that can take the ATR 72 but NOT the A320 (runway between 1,333 m and 2,099 m)\nSELECT ?iata ?name ?longestRunway\nWHERE {\n  ?a fd:isSuitableFor fdr:aircraft-ATR72-600 ;\n     fd:iataCode ?iata ; rdfs:label ?name ; fd:longestRunwayM ?longestRunway .\n  FILTER NOT EXISTS { ?a fd:isSuitableFor fdr:aircraft-A320-200 }\n}\nORDER BY ?iata\n",
@@ -2211,8 +2236,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Is the direct Karachi-Dubai segment feasible for the B737-800, and if not, why?\nCOLUMNS: [\"reasonType\", \"reason\"]",
@@ -2223,8 +2249,9 @@
         "call": {
           "status": "not_run",
           "text": null,
+          "provider": "gemini",
           "model": null,
-          "error": "Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."
+          "error": "Offline preparation only; configure the provider and use --live."
         },
         "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
         "user_prompt": "QUESTION: Is the direct Karachi-Dubai segment feasible for the B737-800, and if not, why?\nCOLUMNS: [\"reasonType\", \"reason\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"1 result rows from q14_explain_blocked_segment.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"blocked by active zone/hazard\", \"Restricted Zone Alpha (fictional naval exercise area)\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ13 | EXPLAINABILITY | Why is the segment Karachi -> Dubai not feasible? Lists every blocking cause and range violation\nSELECT ?reasonType ?reason\nWHERE {\n  { fdr:segment-OPKC-OMDB fd:blockedBy ?r . ?r rdfs:label ?reason . BIND(\"blocked by active zone/hazard\" AS ?reasonType) }\n  UNION\n  { fdr:segment-OPKC-OMDB fd:exceedsRangeOf ?r . ?r rdfs:label ?reason . BIND(\"distance exceeds aircraft range\" AS ?reasonType) }\n}\n",

@@ -9,7 +9,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     dispatch = sub.add_parser("dispatch", help="Natural-language routing and diversion assistant")
     dispatch.add_argument("question", nargs="+")
-    dispatch.add_argument("--live", action="store_true", help="Use configured Anthropic model")
+    dispatch.add_argument("--live", action="store_true", help="Use configured Gemini, Groq or Anthropic model")
     question = sub.add_parser("question", help="Formal CQ with executed SPARQL and complete evidence")
     question.add_argument("cq", help="CQ1, CQ2, CQ3, CQ4, CQ5, CQ6, CQ7, CQ10, CQ11 or CQ13")
     question.add_argument("--live", action="store_true")

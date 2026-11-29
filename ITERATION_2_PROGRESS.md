@@ -95,3 +95,15 @@ The instructor update supersedes mandatory video: live laptop execution is requi
 - [x] Verified GitHub links the existing commit authorship to Huzaifa1102. Continue genuine commits under that identity; default-branch contribution displays may require owner merge.
 - [ ] Start/rehearse GraphDB, Protege and the configured model live; capture new evidence; complete all ten actual A/B answers and discuss a real error/limitation.
 - [ ] Fill real contribution confirmations, invitation status and Shaheed username; insert screenshots into the Word report, review every page and export DELIVERABLES/FINAL_REPORT.pdf. Only that PDF is uploaded.
+
+
+## Free tier LLM integration requested 29 November
+
+- [x] Added Gemini generateContent and Groq chat-completions adapters, preserving legacy Anthropic and keeping all credentials server-side. Explicit provider selection never falls back to a paid provider after an error.
+- [x] Added public provider/model status, account model listing, safe quota/transport statuses and per-process pacing (Gemini 13 s; Groq 3 s by default).
+- [x] Added resumable ten-CQ comparisons: reuse saved successful calls only with the same provider/model/dataset/prompts, pause on transport/quota errors, and reject mixed returned model versions as a complete same-model experiment.
+- [x] Added free-tier launcher, FREE_LLM_SETUP.md, provider-neutral UI/report wording and free-tier setup in the delivery instructions. Official pricing/API sources were checked; account-specific free quotas must still be confirmed by the user.
+- [x] Eight provider/resume contract tests pass with fake HTTP responses; the existing seventeen Iteration 2 regression tests also pass. These fixtures are not measured live model outputs.
+- [ ] Create a personal free-tier Gemini or Groq key, select an account-available model, run the real experiment and review actual answers. No user key was available during implementation.
+
+Free-provider final verification: full offline rebuild and all 73 tests passed. Browser controls show generic language-model setup and free-provider instructions. No actual model calls were made without user credentials.

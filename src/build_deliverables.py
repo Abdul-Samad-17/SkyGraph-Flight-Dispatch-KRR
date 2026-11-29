@@ -52,6 +52,7 @@ def main():
         shutil.copy2(origin,destination)
     shutil.copy2(ROOT/'LIVE_DEMO_AND_SCREENSHOTS.md',target/'03_RUN_CAPTURE_AND_SUBMIT.md')
     reference_pdf(target/'04_TBOX_ABOX_DEMO_REFERENCE.pdf')
+    shutil.copy2(ROOT/'FREE_LLM_SETUP.md',target/'06_FREE_LLM_SETUP.md')
     screenshots=target/'SCREENSHOTS_READY';screenshots.mkdir(exist_ok=True)
     for path in (ROOT/'Evidence').iterdir():
         if path.suffix.lower() in ('.png','.jpg','.jpeg'):
@@ -71,8 +72,9 @@ def main():
         '03: Exact commands, screenshot mapping, manual setup and PDF submission steps.\n'
         '04: Conceptual TBox/ABox reference to keep during the live demo.\n'
         '05: Complete source/results backup ZIP; not a Classroom attachment.\n'
+        '06: Free Gemini/Groq setup, quota pacing and comparison resuming.\n'
         'SCREENSHOTS_READY: twelve earlier captures and generated KG overview.\n\n'
-        'The real twenty-call Anthropic experiment, genuine team confirmation and instructor invitation remain personal actions. '
+        'The real twenty-call model experiment, genuine team confirmation and instructor invitation remain personal actions. '
         'Video is optional. Run the project LIVE. Export your completed Word document as FINAL_REPORT.pdf in this folder. '
         'ONLY that completed PDF is submitted to Classroom. Never mark pending results as measured.\n\n'
         'Template refresh preserves edited reports by default. --refresh-template creates backups under outputs/delivery_backups.\n',encoding='utf-8')

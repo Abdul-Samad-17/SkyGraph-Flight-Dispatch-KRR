@@ -1,6 +1,6 @@
 # SkyGraph Flight Dispatch Knowledge System
 
-SkyGraph is an academic knowledge graph application that removes infeasible airports and route segments before route search. Iteration 2 adds reproducible TransE experiments, symbolic filtering of novel-link hypotheses, actual SPARQL verification, and an Anthropic-grounded question-answering workflow.
+SkyGraph is an academic knowledge graph application that removes infeasible airports and route segments before route search. Iteration 2 adds reproducible TransE experiments, symbolic filtering of novel-link hypotheses, actual SPARQL verification, and an provider-neutral LLM-grounded question-answering workflow.
 
 Team: Huzaifa Mudassar (24i-0050), Abdul Samad (24i-0095), Shaheed Khan (24i-0037). Existing contribution statements are historical; confirm actual Iteration 2 contributions before submission.
 
@@ -10,7 +10,7 @@ Start with the [progress log](ITERATION_2_PROGRESS.md), [source audit and requir
 
 The 29 November brief requires **only one consolidated PDF in Classroom**, due 29 November 2026 at 11:55 PM PKT. Full source and artifacts belong on GitHub. Start with [COMPLETION_GUIDE.md](COMPLETION_GUIDE.md) for API setup, instructor invitation to `mehreenjavaid75-collab`, live laptop rehearsal (video optional) and genuine team confirmation.
 
-Actual GraphDB 11.5.1 endpoint verification now passes all sixteen queries. Protégé 5.6.9 HermiT classification and application screenshots are recorded in Evidence/. Live Anthropic measurements are still pending credentials.
+Actual GraphDB 11.5.1 endpoint verification now passes all sixteen queries. Protégé 5.6.9 HermiT classification and application screenshots are recorded in Evidence/. Live model measurements are still pending credentials.
 
 Generate the consolidated PDF after committing the source revision:
 
@@ -26,10 +26,10 @@ The PDF is written to `outputs/SkyGraph_Consolidated_Report.pdf`. It identifies 
 
 - 2,105 explicit instance triples, 259 schema triples and 3,048 materialised inferences.
 - All 16 actual SPARQL queries match the corrected reference on two materialisation paths; SPARQL Update rules match the Python rules and are idempotent.
-- 65 automated tests pass; the deterministic dispatcher answers 12/12 benchmark requests correctly.
+- 73 automated tests pass; the deterministic dispatcher answers 12/12 benchmark requests correctly.
 - TransE test MRR across seeds 7/17/27: **0.346 ± 0.032**. Degree popularity scores **0.503**, random **0.200**. These are small curated-graph results, not evidence that TransE is the strongest predictor.
 - Rules reject **692/1128 (61.35%)** raw top-five novel proposals. Accepted predictions remain hypotheses outside the routing graph.
-- The ten-CQ paired Anthropic experiment is **implemented and prepared, not measured**. No API key or model was configured during this build.
+- The ten-CQ paired model experiment is **implemented and prepared, not measured**. No API key or model was configured during this build.
 
 ## Install and verify
 
@@ -73,24 +73,19 @@ Expected dispatch example: KHI–UET–DXB, 1861.0 km; the direct KHI–DXB segm
 
 The dispatcher supports free-form route/diversion requests and displays equivalent SPARQL templates. It retrieves through indexed RDF traversal. The formal-CQ mode actually executes SPARQL for ten catalog questions and returns result rows with evidence IDs. It accepts a CQ ID or the exact catalog question; it does not claim arbitrary text-to-SPARQL capability.
 
-## Configure Anthropic and run the real comparison
+## Configure a free-tier LLM and run the comparison
 
-Use an available model ID from your Anthropic account. Credentials are read from the process environment; `.env.example` is a template and is not automatically loaded.
+Gemini and Groq are integrated; Anthropic remains supported. Follow [FREE_LLM_SETUP.md](FREE_LLM_SETUP.md) or double-click Start_Free_LLM.cmd. Free account/model quotas apply. Select LLM_PROVIDER and LLM_MODEL, and set GEMINI_API_KEY or GROQ_API_KEY in the server terminal. No SDK install is needed, no billing is enabled and no provider fallback occurs.
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "your-key"
-$env:LLM_MODEL = "your-available-model-id"
-
-python src/app.py question CQ5 --live
-python src/app.py dispatch "Route from Karachi to Dubai for a B737-800" --live
+python src/llm.py
+python src/llm.py --models
 python src/grounded_qa.py --compare --live
+# Resume only the same provider, model, prompts and dataset:
+python src/grounded_qa.py --compare --live --resume Results/llm_comparison/run-YOUR-DIRECTORY
 ```
 
-The comparison makes **20 API calls**: ten original CQs, each with and without KG context. Both settings use the same model/settings and structured answer schema. Each timestamped run under `Results/llm_comparison/` retains full responses, prompts, usage, failure status, exact answer correctness, precision/recall and evidence checks. It checkpoints after every pair. `--output PATH` can select a separate experiment directory.
-
-Offline preparation lives under `Results/llm_comparison/prepared/`; it never overwrites live measurements. API errors are not scored as successful model answers. Review raw generated explanations before writing the experimental discussion. No claims about LLM improvement are supported until real calls are completed.
-
-Formal-CQ model answers are accepted only when their complete tabular claims and citations match retrieval. Free-form generated prose is not displayed as verified fact. The routing copilot's older free-text guard is heuristic; it is not a general hallucination detector.
+Gemini requests are paced thirteen seconds apart by default; Groq uses three seconds. Quota/transport failures pause the run and preserve successes. Actual model versions are recorded and mixed versions prevent a complete same-model experiment. The dashboard and formal/unseen questions use the selected provider automatically. Credentials never reach the browser. API keys and a successful real experiment are still personal setup requirements.
 
 ## Inspect or retrain the modern KG component
 
@@ -127,7 +122,7 @@ Novel proposals exclude all existing graph links. The saved `.npz` includes enti
 
 ## Work still requiring external evidence
 
-Complete the real Anthropic comparison, confirm source data against authoritative aviation datasets, obtain any required GraphDB/Protege screenshots, confirm each member's actual contribution and prepare the live viva. The progress log tracks these items. No GitHub push, submission or deployment was performed.
+Complete the real model comparison, confirm source data against authoritative aviation datasets, obtain any required GraphDB/Protege screenshots, confirm each member's actual contribution and prepare the live viva. The progress log tracks these items. The implementation branch is published; final course upload remains a personal action.
 
 This is an academic prototype with curated values, fictional hazards and simplified range/runway/geometry assumptions. Live feeds, 4D trajectories, ETOPS/MEL, GNNs and operational flight planning remain outside this implementation.
 

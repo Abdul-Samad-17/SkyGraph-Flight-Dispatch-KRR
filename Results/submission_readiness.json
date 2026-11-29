@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-29T10:56:42.212867+00:00",
+  "checked_at_utc": "2026-11-29T11:12:36.579012+00:00",
   "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
   "ready": false,
   "passed": 30,
@@ -83,7 +83,7 @@
     {
       "item": "Offline verification",
       "passed": true,
-      "detail": "Last recorded suite: 65 tests; fingerprint must match current sources"
+      "detail": "Last recorded suite: 73 tests; fingerprint must match current sources"
     },
     {
       "item": "Actual local SPARQL parity",
@@ -91,7 +91,7 @@
       "detail": "Actual 16-query execution and rule parity for this dataset"
     },
     {
-      "item": "Real ten-CQ Anthropic experiment",
+      "item": "Real ten-CQ model experiment",
       "passed": false,
       "detail": "No complete matching real model run; prepared data is excluded"
     },

@@ -1,4 +1,4 @@
-"""Ten formal CQs: executed SPARQL retrieval, Anthropic grounding and paired evaluation.
+"""Ten formal CQs: executed SPARQL retrieval, provider-neutral grounding and paired evaluation.
 
 Offline answers are labelled KG-only. Raw LLM claims and prose are retained for
 evaluation; only exactly verified tabular claims are accepted for display.
@@ -174,21 +174,42 @@ class KnowledgeQA:
         return [dict(cq=cq, question=QUESTIONS[cq], proof=self.proof(t)) for cq, t in zip(("CQ4", "CQ5", "CQ10"), triples)]
 
 
-def run_comparison(live=False, output=None, client=None, verbose=True):
+def run_comparison(live=False, output=None, client=None, verbose=True, resume=False):
     qa = KnowledgeQA()
+    config = llm.configuration()
+    previous = {}
+    if resume:
+        if not live or output is None:
+            raise ValueError('Resume requires --live and the existing run directory')
+        saved = json.loads((Path(output) / 'comparison.json').read_text(encoding='utf-8'))
+        if (saved.get('dataset_sha256') != fingerprint() or saved.get('provider') != config['provider']
+                or saved.get('model') != config['model'] or not saved.get('requested_live')):
+            raise ValueError('Resume refused: provider, model, dataset and live mode must match the saved run')
+        previous = {r['cq']: r for r in saved['rows']}
     run_name = datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%S%fZ") if live else "prepared"
     output = Path(output or ROOT / "Results/llm_comparison" / run_name)
     output.mkdir(parents=True, exist_ok=True)
     rows = []
+    paused = False
     for cq, _ in BENCHMARK:
         packet = qa.retrieve(cq)
         item = dict(cq=cq, question=packet["question"], columns=packet["columns"], gold_rows=packet["gold_rows"],
                     evidence=packet["evidence"], sparql=packet["sparql"])
         for setting, grounded in (("llm_only", False), ("llm_plus_kg", True)):
             system, prompt = qa.prompts(packet, grounded)
-            call = ((client or llm.ask_result)(system, prompt) if live else
-                    dict(status="not_run", text=None, model=os.environ.get("LLM_MODEL"),
-                         error="Offline preparation only; use --live with ANTHROPIC_API_KEY and LLM_MODEL."))
+            old = previous.get(cq, {}).get(setting, {})
+            if old.get('call', {}).get('status') == 'success':
+                if old.get('system_prompt') != system or old.get('user_prompt') != prompt:
+                    raise ValueError('Resume refused: prompt changed; start a new run')
+                call = old['call']
+            elif live and not paused:
+                call = (client or llm.ask_result)(system, prompt)
+                if call['status'] in ('rate_limited', 'api_error', 'not_configured'):
+                    paused = True
+            else:
+                call = dict(status='not_run', text=None, provider=config['provider'], model=config['model'],
+                            error='Run paused after a quota/transport failure; resume the same directory.' if paused else
+                                  'Offline preparation only; configure the provider and use --live.')
             item[setting] = dict(call=call, system_prompt=system, user_prompt=prompt,
                                  score=score_response(call["text"], packet) if call["status"] == "success" else None)
             item[setting]["evidence_available"] = grounded
@@ -198,9 +219,13 @@ def run_comparison(live=False, output=None, client=None, verbose=True):
         if verbose:
             print(cq, item["llm_only"]["call"]["status"], item["llm_plus_kg"]["call"]["status"], flush=True)
         # Checkpoint after every paired question; preserve partial runs on interruption.
-        result = dict(dataset_sha256=fingerprint(), requested_live=live, model=os.environ.get("LLM_MODEL"),
+        identities = {(r[s]['call'].get('provider', config['provider']), r[s]['call'].get('model'))
+                      for r in rows for s in ('llm_only', 'llm_plus_kg') if r[s]['call']['status'] == 'success'}
+        result = dict(dataset_sha256=fingerprint(), requested_live=live, model=config['model'], provider=config['provider'],
+                      generation_config=dict(temperature=0, max_tokens=2400), paused=paused,
+                      same_response_model=len(identities) <= 1,
                       rows=rows, complete=len(rows) == len(BENCHMARK),
-                      experiment_complete=len(rows) == len(BENCHMARK) and all(
+                      experiment_complete=len(rows) == len(BENCHMARK) and len(identities) <= 1 and all(
                           r[s]["call"]["status"] == "success" for r in rows for s in ("llm_only", "llm_plus_kg")),
                       scoring="Exact row-multiset match plus precision/recall; citation IDs must exactly match provided evidence. Free prose is not semantically scored.")
         summary = {}
@@ -215,7 +240,7 @@ def run_comparison(live=False, output=None, client=None, verbose=True):
                                     statuses=dict(Counter(r[setting]["call"]["status"] for r in rows)))
         result["summary"] = summary
         (output / "comparison.json").write_text(json.dumps(result, indent=2, default=str) + "\n", encoding="utf-8")
-    lines = ["# LLM-only versus KG-grounded evaluation", "", "Ten distinct submitted competency questions, same Anthropic model and JSON answer schema in both settings. Only the grounded setting receives retrieved rows and executed SPARQL. Offline KG answers are not LLM results.", "", "| CQ | LLM only | LLM + KG | Correct (only / KG) | Evidence valid (only / KG) |", "|---|---|---|---|---|"]
+    lines = ["# LLM-only versus KG-grounded evaluation", "", "Ten distinct submitted competency questions, same configured provider/model and JSON answer schema in both settings. Only the grounded setting receives retrieved rows and executed SPARQL. Offline KG answers are not LLM results.", "", "| CQ | LLM only | LLM + KG | Correct (only / KG) | Evidence valid (only / KG) |", "|---|---|---|---|---|"]
     for row in rows:
         a, b = row["llm_only"], row["llm_plus_kg"]
         correct = lambda r: str(r["score"]["correct"]) if r["score"] else "pending"
@@ -238,6 +263,11 @@ def run_comparison(live=False, output=None, client=None, verbose=True):
     for example in examples:
         proof_lines += ["## " + example["cq"], "", example["question"], "", *describe(example["proof"]), ""]
     (output / "provenance_examples.md").write_text("\n".join(proof_lines).rstrip() + "\n", encoding="utf-8")
+    if verbose:
+        print('Saved run:', output)
+        if paused:
+            print('Paused after a provider/quota/connection failure. Keep the same provider/model and run:')
+            print('python src/grounded_qa.py --compare --live --resume "' + str(output) + '"')
     return result
 
 
@@ -246,7 +276,8 @@ def main():
     parser.add_argument("question", nargs="*")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--compare", action="store_true")
-    parser.add_argument("--live", action="store_true", help="Call the configured Anthropic model")
+    parser.add_argument("--live", action="store_true", help="Call the configured Gemini, Groq or Anthropic model")
+    parser.add_argument('--resume', type=Path, help='Resume an existing live comparison without repeating successful calls')
     parser.add_argument("--output", type=Path)
     parser.add_argument("--json", action="store_true", help="Include raw model response and all debug provenance")
     args = parser.parse_args()
@@ -255,8 +286,11 @@ def main():
             print(cq + ": " + QUESTIONS[cq])
     elif args.compare:
         if args.live and not llm.available():
-            parser.error("Set ANTHROPIC_API_KEY and LLM_MODEL before a live comparison")
-        run_comparison(args.live, args.output)
+            parser.error(llm.setup_hint())
+        try:
+            run_comparison(args.live, args.resume or args.output, resume=args.resume is not None)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
     elif args.question:
         try:
             result = KnowledgeQA().answer(" ".join(args.question), use_llm=args.live)

@@ -58,7 +58,7 @@ def preflight():
                 query_files=len(list((ROOT/'SPARQL_Queries').glob('*.rq'))),
                 proof_examples=len(proofs), proofs_are_inferred=all(p['proof']['kind']=='inferred' for p in proofs),
                 model_current=model_error is None,model_error=model_error,graphdb_reachable=graphdb,
-                anthropic_configured=llm.available(), complete_live_comparison=live[0] if live else None,
+                llm_configured=llm.available(), llm_configuration=llm.configuration(), complete_live_comparison=live[0] if live else None,
                 note='Configuration presence is not a successful API test. Live laptop readiness also requires Protégé, internet/model access, actual comparison results and personal rehearsal.')
 
 

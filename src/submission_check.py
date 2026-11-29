@@ -44,7 +44,7 @@ def check(root=ROOT, write=True):
         data = read(path)
         if data.get("requested_live") and data.get("experiment_complete") and len(data.get("rows", [])) == 10 and data.get("dataset_sha256") == current:
             candidates.append(str(path.relative_to(root)))
-    add("Real ten-CQ Anthropic experiment", bool(candidates), candidates[0] if candidates else "No complete matching real model run; prepared data is excluded")
+    add("Real ten-CQ model experiment", bool(candidates), candidates[0] if candidates else "No complete matching real model run; prepared data is excluded")
     graphdb = read(root / "Results/graphdb/verification.json")
     add("Actual GraphDB query run", graphdb.get("passed") and len(graphdb.get("queries", [])) == 16 and graphdb.get("dataset_sha256") == current,
         "Requires real endpoint results; local RDFLib verification alone does not satisfy this evidence item")

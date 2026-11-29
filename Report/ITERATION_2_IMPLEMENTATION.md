@@ -1,6 +1,6 @@
 # SkyGraph Iteration 2 implementation report
 
-This iteration extends the submitted flight-dispatch knowledge graph with reproducible hybrid link prediction, executed SPARQL verification, a visual dashboard and a knowledge-grounded Anthropic application. The real LLM-only versus grounded experiment remains pending or incomplete until twenty actual responses are recorded with a configured model and credentials.
+This iteration extends the submitted flight-dispatch knowledge graph with reproducible hybrid link prediction, executed SPARQL verification, a visual dashboard and a knowledge-grounded LLM application. The real LLM-only versus grounded experiment remains pending or incomplete until twenty actual responses are recorded with a configured model and credentials.
 
 ## Scope and retained foundation
 
@@ -39,7 +39,7 @@ The q09 Python reference previously accepted extraneous Dubai segments as second
 
 ## Grounded application and paired experiment
 
-src/app.py offers dispatch, formal-question and novel-link modes. The legacy dispatcher supports free-form route/diversion questions and an optional Anthropic rewrite with a heuristic text guard. The formal-CQ path executes real SPARQL, packages complete result rows with E0…En evidence IDs, and asks Anthropic for structured tabular claims. Claims are accepted only when the complete normalized row multiset and evidence coverage match retrieval. Invalid, missing or failed model responses fall back to labelled KG answers. Arbitrary generated prose is retained for inspection but excluded from the trusted answer.
+src/app.py offers dispatch, formal-question and novel-link modes. The legacy dispatcher supports free-form route/diversion questions and an optional selected-provider rewrite with a heuristic text guard. The formal-CQ path executes real SPARQL, packages complete result rows with E0…En evidence IDs, and asks the selected provider for structured tabular claims. Claims are accepted only when the complete normalized row multiset and evidence coverage match retrieval. Invalid, missing or failed model responses fall back to labelled KG answers. Arbitrary generated prose is retained for inspection but excluded from the trusted answer.
 
 Ten distinct original competency questions are used: CQ1, CQ2, CQ3, CQ4, CQ5, CQ6, CQ7, CQ10, CQ11 and CQ13. Both experimental settings use the same model, system prompt, answer schema, temperature and token budget; only the grounded setting receives the retrieved evidence and executed query. Raw responses, prompts, model metadata, usage, failures, row precision/recall and exact correctness are checkpointed after each pair. Actual live runs use separate timestamped directories. Offline preparation never overwrites them.
 
@@ -65,14 +65,14 @@ Three answer derivations are exported for suitability (CQ4), blocked segments (C
 
 ## Validation and reproduction
 
-Last offline verification passed: **True**. Test count: **65**.
+Last offline verification passed: **True**. Test count: **73**.
 
 The regression suite covers directed leakage from held-out edges, static feature exclusion, typed negatives, rank ties, saved-model equivalence, stale-model rejection, novel edge exclusion, nonmutation of the routing graph, changed CSV values, real SPARQL/rule parity, malformed LLM claims/citations, failed calls, guard bypasses, real dashboard HTTP actions, request isolation, file access restrictions, a GraphDB-client contract fixture, conservative submission gates and secret-free package verification. CI is configured to run the same offline rebuild without secrets; a remote Actions execution is not asserted. Setup and demo commands are in [README.md](../README.md).
 
 ## Remaining work and limits
 
-- Configure ANTHROPIC_API_KEY and an available LLM_MODEL, run the twenty real calls with --compare --live, review raw explanations and discuss the actual paired outcomes.
-- Actual GraphDB 16-query endpoint verification and Protégé HermiT screenshots are recorded. Complete live Anthropic evidence, live demo rehearsal, instructor invitation and genuine contribution confirmations before PDF submission.
+- Configure Gemini/Groq using FREE_LLM_SETUP.md and an available LLM_MODEL, run the twenty real calls with --compare --live, review raw explanations and discuss the actual paired outcomes.
+- Actual GraphDB 16-query endpoint verification and Protégé HermiT screenshots are recorded. Complete actual live-model evidence, live demo rehearsal, instructor invitation and genuine contribution confirmations before PDF submission.
 - Verify curated aviation values against authoritative sources before claiming real-data accuracy. The model omits payload, fuel reserves, wind, altitude/time, NOTAMs, ETOPS and operational dispatch certification.
 - The tiny transductive graph is not evidence of generalization to new airports. New predicted links have no external ground-truth validation. Straight lon/lat intersection geometry is a simplification.
 - Future GNN, live feeds, airways/waypoints, ETOPS/MEL, 4D trajectories and geospatial UI require separate data and scope; none is represented as completed here.

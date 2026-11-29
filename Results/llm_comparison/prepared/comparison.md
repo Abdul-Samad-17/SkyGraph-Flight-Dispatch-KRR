@@ -1,6 +1,6 @@
 # LLM-only versus KG-grounded evaluation
 
-Ten distinct submitted competency questions, same Anthropic model and JSON answer schema in both settings. Only the grounded setting receives retrieved rows and executed SPARQL. Offline KG answers are not LLM results.
+Ten distinct submitted competency questions, same configured provider/model and JSON answer schema in both settings. Only the grounded setting receives retrieved rows and executed SPARQL. Offline KG answers are not LLM results.
 
 | CQ | LLM only | LLM + KG | Correct (only / KG) | Evidence valid (only / KG) |
 |---|---|---|---|---|

@@ -6,4 +6,6 @@ Follow [LIVE_DEMO_AND_SCREENSHOTS.md](LIVE_DEMO_AND_SCREENSHOTS.md) for exact or
 
 The clean folder is DELIVERABLES/. Its editable Word report deliberately contains blank image spaces. Insert actual captures and export the completed PDF. Do not upload the blank-space preview.
 
-Personal actions remaining: Anthropic credentials and actual twenty-call experiment/review, owner instructor invitation, real team confirmation, laptop rehearsal and course upload. Shaheed username remains pending.
+Personal actions remaining: Gemini/Groq free-tier credentials and actual twenty-call experiment/review, owner instructor invitation, real team confirmation, laptop rehearsal and course upload. Shaheed username remains pending.
+
+Start with FREE_LLM_SETUP.md or double-click Start_Free_LLM.cmd for the free-tier model setup.

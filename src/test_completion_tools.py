@@ -62,7 +62,7 @@ class CompletionToolsTests(unittest.TestCase):
             result = check(root, write=False)
             by_name = {r["item"]: r for r in result["items"]}
             self.assertFalse(by_name["Team-confirmed contributions"]["passed"])
-            self.assertFalse(by_name["Real ten-CQ Anthropic experiment"]["passed"])
+            self.assertFalse(by_name["Real ten-CQ model experiment"]["passed"])
             self.assertFalse(result["ready"])
 
     def test_package_excludes_secrets_caches_and_verifies_embedded_manifest(self):

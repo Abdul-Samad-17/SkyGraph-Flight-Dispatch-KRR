@@ -74,7 +74,7 @@ class DashboardService:
         return dict(airports=airports, aircraft=aircraft, segments=segments, areas=areas,
                     explicit_triples=len(kg.reasoner.explicit), inferred_triples=len(kg.reasoner.inferred_triples()),
                     dataset_sha256=fingerprint(), server_started=self.started, csrf_token=self.token,
-                    llm_configured=llm.available(), model_available=self.model is not None, model_error=self.model_error,
+                    llm_configured=llm.available(), llm_configuration=llm.configuration(), model_available=self.model is not None, model_error=self.model_error,
                     cqs=[dict(id=cq, query=qid, question=QUESTIONS[cq]) for cq, qid in BENCHMARK],
                     queries=[dict(id=p.name[:3], name=p.stem[4:].replace("_", " ")) for p in sorted((ROOT / "SPARQL_Queries").glob("*.rq"))])
 
@@ -94,7 +94,7 @@ class DashboardService:
         if not isinstance(cq, str) or len(cq) > 2000:
             raise ValueError("Invalid question")
         if body.get("live") and not llm.available():
-            raise ValueError("Configure ANTHROPIC_API_KEY and LLM_MODEL in the server terminal first")
+            raise ValueError(llm.setup_hint())
         with self.lock:
             return self.qa.answer(cq, use_llm=bool(body.get("live", False)))
 
@@ -145,7 +145,7 @@ class DashboardService:
                 data = read_json(path)
                 comparisons.append(dict(run=path.parent.name, complete=data.get("experiment_complete", False),
                                         live=data.get("requested_live", False), summary=data.get("summary", {}),
-                                        pairs=len(data.get("rows", []))))
+                                        pairs=len(data.get("rows", [])), provider=data.get("provider", "anthropic"), model=data.get("model"), paused=data.get("paused", False)))
             except (OSError, ValueError):
                 continue
         return dict(embeddings=read_json(ROOT / "Results/phase2_embedding_results.json", {}),
@@ -153,11 +153,11 @@ class DashboardService:
                     sparql=read_json(ROOT / "Results/sparql/verification.json", {}),
                     dispatcher=read_json(ROOT / "Results/phase3_evaluation.json", {}),
                     source_audit=read_json(ROOT / "Results/source_audit.json", {}), comparisons=comparisons,
-                    llm_configured=llm.available(), job=self.job)
+                    llm_configured=llm.available(), llm_configuration=llm.configuration(), job=self.job)
 
     def start_comparison(self):
         if not llm.available():
-            raise ValueError("Set ANTHROPIC_API_KEY and LLM_MODEL in the server terminal, then restart it")
+            raise ValueError(llm.setup_hint())
         with self.lock:
             if self.job and self.job["status"] == "running":
                 raise ValueError("A comparison is already running")
