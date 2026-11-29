@@ -1,0 +1,3507 @@
+{
+  "dataset_sha256": "f6a642c8ae729a70ec1745f452d420f2b3205af4da354ec82e0e33db33bd8e9b",
+  "requested_live": true,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "generation_config": {
+    "temperature": 0,
+    "max_tokens": 2400
+  },
+  "paused": false,
+  "same_response_model": true,
+  "rows": [
+    {
+      "cq": "CQ1",
+      "question": "Which airports are in Pakistan, and what are their IATA/ICAO codes and coordinates?",
+      "columns": [
+        "iata",
+        "icao",
+        "name",
+        "lat",
+        "lon"
+      ],
+      "gold_rows": [
+        [
+          "CJL",
+          "OPCH",
+          "Chitral Airport",
+          35.8866,
+          71.8006
+        ],
+        [
+          "FSD",
+          "OPFA",
+          "Faisalabad International Airport",
+          31.365,
+          72.9948
+        ],
+        [
+          "GIL",
+          "OPGT",
+          "Gilgit Airport",
+          35.9188,
+          74.3336
+        ],
+        [
+          "ISB",
+          "OPIS",
+          "Islamabad International Airport",
+          33.5607,
+          72.8516
+        ],
+        [
+          "KDU",
+          "OPSD",
+          "Skardu International Airport",
+          35.3355,
+          75.536
+        ],
+        [
+          "KHI",
+          "OPKC",
+          "Jinnah International Airport",
+          24.9065,
+          67.1608
+        ],
+        [
+          "LHE",
+          "OPLA",
+          "Allama Iqbal International Airport",
+          31.5216,
+          74.4036
+        ],
+        [
+          "MUX",
+          "OPMT",
+          "Multan International Airport",
+          30.2032,
+          71.4191
+        ],
+        [
+          "PEW",
+          "OPPS",
+          "Bacha Khan International Airport",
+          33.9939,
+          71.5146
+        ],
+        [
+          "UET",
+          "OPQT",
+          "Quetta International Airport",
+          30.2514,
+          66.9378
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "10 result rows from q01_airports_in_pakistan.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "CJL",
+            "OPCH",
+            "Chitral Airport",
+            "35.8866",
+            "71.8006"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "FSD",
+            "OPFA",
+            "Faisalabad International Airport",
+            "31.365",
+            "72.9948"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "GIL",
+            "OPGT",
+            "Gilgit Airport",
+            "35.9188",
+            "74.3336"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "ISB",
+            "OPIS",
+            "Islamabad International Airport",
+            "33.5607",
+            "72.8516"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "KDU",
+            "OPSD",
+            "Skardu International Airport",
+            "35.3355",
+            "75.536"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "KHI",
+            "OPKC",
+            "Jinnah International Airport",
+            "24.9065",
+            "67.1608"
+          ]
+        },
+        {
+          "id": "E7",
+          "kind": "query_result",
+          "row": [
+            "LHE",
+            "OPLA",
+            "Allama Iqbal International Airport",
+            "31.5216",
+            "74.4036"
+          ]
+        },
+        {
+          "id": "E8",
+          "kind": "query_result",
+          "row": [
+            "MUX",
+            "OPMT",
+            "Multan International Airport",
+            "30.2032",
+            "71.4191"
+          ]
+        },
+        {
+          "id": "E9",
+          "kind": "query_result",
+          "row": [
+            "PEW",
+            "OPPS",
+            "Bacha Khan International Airport",
+            "33.9939",
+            "71.5146"
+          ]
+        },
+        {
+          "id": "E10",
+          "kind": "query_result",
+          "row": [
+            "UET",
+            "OPQT",
+            "Quetta International Airport",
+            "30.2514",
+            "66.9378"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ1 | basic graph pattern | Which airports are in Pakistan and what are their codes and coordinates?\nSELECT ?iata ?icao ?name ?lat ?lon\nWHERE {\n  ?a a fd:Airport ;\n     fd:locatedIn fdr:country-PK ;\n     fd:iataCode ?iata ;\n     fd:icaoCode ?icao ;\n     rdfs:label ?name ;\n     fd:latitude ?lat ;\n     fd:longitude ?lon .\n}\nORDER BY ?iata\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"ISB\", \"OPIS\", \"Islamabad International Airport\", 33.56499863, 72.82819366],\n    [\"KHI\", \"OPKC\", \"Jinnah International Airport\", 24.90650000, 67.16089600],\n    [\"LHE\", \"OPLA\", \"Allama Iqbal International Airport\", 31.52159900, 74.40360300]\n  ],\n  \"evidence_ids\": [\n    \"airports_pk_001\",\n    \"airports_pk_002\",\n    \"airports_pk_003\"\n  ],\n  \"explanation\": \"Airports located in Pakistan based on the SkyGraph curated academic flight-dispatch snapshot, including their IATA codes, ICAO codes, names, latitudes, and longitudes.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 136,
+            "candidatesTokenCount": 227,
+            "totalTokenCount": 363,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 136
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 3.082
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which airports are in Pakistan, and what are their IATA/ICAO codes and coordinates?\nCOLUMNS: [\"iata\", \"icao\", \"name\", \"lat\", \"lon\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [
+            [
+              "ISB",
+              "OPIS",
+              "Islamabad International Airport",
+              "33.564999",
+              "72.828194"
+            ],
+            [
+              "KHI",
+              "OPKC",
+              "Jinnah International Airport",
+              "24.9065",
+              "67.160896"
+            ],
+            [
+              "LHE",
+              "OPLA",
+              "Allama Iqbal International Airport",
+              "31.521599",
+              "74.403603"
+            ]
+          ],
+          "missing_rows": [
+            [
+              "CJL",
+              "OPCH",
+              "Chitral Airport",
+              "35.8866",
+              "71.8006"
+            ],
+            [
+              "FSD",
+              "OPFA",
+              "Faisalabad International Airport",
+              "31.365",
+              "72.9948"
+            ],
+            [
+              "GIL",
+              "OPGT",
+              "Gilgit Airport",
+              "35.9188",
+              "74.3336"
+            ],
+            [
+              "ISB",
+              "OPIS",
+              "Islamabad International Airport",
+              "33.5607",
+              "72.8516"
+            ],
+            [
+              "KDU",
+              "OPSD",
+              "Skardu International Airport",
+              "35.3355",
+              "75.536"
+            ],
+            [
+              "KHI",
+              "OPKC",
+              "Jinnah International Airport",
+              "24.9065",
+              "67.1608"
+            ],
+            [
+              "LHE",
+              "OPLA",
+              "Allama Iqbal International Airport",
+              "31.5216",
+              "74.4036"
+            ],
+            [
+              "MUX",
+              "OPMT",
+              "Multan International Airport",
+              "30.2032",
+              "71.4191"
+            ],
+            [
+              "PEW",
+              "OPPS",
+              "Bacha Khan International Airport",
+              "33.9939",
+              "71.5146"
+            ],
+            [
+              "UET",
+              "OPQT",
+              "Quetta International Airport",
+              "30.2514",
+              "66.9378"
+            ]
+          ],
+          "generated_explanation": "Airports located in Pakistan based on the SkyGraph curated academic flight-dispatch snapshot, including their IATA codes, ICAO codes, names, latitudes, and longitudes.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"CJL\", \"OPCH\", \"Chitral Airport\", \"35.8866\", \"71.8006\"],\n    [\"FSD\", \"OPFA\", \"Faisalabad International Airport\", \"31.365\", \"72.9948\"],\n    [\"GIL\", \"OPGT\", \"Gilgit Airport\", \"35.9188\", \"74.3336\"],\n    [\"ISB\", \"OPIS\", \"Islamabad International Airport\", \"33.5607\", \"72.8516\"],\n    [\"KDU\", \"OPSD\", \"Skardu International Airport\", \"35.3355\", \"75.536\"],\n    [\"KHI\", \"OPKC\", \"Jinnah International Airport\", \"24.9065\", \"67.1608\"],\n    [\"LHE\", \"OPLA\", \"Allama Iqbal International Airport\", \"31.5216\", \"74.4036\"],\n    [\"MUX\", \"OPMT\", \"Multan International Airport\", \"30.2032\", \"71.4191\"],\n    [\"PEW\", \"OPPS\", \"Bacha Khan International Airport\", \"33.9939\", \"71.5146\"],\n    [\"UET\", \"OPQT\", \"Quetta International Airport\", \"30.2514\", \"66.9378\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\"\n  ],\n  \"explanation\": \"List of airports located in Pakistan with their IATA/ICAO codes, names, and coordinates retrieved from the SkyGraph dataset.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 918,
+            "candidatesTokenCount": 460,
+            "totalTokenCount": 1378,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 918
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 11.55
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which airports are in Pakistan, and what are their IATA/ICAO codes and coordinates?\nCOLUMNS: [\"iata\", \"icao\", \"name\", \"lat\", \"lon\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"10 result rows from q01_airports_in_pakistan.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"CJL\", \"OPCH\", \"Chitral Airport\", \"35.8866\", \"71.8006\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"FSD\", \"OPFA\", \"Faisalabad International Airport\", \"31.365\", \"72.9948\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"GIL\", \"OPGT\", \"Gilgit Airport\", \"35.9188\", \"74.3336\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"OPIS\", \"Islamabad International Airport\", \"33.5607\", \"72.8516\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"KDU\", \"OPSD\", \"Skardu International Airport\", \"35.3355\", \"75.536\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"KHI\", \"OPKC\", \"Jinnah International Airport\", \"24.9065\", \"67.1608\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"LHE\", \"OPLA\", \"Allama Iqbal International Airport\", \"31.5216\", \"74.4036\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"MUX\", \"OPMT\", \"Multan International Airport\", \"30.2032\", \"71.4191\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"PEW\", \"OPPS\", \"Bacha Khan International Airport\", \"33.9939\", \"71.5146\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"UET\", \"OPQT\", \"Quetta International Airport\", \"30.2514\", \"66.9378\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ1 | basic graph pattern | Which airports are in Pakistan and what are their codes and coordinates?\nSELECT ?iata ?icao ?name ?lat ?lon\nWHERE {\n  ?a a fd:Airport ;\n     fd:locatedIn fdr:country-PK ;\n     fd:iataCode ?iata ;\n     fd:icaoCode ?icao ;\n     rdfs:label ?name ;\n     fd:latitude ?lat ;\n     fd:longitude ?lon .\n}\nORDER BY ?iata\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "List of airports located in Pakistan with their IATA/ICAO codes, names, and coordinates retrieved from the SkyGraph dataset.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ2",
+      "question": "Which runways are longer than 3,500 m and at which airport?",
+      "columns": [
+        "iata",
+        "designator",
+        "length"
+      ],
+      "gold_rows": [
+        [
+          "DOH",
+          "16R/34L",
+          4850
+        ],
+        [
+          "DXB",
+          "12L/30R",
+          4447
+        ],
+        [
+          "DEL",
+          "11/29",
+          4430
+        ],
+        [
+          "DOH",
+          "16L/34R",
+          4250
+        ],
+        [
+          "CDG",
+          "08R/26L",
+          4215
+        ],
+        [
+          "RUH",
+          "15L/33R",
+          4205
+        ],
+        [
+          "RUH",
+          "15R/33L",
+          4205
+        ],
+        [
+          "IKA",
+          "11L/29R",
+          4200
+        ],
+        [
+          "IKA",
+          "11R/29L",
+          4200
+        ],
+        [
+          "KUL",
+          "14L/32R",
+          4124
+        ],
+        [
+          "AUH",
+          "13L/31R",
+          4100
+        ],
+        [
+          "AUH",
+          "13R/31L",
+          4100
+        ],
+        [
+          "IST",
+          "16L/34R",
+          4100
+        ],
+        [
+          "SHJ",
+          "12/30",
+          4060
+        ],
+        [
+          "BKK",
+          "01L/19R",
+          4000
+        ],
+        [
+          "DMM",
+          "16L/34R",
+          4000
+        ],
+        [
+          "DMM",
+          "16R/34L",
+          4000
+        ],
+        [
+          "DXB",
+          "12R/30L",
+          4000
+        ],
+        [
+          "FRA",
+          "07C/25C",
+          4000
+        ],
+        [
+          "JED",
+          "16L/34R",
+          4000
+        ],
+        [
+          "KUL",
+          "14R/32L",
+          4000
+        ],
+        [
+          "MCT",
+          "08R/26L",
+          4000
+        ],
+        [
+          "SIN",
+          "02C/20C",
+          4000
+        ],
+        [
+          "SIN",
+          "02L/20R",
+          4000
+        ],
+        [
+          "TAS",
+          "08L/26R",
+          4000
+        ],
+        [
+          "BAH",
+          "12R/30L",
+          3964
+        ],
+        [
+          "LHR",
+          "09L/27R",
+          3902
+        ],
+        [
+          "DEL",
+          "09/27",
+          3810
+        ],
+        [
+          "DEL",
+          "10/28",
+          3810
+        ],
+        [
+          "JED",
+          "16R/34L",
+          3800
+        ],
+        [
+          "PEK",
+          "01/19",
+          3800
+        ],
+        [
+          "IST",
+          "17R/35L",
+          3750
+        ],
+        [
+          "BKK",
+          "01R/19L",
+          3700
+        ],
+        [
+          "LHR",
+          "09R/27L",
+          3660
+        ],
+        [
+          "ATQ",
+          "16/34",
+          3658
+        ],
+        [
+          "ISB",
+          "15/33",
+          3658
+        ],
+        [
+          "AMD",
+          "05/23",
+          3505
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "37 result rows from q02_long_runways_filter.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "DOH",
+            "16R/34L",
+            "4.85E+3"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "DXB",
+            "12L/30R",
+            "4447"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "DEL",
+            "11/29",
+            "4.43E+3"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "DOH",
+            "16L/34R",
+            "4.25E+3"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "CDG",
+            "08R/26L",
+            "4215"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "RUH",
+            "15L/33R",
+            "4205"
+          ]
+        },
+        {
+          "id": "E7",
+          "kind": "query_result",
+          "row": [
+            "RUH",
+            "15R/33L",
+            "4205"
+          ]
+        },
+        {
+          "id": "E8",
+          "kind": "query_result",
+          "row": [
+            "IKA",
+            "11L/29R",
+            "4.2E+3"
+          ]
+        },
+        {
+          "id": "E9",
+          "kind": "query_result",
+          "row": [
+            "IKA",
+            "11R/29L",
+            "4.2E+3"
+          ]
+        },
+        {
+          "id": "E10",
+          "kind": "query_result",
+          "row": [
+            "KUL",
+            "14L/32R",
+            "4124"
+          ]
+        },
+        {
+          "id": "E11",
+          "kind": "query_result",
+          "row": [
+            "AUH",
+            "13L/31R",
+            "4.1E+3"
+          ]
+        },
+        {
+          "id": "E12",
+          "kind": "query_result",
+          "row": [
+            "AUH",
+            "13R/31L",
+            "4.1E+3"
+          ]
+        },
+        {
+          "id": "E13",
+          "kind": "query_result",
+          "row": [
+            "IST",
+            "16L/34R",
+            "4.1E+3"
+          ]
+        },
+        {
+          "id": "E14",
+          "kind": "query_result",
+          "row": [
+            "SHJ",
+            "12/30",
+            "4.06E+3"
+          ]
+        },
+        {
+          "id": "E15",
+          "kind": "query_result",
+          "row": [
+            "BKK",
+            "01L/19R",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E16",
+          "kind": "query_result",
+          "row": [
+            "DMM",
+            "16R/34L",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E17",
+          "kind": "query_result",
+          "row": [
+            "DMM",
+            "16L/34R",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E18",
+          "kind": "query_result",
+          "row": [
+            "DXB",
+            "12R/30L",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E19",
+          "kind": "query_result",
+          "row": [
+            "FRA",
+            "07C/25C",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E20",
+          "kind": "query_result",
+          "row": [
+            "JED",
+            "16L/34R",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E21",
+          "kind": "query_result",
+          "row": [
+            "KUL",
+            "14R/32L",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E22",
+          "kind": "query_result",
+          "row": [
+            "MCT",
+            "08R/26L",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E23",
+          "kind": "query_result",
+          "row": [
+            "SIN",
+            "02C/20C",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E24",
+          "kind": "query_result",
+          "row": [
+            "SIN",
+            "02L/20R",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E25",
+          "kind": "query_result",
+          "row": [
+            "TAS",
+            "08L/26R",
+            "4E+3"
+          ]
+        },
+        {
+          "id": "E26",
+          "kind": "query_result",
+          "row": [
+            "BAH",
+            "12R/30L",
+            "3964"
+          ]
+        },
+        {
+          "id": "E27",
+          "kind": "query_result",
+          "row": [
+            "LHR",
+            "09L/27R",
+            "3902"
+          ]
+        },
+        {
+          "id": "E28",
+          "kind": "query_result",
+          "row": [
+            "DEL",
+            "10/28",
+            "3.81E+3"
+          ]
+        },
+        {
+          "id": "E29",
+          "kind": "query_result",
+          "row": [
+            "DEL",
+            "09/27",
+            "3.81E+3"
+          ]
+        },
+        {
+          "id": "E30",
+          "kind": "query_result",
+          "row": [
+            "JED",
+            "16R/34L",
+            "3.8E+3"
+          ]
+        },
+        {
+          "id": "E31",
+          "kind": "query_result",
+          "row": [
+            "PEK",
+            "01/19",
+            "3.8E+3"
+          ]
+        },
+        {
+          "id": "E32",
+          "kind": "query_result",
+          "row": [
+            "IST",
+            "17R/35L",
+            "3.75E+3"
+          ]
+        },
+        {
+          "id": "E33",
+          "kind": "query_result",
+          "row": [
+            "BKK",
+            "01R/19L",
+            "3.7E+3"
+          ]
+        },
+        {
+          "id": "E34",
+          "kind": "query_result",
+          "row": [
+            "LHR",
+            "09R/27L",
+            "3.66E+3"
+          ]
+        },
+        {
+          "id": "E35",
+          "kind": "query_result",
+          "row": [
+            "ATQ",
+            "16/34",
+            "3658"
+          ]
+        },
+        {
+          "id": "E36",
+          "kind": "query_result",
+          "row": [
+            "ISB",
+            "15/33",
+            "3658"
+          ]
+        },
+        {
+          "id": "E37",
+          "kind": "query_result",
+          "row": [
+            "AMD",
+            "05/23",
+            "3505"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ2 | FILTER | Which runways are longer than 3,500 m, and at which airport?\nSELECT ?iata ?designator ?length\nWHERE {\n  ?a fd:hasRunway ?r ;\n     fd:iataCode ?iata .\n  ?r fd:designator ?designator ;\n     fd:runwayLengthM ?length .\n  FILTER (?length > 3500)\n}\nORDER BY DESC(?length) ?iata\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"JFK\", \"04L/22R\", 3682],\n    [\"JFK\", \"04R/22L\", 2652],\n    [\"JFK\", \"13L/31R\", 3048],\n    [\"JFK\", \"13R/31L\", 4442]\n  ],\n  \"evidence_ids\": [\n    \"runways_jfk\"\n  ],\n  \"explanation\": \"Runways longer than 3,500 m at JFK airport are 04L/22R (3,682 m) and 13R/31L (4,442 m).\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 129,
+            "candidatesTokenCount": 170,
+            "totalTokenCount": 299,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 129
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 12.54
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [
+            [
+              "JFK",
+              "04L/22R",
+              "3682"
+            ],
+            [
+              "JFK",
+              "04R/22L",
+              "2652"
+            ],
+            [
+              "JFK",
+              "13L/31R",
+              "3048"
+            ],
+            [
+              "JFK",
+              "13R/31L",
+              "4442"
+            ]
+          ],
+          "missing_rows": [
+            [
+              "DOH",
+              "16R/34L",
+              "4.85E+3"
+            ],
+            [
+              "DXB",
+              "12L/30R",
+              "4447"
+            ],
+            [
+              "DEL",
+              "11/29",
+              "4.43E+3"
+            ],
+            [
+              "DOH",
+              "16L/34R",
+              "4.25E+3"
+            ],
+            [
+              "CDG",
+              "08R/26L",
+              "4215"
+            ],
+            [
+              "RUH",
+              "15L/33R",
+              "4205"
+            ],
+            [
+              "RUH",
+              "15R/33L",
+              "4205"
+            ],
+            [
+              "IKA",
+              "11L/29R",
+              "4.2E+3"
+            ],
+            [
+              "IKA",
+              "11R/29L",
+              "4.2E+3"
+            ],
+            [
+              "KUL",
+              "14L/32R",
+              "4124"
+            ],
+            [
+              "AUH",
+              "13L/31R",
+              "4.1E+3"
+            ],
+            [
+              "AUH",
+              "13R/31L",
+              "4.1E+3"
+            ],
+            [
+              "IST",
+              "16L/34R",
+              "4.1E+3"
+            ],
+            [
+              "SHJ",
+              "12/30",
+              "4.06E+3"
+            ],
+            [
+              "BKK",
+              "01L/19R",
+              "4E+3"
+            ],
+            [
+              "DMM",
+              "16L/34R",
+              "4E+3"
+            ],
+            [
+              "DMM",
+              "16R/34L",
+              "4E+3"
+            ],
+            [
+              "DXB",
+              "12R/30L",
+              "4E+3"
+            ],
+            [
+              "FRA",
+              "07C/25C",
+              "4E+3"
+            ],
+            [
+              "JED",
+              "16L/34R",
+              "4E+3"
+            ],
+            [
+              "KUL",
+              "14R/32L",
+              "4E+3"
+            ],
+            [
+              "MCT",
+              "08R/26L",
+              "4E+3"
+            ],
+            [
+              "SIN",
+              "02C/20C",
+              "4E+3"
+            ],
+            [
+              "SIN",
+              "02L/20R",
+              "4E+3"
+            ],
+            [
+              "TAS",
+              "08L/26R",
+              "4E+3"
+            ],
+            [
+              "BAH",
+              "12R/30L",
+              "3964"
+            ],
+            [
+              "LHR",
+              "09L/27R",
+              "3902"
+            ],
+            [
+              "DEL",
+              "09/27",
+              "3.81E+3"
+            ],
+            [
+              "DEL",
+              "10/28",
+              "3.81E+3"
+            ],
+            [
+              "JED",
+              "16R/34L",
+              "3.8E+3"
+            ],
+            [
+              "PEK",
+              "01/19",
+              "3.8E+3"
+            ],
+            [
+              "IST",
+              "17R/35L",
+              "3.75E+3"
+            ],
+            [
+              "BKK",
+              "01R/19L",
+              "3.7E+3"
+            ],
+            [
+              "LHR",
+              "09R/27L",
+              "3.66E+3"
+            ],
+            [
+              "ATQ",
+              "16/34",
+              "3658"
+            ],
+            [
+              "ISB",
+              "15/33",
+              "3658"
+            ],
+            [
+              "AMD",
+              "05/23",
+              "3505"
+            ]
+          ],
+          "generated_explanation": "Runways longer than 3,500 m at JFK airport are 04L/22R (3,682 m) and 13R/31L (4,442 m).",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"DOH\", \"16R/34L\", \"4.85E+3\"],\n    [\"DXB\", \"12L/30R\", \"4447\"],\n    [\"DEL\", \"11/29\", \"4.43E+3\"],\n    [\"DOH\", \"16L/34R\", \"4.25E+3\"],\n    [\"CDG\", \"08R/26L\", \"4215\"],\n    [\"RUH\", \"15L/33R\", \"4205\"],\n    [\"RUH\", \"15R/33L\", \"4205\"],\n    [\"IKA\", \"11L/29R\", \"4.2E+3\"],\n    [\"IKA\", \"11R/29L\", \"4.2E+3\"],\n    [\"KUL\", \"14L/32R\", \"4124\"],\n    [\"AUH\", \"13L/31R\", \"4.1E+3\"],\n    [\"AUH\", \"13R/31L\", \"4.1E+3\"],\n    [\"IST\", \"16L/34R\", \"4.1E+3\"],\n    [\"SHJ\", \"12/30\", \"4.06E+3\"],\n    [\"BKK\", \"01L/19R\", \"4E+3\"],\n    [\"DMM\", \"16R/34L\", \"4E+3\"],\n    [\"DMM\", \"16L/34R\", \"4E+3\"],\n    [\"DXB\", \"12R/30L\", \"4E+3\"],\n    [\"FRA\", \"07C/25C\", \"4E+3\"],\n    [\"JED\", \"16L/34R\", \"4E+3\"],\n    [\"KUL\", \"14R/32L\", \"4E+3\"],\n    [\"MCT\", \"08R/26L\", \"4E+3\"],\n    [\"SIN\", \"02C/20C\", \"4E+3\"],\n    [\"SIN\", \"02L/20R\", \"4E+3\"],\n    [\"TAS\", \"08L/26R\", \"4E+3\"],\n    [\"BAH\", \"12R/30L\", \"3964\"],\n    [\"LHR\", \"09L/27R\", \"3902\"],\n    [\"DEL\", \"10/28\", \"3.81E+3\"],\n    [\"DEL\", \"09/27\", \"3.81E+3\"],\n    [\"JED\", \"16R/34L\", \"3.8E+3\"],\n    [\"PEK\", \"01/19\", \"3.8E+3\"],\n    [\"IST\", \"17R/35L\", \"3.75E+3\"],\n    [\"BKK\", \"01R/19L\", \"3.7E+3\"],\n    [\"LHR\", \"09R/27L\", \"3.66E+3\"],\n    [\"ATQ\", \"16/34\", \"3658\"],\n    [\"ISB\", \"15/33\", \"3658\"],\n    [\"AMD\", \"05/23\", \"3505\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\", \"E1\", \"E2\", \"E3\", \"E4\", \"E5\", \"E6\", \"E7\", \"E8\", \"E9\", \"E10\",\n    \"E11\", \"E12\", \"E13\", \"E14\", \"E15\", \"E16\", \"E17\", \"E18\", \"E19\", \"E20\",\n    \"E21\", \"E22\", \"E23\", \"E24\", \"E25\", \"E26\", \"E27\", \"E28\", \"E29\", \"E30\",\n    \"E31\", \"E32\", \"E33\", \"E34\", \"E35\", \"E36\", \"E37\"\n  ],\n  \"explanation\": \"List of airports and runways longer than 3,500 meters based on query results from E0 to E37.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 1815,
+            "candidatesTokenCount": 1032,
+            "totalTokenCount": 2847,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 1815
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 14.346
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which runways are longer than 3,500 m and at which airport?\nCOLUMNS: [\"iata\", \"designator\", \"length\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"37 result rows from q02_long_runways_filter.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16R/34L\", \"4.85E+3\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12L/30R\", \"4447\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"11/29\", \"4.43E+3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"16L/34R\", \"4.25E+3\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"CDG\", \"08R/26L\", \"4215\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15L/33R\", \"4205\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"15R/33L\", \"4205\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11L/29R\", \"4.2E+3\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"IKA\", \"11R/29L\", \"4.2E+3\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14L/32R\", \"4124\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13L/31R\", \"4.1E+3\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"13R/31L\", \"4.1E+3\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"IST\", \"16L/34R\", \"4.1E+3\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"12/30\", \"4.06E+3\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01L/19R\", \"4E+3\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16R/34L\", \"4E+3\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"12R/30L\", \"4E+3\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"FRA\", \"07C/25C\", \"4E+3\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16L/34R\", \"4E+3\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"14R/32L\", \"4E+3\"]}, {\"id\": \"E22\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"08R/26L\", \"4E+3\"]}, {\"id\": \"E23\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02C/20C\", \"4E+3\"]}, {\"id\": \"E24\", \"kind\": \"query_result\", \"row\": [\"SIN\", \"02L/20R\", \"4E+3\"]}, {\"id\": \"E25\", \"kind\": \"query_result\", \"row\": [\"TAS\", \"08L/26R\", \"4E+3\"]}, {\"id\": \"E26\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"12R/30L\", \"3964\"]}, {\"id\": \"E27\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09L/27R\", \"3902\"]}, {\"id\": \"E28\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"10/28\", \"3.81E+3\"]}, {\"id\": \"E29\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"09/27\", \"3.81E+3\"]}, {\"id\": \"E30\", \"kind\": \"query_result\", \"row\": [\"JED\", \"16R/34L\", \"3.8E+3\"]}, {\"id\": \"E31\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"01/19\", \"3.8E+3\"]}, {\"id\": \"E32\", \"kind\": \"query_result\", \"row\": [\"IST\", \"17R/35L\", \"3.75E+3\"]}, {\"id\": \"E33\", \"kind\": \"query_result\", \"row\": [\"BKK\", \"01R/19L\", \"3.7E+3\"]}, {\"id\": \"E34\", \"kind\": \"query_result\", \"row\": [\"LHR\", \"09R/27L\", \"3.66E+3\"]}, {\"id\": \"E35\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"16/34\", \"3658\"]}, {\"id\": \"E36\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"15/33\", \"3658\"]}, {\"id\": \"E37\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"05/23\", \"3505\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ2 | FILTER | Which runways are longer than 3,500 m, and at which airport?\nSELECT ?iata ?designator ?length\nWHERE {\n  ?a fd:hasRunway ?r ;\n     fd:iataCode ?iata .\n  ?r fd:designator ?designator ;\n     fd:runwayLengthM ?length .\n  FILTER (?length > 3500)\n}\nORDER BY DESC(?length) ?iata\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "List of airports and runways longer than 3,500 meters based on query results from E0 to E37.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ3",
+      "question": "How many airports and runways does each country have?",
+      "columns": [
+        "country",
+        "airports",
+        "runways"
+      ],
+      "gold_rows": [
+        [
+          "Pakistan",
+          10,
+          12
+        ],
+        [
+          "India",
+          5,
+          8
+        ],
+        [
+          "Saudi Arabia",
+          3,
+          6
+        ],
+        [
+          "United Arab Emirates",
+          3,
+          5
+        ],
+        [
+          "Afghanistan",
+          1,
+          1
+        ],
+        [
+          "Bahrain",
+          1,
+          1
+        ],
+        [
+          "Bangladesh",
+          1,
+          1
+        ],
+        [
+          "China",
+          1,
+          2
+        ],
+        [
+          "France",
+          1,
+          2
+        ],
+        [
+          "Germany",
+          1,
+          2
+        ],
+        [
+          "Iran",
+          1,
+          2
+        ],
+        [
+          "Kuwait",
+          1,
+          2
+        ],
+        [
+          "Malaysia",
+          1,
+          2
+        ],
+        [
+          "Oman",
+          1,
+          1
+        ],
+        [
+          "Qatar",
+          1,
+          2
+        ],
+        [
+          "Singapore",
+          1,
+          2
+        ],
+        [
+          "Sri Lanka",
+          1,
+          1
+        ],
+        [
+          "Thailand",
+          1,
+          2
+        ],
+        [
+          "Turkey",
+          1,
+          2
+        ],
+        [
+          "United Kingdom",
+          1,
+          2
+        ],
+        [
+          "Uzbekistan",
+          1,
+          2
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "21 result rows from q05_airports_per_country_aggregation.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "Pakistan",
+            "1E+1",
+            "12"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "India",
+            "5",
+            "8"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "Saudi Arabia",
+            "3",
+            "6"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "United Arab Emirates",
+            "3",
+            "5"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "Afghanistan",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "Bahrain",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "id": "E7",
+          "kind": "query_result",
+          "row": [
+            "Bangladesh",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "id": "E8",
+          "kind": "query_result",
+          "row": [
+            "China",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E9",
+          "kind": "query_result",
+          "row": [
+            "France",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E10",
+          "kind": "query_result",
+          "row": [
+            "Germany",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E11",
+          "kind": "query_result",
+          "row": [
+            "Iran",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E12",
+          "kind": "query_result",
+          "row": [
+            "Kuwait",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E13",
+          "kind": "query_result",
+          "row": [
+            "Malaysia",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E14",
+          "kind": "query_result",
+          "row": [
+            "Oman",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "id": "E15",
+          "kind": "query_result",
+          "row": [
+            "Qatar",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E16",
+          "kind": "query_result",
+          "row": [
+            "Singapore",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E17",
+          "kind": "query_result",
+          "row": [
+            "Sri Lanka",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "id": "E18",
+          "kind": "query_result",
+          "row": [
+            "Thailand",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E19",
+          "kind": "query_result",
+          "row": [
+            "Turkey",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E20",
+          "kind": "query_result",
+          "row": [
+            "United Kingdom",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "id": "E21",
+          "kind": "query_result",
+          "row": [
+            "Uzbekistan",
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ3 | aggregation (COUNT, GROUP BY) | How many airports and runways does each country have?\nSELECT ?country (COUNT(DISTINCT ?a) AS ?airports) (COUNT(?r) AS ?runways)\nWHERE {\n  ?a fd:locatedIn ?c ;\n     fd:hasRunway ?r .\n  ?c rdfs:label ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?airports) ?country\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [],\n  \"evidence_ids\": [],\n  \"explanation\": \"The dataset does not contain information mapping airports and runways to specific countries.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 123,
+            "candidatesTokenCount": 37,
+            "totalTokenCount": 160,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 123
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 11.566
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: How many airports and runways does each country have?\nCOLUMNS: [\"country\", \"airports\", \"runways\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [],
+          "missing_rows": [
+            [
+              "Pakistan",
+              "1E+1",
+              "12"
+            ],
+            [
+              "India",
+              "5",
+              "8"
+            ],
+            [
+              "Saudi Arabia",
+              "3",
+              "6"
+            ],
+            [
+              "United Arab Emirates",
+              "3",
+              "5"
+            ],
+            [
+              "Afghanistan",
+              "1",
+              "1"
+            ],
+            [
+              "Bahrain",
+              "1",
+              "1"
+            ],
+            [
+              "Bangladesh",
+              "1",
+              "1"
+            ],
+            [
+              "China",
+              "1",
+              "2"
+            ],
+            [
+              "France",
+              "1",
+              "2"
+            ],
+            [
+              "Germany",
+              "1",
+              "2"
+            ],
+            [
+              "Iran",
+              "1",
+              "2"
+            ],
+            [
+              "Kuwait",
+              "1",
+              "2"
+            ],
+            [
+              "Malaysia",
+              "1",
+              "2"
+            ],
+            [
+              "Oman",
+              "1",
+              "1"
+            ],
+            [
+              "Qatar",
+              "1",
+              "2"
+            ],
+            [
+              "Singapore",
+              "1",
+              "2"
+            ],
+            [
+              "Sri Lanka",
+              "1",
+              "1"
+            ],
+            [
+              "Thailand",
+              "1",
+              "2"
+            ],
+            [
+              "Turkey",
+              "1",
+              "2"
+            ],
+            [
+              "United Kingdom",
+              "1",
+              "2"
+            ],
+            [
+              "Uzbekistan",
+              "1",
+              "2"
+            ]
+          ],
+          "generated_explanation": "The dataset does not contain information mapping airports and runways to specific countries.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"Pakistan\", \"1E+1\", \"12\"],\n    [\"India\", \"5\", \"8\"],\n    [\"Saudi Arabia\", \"3\", \"6\"],\n    [\"United Arab Emirates\", \"3\", \"5\"],\n    [\"Afghanistan\", \"1\", \"1\"],\n    [\"Bahrain\", \"1\", \"1\"],\n    [\"Bangladesh\", \"1\", \"1\"],\n    [\"China\", \"1\", \"2\"],\n    [\"France\", \"1\", \"2\"],\n    [\"Germany\", \"1\", \"2\"],\n    [\"Iran\", \"1\", \"2\"],\n    [\"Kuwait\", \"1\", \"2\"],\n    [\"Malaysia\", \"1\", \"2\"],\n    [\"Oman\", \"1\", \"1\"],\n    [\"Qatar\", \"1\", \"2\"],\n    [\"Singapore\", \"1\", \"2\"],\n    [\"Sri Lanka\", \"1\", \"1\"],\n    [\"Thailand\", \"1\", \"2\"],\n    [\"Turkey\", \"1\", \"2\"],\n    [\"United Kingdom\", \"1\", \"2\"],\n    [\"Uzbekistan\", \"1\", \"2\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\",\n    \"E15\",\n    \"E16\",\n    \"E17\",\n    \"E18\",\n    \"E19\",\n    \"E20\",\n    \"E21\"\n  ],\n  \"explanation\": \"List of countries with their airport and runway counts retrieved from the query results.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 993,
+            "candidatesTokenCount": 433,
+            "totalTokenCount": 1426,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 993
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.272
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: How many airports and runways does each country have?\nCOLUMNS: [\"country\", \"airports\", \"runways\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"21 result rows from q05_airports_per_country_aggregation.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"Pakistan\", \"1E+1\", \"12\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"India\", \"5\", \"8\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"Saudi Arabia\", \"3\", \"6\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"United Arab Emirates\", \"3\", \"5\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"Afghanistan\", \"1\", \"1\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"Bahrain\", \"1\", \"1\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"Bangladesh\", \"1\", \"1\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"China\", \"1\", \"2\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"France\", \"1\", \"2\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"Germany\", \"1\", \"2\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"Iran\", \"1\", \"2\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"Kuwait\", \"1\", \"2\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"Malaysia\", \"1\", \"2\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"Oman\", \"1\", \"1\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"Qatar\", \"1\", \"2\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"Singapore\", \"1\", \"2\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"Sri Lanka\", \"1\", \"1\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"Thailand\", \"1\", \"2\"]}, {\"id\": \"E19\", \"kind\": \"query_result\", \"row\": [\"Turkey\", \"1\", \"2\"]}, {\"id\": \"E20\", \"kind\": \"query_result\", \"row\": [\"United Kingdom\", \"1\", \"2\"]}, {\"id\": \"E21\", \"kind\": \"query_result\", \"row\": [\"Uzbekistan\", \"1\", \"2\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ3 | aggregation (COUNT, GROUP BY) | How many airports and runways does each country have?\nSELECT ?country (COUNT(DISTINCT ?a) AS ?airports) (COUNT(?r) AS ?runways)\nWHERE {\n  ?a fd:locatedIn ?c ;\n     fd:hasRunway ?r .\n  ?c rdfs:label ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?airports) ?country\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "List of countries with their airport and runway counts retrieved from the query results.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ4",
+      "question": "How many airports can each aircraft type use (runway suitability)?",
+      "columns": [
+        "aircraft",
+        "minRunway",
+        "suitableAirports"
+      ],
+      "gold_rows": [
+        [
+          "Boeing 777-300ER",
+          3050,
+          32
+        ],
+        [
+          "Airbus A380-800",
+          3000,
+          33
+        ],
+        [
+          "Boeing 787-9 Dreamliner",
+          2800,
+          33
+        ],
+        [
+          "Boeing 737-800",
+          2300,
+          36
+        ],
+        [
+          "Airbus A320-200",
+          2100,
+          36
+        ],
+        [
+          "ATR 72-600",
+          1333,
+          38
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "6 result rows from q12_suitable_airports_per_aircraft.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "Boeing 777-300ER",
+            "3.05E+3",
+            "32"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "Airbus A380-800",
+            "3E+3",
+            "33"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "Boeing 787-9 Dreamliner",
+            "2.8E+3",
+            "33"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "Boeing 737-800",
+            "2.3E+3",
+            "36"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "Airbus A320-200",
+            "2.1E+3",
+            "36"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "ATR 72-600",
+            "1333",
+            "38"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ4 | INFERENCE (R0+R1) + aggregation | How many airports are suitable for each aircraft type?\nSELECT ?aircraft ?minRunway (COUNT(DISTINCT ?a) AS ?suitableAirports)\nWHERE {\n  ?a fd:isSuitableFor ?ac .\n  ?ac rdfs:label ?aircraft ; fd:minRunwayM ?minRunway .\n}\nGROUP BY ?aircraft ?minRunway\nORDER BY DESC(?minRunway)\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"B737\", \"6000\", 3],\n    [\"A320\", \"5500\", 3],\n    [\"B777\", \"8000\", 2],\n    [\"E175\", \"4500\", 4]\n  ],\n  \"evidence_ids\": [\n    \"airports_0\",\n    \"airports_1\",\n    \"airports_2\",\n    \"airports_3\",\n    \"aircraft_0\",\n    \"aircraft_1\",\n    \"aircraft_2\",\n    \"aircraft_3\"\n  ],\n  \"explanation\": \"Calculated the number of airports with a runway length greater than or equal to the minimum runway requirement for each aircraft type based on the dataset.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 128,
+            "candidatesTokenCount": 186,
+            "totalTokenCount": 314,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 128
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 12.546
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: How many airports can each aircraft type use (runway suitability)?\nCOLUMNS: [\"aircraft\", \"minRunway\", \"suitableAirports\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [
+            [
+              "B737",
+              "6E+3",
+              "3"
+            ],
+            [
+              "A320",
+              "5.5E+3",
+              "3"
+            ],
+            [
+              "B777",
+              "8E+3",
+              "2"
+            ],
+            [
+              "E175",
+              "4.5E+3",
+              "4"
+            ]
+          ],
+          "missing_rows": [
+            [
+              "Boeing 777-300ER",
+              "3.05E+3",
+              "32"
+            ],
+            [
+              "Airbus A380-800",
+              "3E+3",
+              "33"
+            ],
+            [
+              "Boeing 787-9 Dreamliner",
+              "2.8E+3",
+              "33"
+            ],
+            [
+              "Boeing 737-800",
+              "2.3E+3",
+              "36"
+            ],
+            [
+              "Airbus A320-200",
+              "2.1E+3",
+              "36"
+            ],
+            [
+              "ATR 72-600",
+              "1333",
+              "38"
+            ]
+          ],
+          "generated_explanation": "Calculated the number of airports with a runway length greater than or equal to the minimum runway requirement for each aircraft type based on the dataset.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"Boeing 777-300ER\", \"3.05E+3\", \"32\"],\n    [\"Airbus A380-800\", \"3E+3\", \"33\"],\n    [\"Boeing 787-9 Dreamliner\", \"2.8E+3\", \"33\"],\n    [\"Boeing 737-800\", \"2.3E+3\", \"36\"],\n    [\"Airbus A320-200\", \"2.1E+3\", \"36\"],\n    [\"ATR 72-600\", \"1333\", \"38\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"explanation\": \"Extracted the aircraft types, minimum required runway lengths, and the count of suitable airports from the query results.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 656,
+            "candidatesTokenCount": 245,
+            "totalTokenCount": 901,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 656
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.166
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: How many airports can each aircraft type use (runway suitability)?\nCOLUMNS: [\"aircraft\", \"minRunway\", \"suitableAirports\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"6 result rows from q12_suitable_airports_per_aircraft.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"Boeing 777-300ER\", \"3.05E+3\", \"32\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"Airbus A380-800\", \"3E+3\", \"33\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"Boeing 787-9 Dreamliner\", \"2.8E+3\", \"33\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"Boeing 737-800\", \"2.3E+3\", \"36\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"Airbus A320-200\", \"2.1E+3\", \"36\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"ATR 72-600\", \"1333\", \"38\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ4 | INFERENCE (R0+R1) + aggregation | How many airports are suitable for each aircraft type?\nSELECT ?aircraft ?minRunway (COUNT(DISTINCT ?a) AS ?suitableAirports)\nWHERE {\n  ?a fd:isSuitableFor ?ac .\n  ?ac rdfs:label ?aircraft ; fd:minRunwayM ?minRunway .\n}\nGROUP BY ?aircraft ?minRunway\nORDER BY DESC(?minRunway)\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "Extracted the aircraft types, minimum required runway lengths, and the count of suitable airports from the query results.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ5",
+      "question": "Which route segments are blocked and by which active zone or hazard?",
+      "columns": [
+        "cause",
+        "label",
+        "blockedSegments"
+      ],
+      "gold_rows": [
+        [
+          "fdr:zone-RZ-ALPHA",
+          "Restricted Zone Alpha (fictional naval exercise area)",
+          15
+        ],
+        [
+          "fdr:hazard-STORM-1",
+          "Thunderstorm cell Punjab (fictional)",
+          13
+        ],
+        [
+          "fdr:hazard-STORM-2",
+          "Thunderstorm line northern Gulf (fictional)",
+          10
+        ],
+        [
+          "fdr:zone-PZ-BRAVO",
+          "Prohibited Zone Bravo (fictional)",
+          7
+        ],
+        [
+          "fdr:hazard-ICE-5",
+          "Icing band Hindu Kush (fictional)",
+          3
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "5 result rows from q06_blocked_segments_per_cause.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "fdr:zone-RZ-ALPHA",
+            "Restricted Zone Alpha (fictional naval exercise area)",
+            "15"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "fdr:hazard-STORM-1",
+            "Thunderstorm cell Punjab (fictional)",
+            "13"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "fdr:hazard-STORM-2",
+            "Thunderstorm line northern Gulf (fictional)",
+            "1E+1"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "fdr:zone-PZ-BRAVO",
+            "Prohibited Zone Bravo (fictional)",
+            "7"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "fdr:hazard-ICE-5",
+            "Icing band Hindu Kush (fictional)",
+            "3"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ5/CQ12 | INFERENCE (R2) + aggregation | How many segments does each active zone/hazard block?\nSELECT ?cause ?label (COUNT(DISTINCT ?s) AS ?blockedSegments)\nWHERE {\n  ?s fd:blockedBy ?cause .\n  ?cause rdfs:label ?label .\n}\nGROUP BY ?cause ?label\nORDER BY DESC(?blockedSegments) ?label\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\n      \"Active Airspace Restriction\",\n      \"Military Operations Area Alpha\",\n      \"[R-301 -> R-302]\"\n    ],\n    [\n      \"Severe Weather Hazard\",\n      \"Thunderstorm Cell Delta\",\n      \"[W-104 -> W-105]\"\n    ]\n  ],\n  \"evidence_ids\": [\n    \"zone_active_01\",\n    \"hazard_weather_03\"\n  ],\n  \"explanation\": \"Identified the blocked route segments and their corresponding active zones/hazards from the flight-dispatch snapshot.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 125,
+            "candidatesTokenCount": 143,
+            "totalTokenCount": 268,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 125
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 12.651
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which route segments are blocked and by which active zone or hazard?\nCOLUMNS: [\"cause\", \"label\", \"blockedSegments\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [
+            [
+              "Active Airspace Restriction",
+              "Military Operations Area Alpha",
+              "[R-301 -> R-302]"
+            ],
+            [
+              "Severe Weather Hazard",
+              "Thunderstorm Cell Delta",
+              "[W-104 -> W-105]"
+            ]
+          ],
+          "missing_rows": [
+            [
+              "fdr:zone-RZ-ALPHA",
+              "Restricted Zone Alpha (fictional naval exercise area)",
+              "15"
+            ],
+            [
+              "fdr:hazard-STORM-1",
+              "Thunderstorm cell Punjab (fictional)",
+              "13"
+            ],
+            [
+              "fdr:hazard-STORM-2",
+              "Thunderstorm line northern Gulf (fictional)",
+              "1E+1"
+            ],
+            [
+              "fdr:zone-PZ-BRAVO",
+              "Prohibited Zone Bravo (fictional)",
+              "7"
+            ],
+            [
+              "fdr:hazard-ICE-5",
+              "Icing band Hindu Kush (fictional)",
+              "3"
+            ]
+          ],
+          "generated_explanation": "Identified the blocked route segments and their corresponding active zones/hazards from the flight-dispatch snapshot.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"fdr:zone-RZ-ALPHA\", \"Restricted Zone Alpha (fictional naval exercise area)\", \"15\"],\n    [\"fdr:hazard-STORM-1\", \"Thunderstorm cell Punjab (fictional)\", \"13\"],\n    [\"fdr:hazard-STORM-2\", \"Thunderstorm line northern Gulf (fictional)\", \"1E+1\"],\n    [\"fdr:zone-PZ-BRAVO\", \"Prohibited Zone Bravo (fictional)\", \"7\"],\n    [\"fdr:hazard-ICE-5\", \"Icing band Hindu Kush (fictional)\", \"3\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\"\n  ],\n  \"explanation\": \"List of blocked route segments per active zone or hazard with their labels and segment counts, as retrieved from the knowledge graph.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 609,
+            "candidatesTokenCount": 228,
+            "totalTokenCount": 837,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 609
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.543
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which route segments are blocked and by which active zone or hazard?\nCOLUMNS: [\"cause\", \"label\", \"blockedSegments\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"5 result rows from q06_blocked_segments_per_cause.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"fdr:zone-RZ-ALPHA\", \"Restricted Zone Alpha (fictional naval exercise area)\", \"15\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"fdr:hazard-STORM-1\", \"Thunderstorm cell Punjab (fictional)\", \"13\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"fdr:hazard-STORM-2\", \"Thunderstorm line northern Gulf (fictional)\", \"1E+1\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"fdr:zone-PZ-BRAVO\", \"Prohibited Zone Bravo (fictional)\", \"7\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"fdr:hazard-ICE-5\", \"Icing band Hindu Kush (fictional)\", \"3\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ5/CQ12 | INFERENCE (R2) + aggregation | How many segments does each active zone/hazard block?\nSELECT ?cause ?label (COUNT(DISTINCT ?s) AS ?blockedSegments)\nWHERE {\n  ?s fd:blockedBy ?cause .\n  ?cause rdfs:label ?label .\n}\nGROUP BY ?cause ?label\nORDER BY DESC(?blockedSegments) ?label\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "List of blocked route segments per active zone or hazard with their labels and segment counts, as retrieved from the knowledge graph.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ6",
+      "question": "Which countries contain airports at the end of a segment affected by an ACTIVE hazard?",
+      "columns": [
+        "country",
+        "airportsAffected"
+      ],
+      "gold_rows": [
+        [
+          "Pakistan",
+          9
+        ],
+        [
+          "India",
+          3
+        ],
+        [
+          "United Arab Emirates",
+          3
+        ],
+        [
+          "Saudi Arabia",
+          2
+        ],
+        [
+          "Afghanistan",
+          1
+        ],
+        [
+          "Bahrain",
+          1
+        ],
+        [
+          "France",
+          1
+        ],
+        [
+          "Germany",
+          1
+        ],
+        [
+          "Iran",
+          1
+        ],
+        [
+          "Kuwait",
+          1
+        ],
+        [
+          "Qatar",
+          1
+        ],
+        [
+          "Turkey",
+          1
+        ],
+        [
+          "United Kingdom",
+          1
+        ],
+        [
+          "Uzbekistan",
+          1
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "14 result rows from q07_countries_behind_hazard_multihop.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "Pakistan",
+            "9"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "India",
+            "3"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "United Arab Emirates",
+            "3"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "Saudi Arabia",
+            "2"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "Afghanistan",
+            "1"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "Bahrain",
+            "1"
+          ]
+        },
+        {
+          "id": "E7",
+          "kind": "query_result",
+          "row": [
+            "France",
+            "1"
+          ]
+        },
+        {
+          "id": "E8",
+          "kind": "query_result",
+          "row": [
+            "Germany",
+            "1"
+          ]
+        },
+        {
+          "id": "E9",
+          "kind": "query_result",
+          "row": [
+            "Iran",
+            "1"
+          ]
+        },
+        {
+          "id": "E10",
+          "kind": "query_result",
+          "row": [
+            "Kuwait",
+            "1"
+          ]
+        },
+        {
+          "id": "E11",
+          "kind": "query_result",
+          "row": [
+            "Qatar",
+            "1"
+          ]
+        },
+        {
+          "id": "E12",
+          "kind": "query_result",
+          "row": [
+            "Turkey",
+            "1"
+          ]
+        },
+        {
+          "id": "E13",
+          "kind": "query_result",
+          "row": [
+            "United Kingdom",
+            "1"
+          ]
+        },
+        {
+          "id": "E14",
+          "kind": "query_result",
+          "row": [
+            "Uzbekistan",
+            "1"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ6 | MULTI-HOP (hazard -> segment -> airport -> country) | Which countries have airports at the end of a segment affected by an ACTIVE hazard?\nSELECT ?country (COUNT(DISTINCT ?a) AS ?airportsAffected)\nWHERE {\n  ?h a fd:WeatherHazard ;\n     fd:isActive true .\n  ?s fd:affectedByHazard ?h .\n  { ?s fd:connectsFrom ?a } UNION { ?s fd:connectsTo ?a }\n  ?a fd:locatedIn ?c .\n  ?c rdfs:label ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?airportsAffected) ?country\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [],\n  \"evidence_ids\": [],\n  \"explanation\": \"No information about active hazards affecting specific airport segments or their corresponding countries is available in the snapshot.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 126,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 168,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 126
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 11.985
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which countries contain airports at the end of a segment affected by an ACTIVE hazard?\nCOLUMNS: [\"country\", \"airportsAffected\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [],
+          "missing_rows": [
+            [
+              "Pakistan",
+              "9"
+            ],
+            [
+              "India",
+              "3"
+            ],
+            [
+              "United Arab Emirates",
+              "3"
+            ],
+            [
+              "Saudi Arabia",
+              "2"
+            ],
+            [
+              "Afghanistan",
+              "1"
+            ],
+            [
+              "Bahrain",
+              "1"
+            ],
+            [
+              "France",
+              "1"
+            ],
+            [
+              "Germany",
+              "1"
+            ],
+            [
+              "Iran",
+              "1"
+            ],
+            [
+              "Kuwait",
+              "1"
+            ],
+            [
+              "Qatar",
+              "1"
+            ],
+            [
+              "Turkey",
+              "1"
+            ],
+            [
+              "United Kingdom",
+              "1"
+            ],
+            [
+              "Uzbekistan",
+              "1"
+            ]
+          ],
+          "generated_explanation": "No information about active hazards affecting specific airport segments or their corresponding countries is available in the snapshot.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"Pakistan\", \"9\"],\n    [\"India\", \"3\"],\n    [\"United Arab Emirates\", \"3\"],\n    [\"Saudi Arabia\", \"2\"],\n    [\"Afghanistan\", \"1\"],\n    [\"Bahrain\", \"1\"],\n    [\"France\", \"1\"],\n    [\"Germany\", \"1\"],\n    [\"Iran\", \"1\"],\n    [\"Kuwait\", \"1\"],\n    [\"Qatar\", \"1\"],\n    [\"Turkey\", \"1\"],\n    [\"United Kingdom\", \"1\"],\n    [\"Uzbekistan\", \"1\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\"\n  ],\n  \"explanation\": \"Countries containing airports at the end of a segment affected by an active hazard along with the count of affected airports, based on query results from the SkyGraph snapshot.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 801,
+            "candidatesTokenCount": 276,
+            "totalTokenCount": 1077,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 801
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.474
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which countries contain airports at the end of a segment affected by an ACTIVE hazard?\nCOLUMNS: [\"country\", \"airportsAffected\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"14 result rows from q07_countries_behind_hazard_multihop.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"Pakistan\", \"9\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"India\", \"3\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"United Arab Emirates\", \"3\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"Saudi Arabia\", \"2\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"Afghanistan\", \"1\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"Bahrain\", \"1\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"France\", \"1\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"Germany\", \"1\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"Iran\", \"1\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"Kuwait\", \"1\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"Qatar\", \"1\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"Turkey\", \"1\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"United Kingdom\", \"1\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"Uzbekistan\", \"1\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ6 | MULTI-HOP (hazard -> segment -> airport -> country) | Which countries have airports at the end of a segment affected by an ACTIVE hazard?\nSELECT ?country (COUNT(DISTINCT ?a) AS ?airportsAffected)\nWHERE {\n  ?h a fd:WeatherHazard ;\n     fd:isActive true .\n  ?s fd:affectedByHazard ?h .\n  { ?s fd:connectsFrom ?a } UNION { ?s fd:connectsTo ?a }\n  ?a fd:locatedIn ?c .\n  ?c rdfs:label ?country .\n}\nGROUP BY ?country\nORDER BY DESC(?airportsAffected) ?country\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "Countries containing airports at the end of a segment affected by an active hazard along with the count of affected airports, based on query results from the SkyGraph snapshot.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ7",
+      "question": "What two-leg routes exist from Islamabad to Dubai for an A380 where both legs are feasible?",
+      "columns": [
+        "via",
+        "d1",
+        "d2",
+        "total"
+      ],
+      "gold_rows": [
+        [
+          "SHJ",
+          1908.0,
+          17.5,
+          1925.5
+        ],
+        [
+          "UET",
+          668.4,
+          1266.3,
+          1934.7
+        ],
+        [
+          "KBL",
+          353.4,
+          1686.4,
+          2039.8
+        ],
+        [
+          "MUX",
+          397.1,
+          1671.4,
+          2068.5
+        ],
+        [
+          "FSD",
+          244.5,
+          1852.1,
+          2096.6
+        ],
+        [
+          "MCT",
+          1799.9,
+          348.5,
+          2148.4
+        ],
+        [
+          "AUH",
+          2035.8,
+          116.1,
+          2151.9
+        ],
+        [
+          "DOH",
+          2248.7,
+          377.7,
+          2626.4
+        ],
+        [
+          "RUH",
+          2702.0,
+          873.0,
+          3575.0
+        ],
+        [
+          "JED",
+          3553.0,
+          1699.0,
+          5252.0
+        ],
+        [
+          "PEK",
+          3921.2,
+          5846.6,
+          9767.8
+        ],
+        [
+          "KUL",
+          4551.7,
+          5549.2,
+          10100.9
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "12 result rows from q09_two_leg_feasible_routes.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "SHJ",
+            "1908",
+            "17.5",
+            "1925.5"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "UET",
+            "668.4",
+            "1266.3",
+            "1934.7"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "KBL",
+            "353.4",
+            "1686.4",
+            "2039.8"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "MUX",
+            "397.1",
+            "1671.4",
+            "2068.5"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "FSD",
+            "244.5",
+            "1852.1",
+            "2096.6"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "MCT",
+            "1799.9",
+            "348.5",
+            "2148.4"
+          ]
+        },
+        {
+          "id": "E7",
+          "kind": "query_result",
+          "row": [
+            "AUH",
+            "2035.8",
+            "116.1",
+            "2151.9"
+          ]
+        },
+        {
+          "id": "E8",
+          "kind": "query_result",
+          "row": [
+            "DOH",
+            "2248.7",
+            "377.7",
+            "2626.4"
+          ]
+        },
+        {
+          "id": "E9",
+          "kind": "query_result",
+          "row": [
+            "RUH",
+            "2702",
+            "873",
+            "3575"
+          ]
+        },
+        {
+          "id": "E10",
+          "kind": "query_result",
+          "row": [
+            "JED",
+            "3553",
+            "1699",
+            "5252"
+          ]
+        },
+        {
+          "id": "E11",
+          "kind": "query_result",
+          "row": [
+            "PEK",
+            "3921.2",
+            "5846.6",
+            "9767.8"
+          ]
+        },
+        {
+          "id": "E12",
+          "kind": "query_result",
+          "row": [
+            "KUL",
+            "4551.7",
+            "5549.2",
+            "10100.9"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ7 | MULTI-HOP + INFERENCE (R4) | Two-leg routes Islamabad -> Dubai for the A380 where BOTH legs are feasible\nSELECT ?via ?d1 ?d2 (?d1 + ?d2 AS ?total)\nWHERE {\n  ?s1 fd:isFeasibleFor fdr:aircraft-A380-800 ; fd:distanceKm ?d1 .\n  ?s2 fd:isFeasibleFor fdr:aircraft-A380-800 ; fd:distanceKm ?d2 .\n  { ?s1 fd:connectsFrom fdr:airport-OPIS ; fd:connectsTo ?m } UNION { ?s1 fd:connectsTo fdr:airport-OPIS ; fd:connectsFrom ?m }\n  { ?s2 fd:connectsFrom ?m ; fd:connectsTo fdr:airport-OMDB } UNION { ?s2 fd:connectsTo ?m ; fd:connectsFrom fdr:airport-OMDB }\n  FILTER (?s1 != ?s2)\n  ?m fd:iataCode ?via .\n}\nORDER BY ?total\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [],\n  \"evidence_ids\": [],\n  \"explanation\": \"No two-leg routes from Islamabad to Dubai operated by an A380 are available in the dataset.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 138,
+            "candidatesTokenCount": 45,
+            "totalTokenCount": 183,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 138
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 9.23
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: What two-leg routes exist from Islamabad to Dubai for an A380 where both legs are feasible?\nCOLUMNS: [\"via\", \"d1\", \"d2\", \"total\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [],
+          "missing_rows": [
+            [
+              "SHJ",
+              "1908",
+              "17.5",
+              "1925.5"
+            ],
+            [
+              "UET",
+              "668.4",
+              "1266.3",
+              "1934.7"
+            ],
+            [
+              "KBL",
+              "353.4",
+              "1686.4",
+              "2039.8"
+            ],
+            [
+              "MUX",
+              "397.1",
+              "1671.4",
+              "2068.5"
+            ],
+            [
+              "FSD",
+              "244.5",
+              "1852.1",
+              "2096.6"
+            ],
+            [
+              "MCT",
+              "1799.9",
+              "348.5",
+              "2148.4"
+            ],
+            [
+              "AUH",
+              "2035.8",
+              "116.1",
+              "2151.9"
+            ],
+            [
+              "DOH",
+              "2248.7",
+              "377.7",
+              "2626.4"
+            ],
+            [
+              "RUH",
+              "2702",
+              "873",
+              "3575"
+            ],
+            [
+              "JED",
+              "3553",
+              "1699",
+              "5252"
+            ],
+            [
+              "PEK",
+              "3921.2",
+              "5846.6",
+              "9767.8"
+            ],
+            [
+              "KUL",
+              "4551.7",
+              "5549.2",
+              "10100.9"
+            ]
+          ],
+          "generated_explanation": "No two-leg routes from Islamabad to Dubai operated by an A380 are available in the dataset.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"SHJ\", \"1908\", \"17.5\", \"1925.5\"],\n    [\"UET\", \"668.4\", \"1266.3\", \"1934.7\"],\n    [\"KBL\", \"353.4\", \"1686.4\", \"2039.8\"],\n    [\"MUX\", \"397.1\", \"1671.4\", \"2068.5\"],\n    [\"FSD\", \"244.5\", \"1852.1\", \"2096.6\"],\n    [\"MCT\", \"1799.9\", \"348.5\", \"2148.4\"],\n    [\"AUH\", \"2035.8\", \"116.1\", \"2151.9\"],\n    [\"DOH\", \"2248.7\", \"377.7\", \"2626.4\"],\n    [\"RUH\", \"2702\", \"873\", \"3575\"],\n    [\"JED\", \"3553\", \"1699\", \"5252\"],\n    [\"PEK\", \"3921.2\", \"5846.6\", \"9767.8\"],\n    [\"KUL\", \"4551.7\", \"5549.2\", \"10100.9\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\"\n  ],\n  \"explanation\": \"The two-leg feasible routes from Islamabad to Dubai for an A380 are retrieved from the query results, listing the intermediate airport via-code, leg distances d1, d2, and the total distance.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 1103,
+            "candidatesTokenCount": 490,
+            "totalTokenCount": 1593,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 1103
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.809
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: What two-leg routes exist from Islamabad to Dubai for an A380 where both legs are feasible?\nCOLUMNS: [\"via\", \"d1\", \"d2\", \"total\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"12 result rows from q09_two_leg_feasible_routes.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"1908\", \"17.5\", \"1925.5\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"UET\", \"668.4\", \"1266.3\", \"1934.7\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"KBL\", \"353.4\", \"1686.4\", \"2039.8\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"MUX\", \"397.1\", \"1671.4\", \"2068.5\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"FSD\", \"244.5\", \"1852.1\", \"2096.6\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"1799.9\", \"348.5\", \"2148.4\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"2035.8\", \"116.1\", \"2151.9\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"2248.7\", \"377.7\", \"2626.4\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"RUH\", \"2702\", \"873\", \"3575\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"JED\", \"3553\", \"1699\", \"5252\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"PEK\", \"3921.2\", \"5846.6\", \"9767.8\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"KUL\", \"4551.7\", \"5549.2\", \"10100.9\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ7 | MULTI-HOP + INFERENCE (R4) | Two-leg routes Islamabad -> Dubai for the A380 where BOTH legs are feasible\nSELECT ?via ?d1 ?d2 (?d1 + ?d2 AS ?total)\nWHERE {\n  ?s1 fd:isFeasibleFor fdr:aircraft-A380-800 ; fd:distanceKm ?d1 .\n  ?s2 fd:isFeasibleFor fdr:aircraft-A380-800 ; fd:distanceKm ?d2 .\n  { ?s1 fd:connectsFrom fdr:airport-OPIS ; fd:connectsTo ?m } UNION { ?s1 fd:connectsTo fdr:airport-OPIS ; fd:connectsFrom ?m }\n  { ?s2 fd:connectsFrom ?m ; fd:connectsTo fdr:airport-OMDB } UNION { ?s2 fd:connectsTo ?m ; fd:connectsFrom fdr:airport-OMDB }\n  FILTER (?s1 != ?s2)\n  ?m fd:iataCode ?via .\n}\nORDER BY ?total\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "The two-leg feasible routes from Islamabad to Dubai for an A380 are retrieved from the query results, listing the intermediate airport via-code, leg distances d1, d2, and the total distance.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ10",
+      "question": "For a diversion scenario (A380, 1,500 km remaining), which airports are valid diversion candidates?",
+      "columns": [
+        "iata",
+        "name",
+        "distance"
+      ],
+      "gold_rows": [
+        [
+          "KHI",
+          "Jinnah International Airport",
+          318.8
+        ],
+        [
+          "MCT",
+          "Muscat International Airport",
+          599.9
+        ],
+        [
+          "UET",
+          "Quetta International Airport",
+          651.6
+        ],
+        [
+          "SHJ",
+          "Sharjah International Airport",
+          854.4
+        ],
+        [
+          "DXB",
+          "Dubai International Airport",
+          869.7
+        ],
+        [
+          "AMD",
+          "Sardar Vallabhbhai Patel International Airport",
+          902.4
+        ],
+        [
+          "MUX",
+          "Multan International Airport",
+          931.9
+        ],
+        [
+          "AUH",
+          "Zayed International Airport",
+          946.2
+        ],
+        [
+          "BOM",
+          "Chhatrapati Shivaji Maharaj International Airport",
+          1125.2
+        ],
+        [
+          "FSD",
+          "Faisalabad International Airport",
+          1129.7
+        ],
+        [
+          "KBL",
+          "Hamid Karzai International Airport",
+          1176.1
+        ],
+        [
+          "DOH",
+          "Hamad International Airport",
+          1247.4
+        ],
+        [
+          "LHE",
+          "Allama Iqbal International Airport",
+          1249.5
+        ],
+        [
+          "ISB",
+          "Islamabad International Airport",
+          1280.7
+        ],
+        [
+          "ATQ",
+          "Sri Guru Ram Dass Jee International Airport",
+          1292.2
+        ],
+        [
+          "BAH",
+          "Bahrain International Airport",
+          1346.8
+        ],
+        [
+          "DEL",
+          "Indira Gandhi International Airport",
+          1358.3
+        ],
+        [
+          "DMM",
+          "King Fahd International Airport",
+          1431.2
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "18 result rows from q10_diversion_candidates_s1.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "KHI",
+            "Jinnah International Airport",
+            "318.8"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "MCT",
+            "Muscat International Airport",
+            "599.9"
+          ]
+        },
+        {
+          "id": "E3",
+          "kind": "query_result",
+          "row": [
+            "UET",
+            "Quetta International Airport",
+            "651.6"
+          ]
+        },
+        {
+          "id": "E4",
+          "kind": "query_result",
+          "row": [
+            "SHJ",
+            "Sharjah International Airport",
+            "854.4"
+          ]
+        },
+        {
+          "id": "E5",
+          "kind": "query_result",
+          "row": [
+            "DXB",
+            "Dubai International Airport",
+            "869.7"
+          ]
+        },
+        {
+          "id": "E6",
+          "kind": "query_result",
+          "row": [
+            "AMD",
+            "Sardar Vallabhbhai Patel International Airport",
+            "902.4"
+          ]
+        },
+        {
+          "id": "E7",
+          "kind": "query_result",
+          "row": [
+            "MUX",
+            "Multan International Airport",
+            "931.9"
+          ]
+        },
+        {
+          "id": "E8",
+          "kind": "query_result",
+          "row": [
+            "AUH",
+            "Zayed International Airport",
+            "946.2"
+          ]
+        },
+        {
+          "id": "E9",
+          "kind": "query_result",
+          "row": [
+            "BOM",
+            "Chhatrapati Shivaji Maharaj International Airport",
+            "1125.2"
+          ]
+        },
+        {
+          "id": "E10",
+          "kind": "query_result",
+          "row": [
+            "FSD",
+            "Faisalabad International Airport",
+            "1129.7"
+          ]
+        },
+        {
+          "id": "E11",
+          "kind": "query_result",
+          "row": [
+            "KBL",
+            "Hamid Karzai International Airport",
+            "1176.1"
+          ]
+        },
+        {
+          "id": "E12",
+          "kind": "query_result",
+          "row": [
+            "DOH",
+            "Hamad International Airport",
+            "1247.4"
+          ]
+        },
+        {
+          "id": "E13",
+          "kind": "query_result",
+          "row": [
+            "LHE",
+            "Allama Iqbal International Airport",
+            "1249.5"
+          ]
+        },
+        {
+          "id": "E14",
+          "kind": "query_result",
+          "row": [
+            "ISB",
+            "Islamabad International Airport",
+            "1280.7"
+          ]
+        },
+        {
+          "id": "E15",
+          "kind": "query_result",
+          "row": [
+            "ATQ",
+            "Sri Guru Ram Dass Jee International Airport",
+            "1292.2"
+          ]
+        },
+        {
+          "id": "E16",
+          "kind": "query_result",
+          "row": [
+            "BAH",
+            "Bahrain International Airport",
+            "1346.8"
+          ]
+        },
+        {
+          "id": "E17",
+          "kind": "query_result",
+          "row": [
+            "DEL",
+            "Indira Gandhi International Airport",
+            "1358.3"
+          ]
+        },
+        {
+          "id": "E18",
+          "kind": "query_result",
+          "row": [
+            "DMM",
+            "King Fahd International Airport",
+            "1431.2"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ10 | INFERENCE (R5) | Diversion candidates for scenario S1 (A380, 1500 km remaining), nearest first\nSELECT ?iata ?name ?distance\nWHERE {\n  fdr:scenario-S1 fd:hasDiversionCandidate ?a .\n  ?a fd:iataCode ?iata ; rdfs:label ?name .\n  ?pd fd:ofScenario fdr:scenario-S1 ; fd:toAirport ?a ; fd:distanceKm ?distance .\n}\nORDER BY ?distance\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [],\n  \"evidence_ids\": [],\n  \"explanation\": \"The provided SkyGraph snapshot does not contain specific aircraft diversion scenarios, range capabilities for the A380, or real-time distance calculations to filter valid diversion candidates.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 137,
+            "candidatesTokenCount": 57,
+            "totalTokenCount": 194,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 137
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 12.153
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: For a diversion scenario (A380, 1,500 km remaining), which airports are valid diversion candidates?\nCOLUMNS: [\"iata\", \"name\", \"distance\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [],
+          "missing_rows": [
+            [
+              "KHI",
+              "Jinnah International Airport",
+              "318.8"
+            ],
+            [
+              "MCT",
+              "Muscat International Airport",
+              "599.9"
+            ],
+            [
+              "UET",
+              "Quetta International Airport",
+              "651.6"
+            ],
+            [
+              "SHJ",
+              "Sharjah International Airport",
+              "854.4"
+            ],
+            [
+              "DXB",
+              "Dubai International Airport",
+              "869.7"
+            ],
+            [
+              "AMD",
+              "Sardar Vallabhbhai Patel International Airport",
+              "902.4"
+            ],
+            [
+              "MUX",
+              "Multan International Airport",
+              "931.9"
+            ],
+            [
+              "AUH",
+              "Zayed International Airport",
+              "946.2"
+            ],
+            [
+              "BOM",
+              "Chhatrapati Shivaji Maharaj International Airport",
+              "1125.2"
+            ],
+            [
+              "FSD",
+              "Faisalabad International Airport",
+              "1129.7"
+            ],
+            [
+              "KBL",
+              "Hamid Karzai International Airport",
+              "1176.1"
+            ],
+            [
+              "DOH",
+              "Hamad International Airport",
+              "1247.4"
+            ],
+            [
+              "LHE",
+              "Allama Iqbal International Airport",
+              "1249.5"
+            ],
+            [
+              "ISB",
+              "Islamabad International Airport",
+              "1280.7"
+            ],
+            [
+              "ATQ",
+              "Sri Guru Ram Dass Jee International Airport",
+              "1292.2"
+            ],
+            [
+              "BAH",
+              "Bahrain International Airport",
+              "1346.8"
+            ],
+            [
+              "DEL",
+              "Indira Gandhi International Airport",
+              "1358.3"
+            ],
+            [
+              "DMM",
+              "King Fahd International Airport",
+              "1431.2"
+            ]
+          ],
+          "generated_explanation": "The provided SkyGraph snapshot does not contain specific aircraft diversion scenarios, range capabilities for the A380, or real-time distance calculations to filter valid diversion candidates.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"KHI\", \"Jinnah International Airport\", \"318.8\"],\n    [\"MCT\", \"Muscat International Airport\", \"599.9\"],\n    [\"UET\", \"Quetta International Airport\", \"651.6\"],\n    [\"SHJ\", \"Sharjah International Airport\", \"854.4\"],\n    [\"DXB\", \"Dubai International Airport\", \"869.7\"],\n    [\"AMD\", \"Sardar Vallabhbhai Patel International Airport\", \"902.4\"],\n    [\"MUX\", \"Multan International Airport\", \"931.9\"],\n    [\"AUH\", \"Zayed International Airport\", \"946.2\"],\n    [\"BOM\", \"Chhatrapati Shivaji Maharaj International Airport\", \"1125.2\"],\n    [\"FSD\", \"Faisalabad International Airport\", \"1129.7\"],\n    [\"KBL\", \"Hamid Karzai International Airport\", \"1176.1\"],\n    [\"DOH\", \"Hamad International Airport\", \"1247.4\"],\n    [\"LHE\", \"Allama Iqbal International Airport\", \"1249.5\"],\n    [\"ISB\", \"Islamabad International Airport\", \"1280.7\"],\n    [\"ATQ\", \"Sri Guru Ram Dass Jee International Airport\", \"1292.2\"],\n    [\"BAH\", \"Bahrain International Airport\", \"1346.8\"],\n    [\"DEL\", \"Indira Gandhi International Airport\", \"1358.3\"],\n    [\"DMM\", \"King Fahd International Airport\", \"1431.2\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\",\n    \"E15\",\n    \"E16\",\n    \"E17\",\n    \"E18\"\n  ],\n  \"explanation\": \"Valid diversion candidates for scenario S1 with 1,500 km remaining, ordered by distance.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 1093,
+            "candidatesTokenCount": 538,
+            "totalTokenCount": 1631,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 1093
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.901
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: For a diversion scenario (A380, 1,500 km remaining), which airports are valid diversion candidates?\nCOLUMNS: [\"iata\", \"name\", \"distance\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"18 result rows from q10_diversion_candidates_s1.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"KHI\", \"Jinnah International Airport\", \"318.8\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"MCT\", \"Muscat International Airport\", \"599.9\"]}, {\"id\": \"E3\", \"kind\": \"query_result\", \"row\": [\"UET\", \"Quetta International Airport\", \"651.6\"]}, {\"id\": \"E4\", \"kind\": \"query_result\", \"row\": [\"SHJ\", \"Sharjah International Airport\", \"854.4\"]}, {\"id\": \"E5\", \"kind\": \"query_result\", \"row\": [\"DXB\", \"Dubai International Airport\", \"869.7\"]}, {\"id\": \"E6\", \"kind\": \"query_result\", \"row\": [\"AMD\", \"Sardar Vallabhbhai Patel International Airport\", \"902.4\"]}, {\"id\": \"E7\", \"kind\": \"query_result\", \"row\": [\"MUX\", \"Multan International Airport\", \"931.9\"]}, {\"id\": \"E8\", \"kind\": \"query_result\", \"row\": [\"AUH\", \"Zayed International Airport\", \"946.2\"]}, {\"id\": \"E9\", \"kind\": \"query_result\", \"row\": [\"BOM\", \"Chhatrapati Shivaji Maharaj International Airport\", \"1125.2\"]}, {\"id\": \"E10\", \"kind\": \"query_result\", \"row\": [\"FSD\", \"Faisalabad International Airport\", \"1129.7\"]}, {\"id\": \"E11\", \"kind\": \"query_result\", \"row\": [\"KBL\", \"Hamid Karzai International Airport\", \"1176.1\"]}, {\"id\": \"E12\", \"kind\": \"query_result\", \"row\": [\"DOH\", \"Hamad International Airport\", \"1247.4\"]}, {\"id\": \"E13\", \"kind\": \"query_result\", \"row\": [\"LHE\", \"Allama Iqbal International Airport\", \"1249.5\"]}, {\"id\": \"E14\", \"kind\": \"query_result\", \"row\": [\"ISB\", \"Islamabad International Airport\", \"1280.7\"]}, {\"id\": \"E15\", \"kind\": \"query_result\", \"row\": [\"ATQ\", \"Sri Guru Ram Dass Jee International Airport\", \"1292.2\"]}, {\"id\": \"E16\", \"kind\": \"query_result\", \"row\": [\"BAH\", \"Bahrain International Airport\", \"1346.8\"]}, {\"id\": \"E17\", \"kind\": \"query_result\", \"row\": [\"DEL\", \"Indira Gandhi International Airport\", \"1358.3\"]}, {\"id\": \"E18\", \"kind\": \"query_result\", \"row\": [\"DMM\", \"King Fahd International Airport\", \"1431.2\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ10 | INFERENCE (R5) | Diversion candidates for scenario S1 (A380, 1500 km remaining), nearest first\nSELECT ?iata ?name ?distance\nWHERE {\n  fdr:scenario-S1 fd:hasDiversionCandidate ?a .\n  ?a fd:iataCode ?iata ; rdfs:label ?name .\n  ?pd fd:ofScenario fdr:scenario-S1 ; fd:toAirport ?a ; fd:distanceKm ?distance .\n}\nORDER BY ?distance\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "Valid diversion candidates for scenario S1 with 1,500 km remaining, ordered by distance.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ11",
+      "question": "Which airports can take the ATR 72 but not the A320?",
+      "columns": [
+        "iata",
+        "name",
+        "longestRunway"
+      ],
+      "gold_rows": [
+        [
+          "CJL",
+          "Chitral Airport",
+          1524
+        ],
+        [
+          "GIL",
+          "Gilgit Airport",
+          1830
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "2 result rows from q11_atr_only_airports.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "CJL",
+            "Chitral Airport",
+            "1524"
+          ]
+        },
+        {
+          "id": "E2",
+          "kind": "query_result",
+          "row": [
+            "GIL",
+            "Gilgit Airport",
+            "1.83E+3"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ11 | INFERENCE (R1) + FILTER NOT EXISTS | Airports that can take the ATR 72 but NOT the A320 (runway between 1,333 m and 2,099 m)\nSELECT ?iata ?name ?longestRunway\nWHERE {\n  ?a fd:isSuitableFor fdr:aircraft-ATR72-600 ;\n     fd:iataCode ?iata ; rdfs:label ?name ; fd:longestRunwayM ?longestRunway .\n  FILTER NOT EXISTS { ?a fd:isSuitableFor fdr:aircraft-A320-200 }\n}\nORDER BY ?iata\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [],\n  \"evidence_ids\": [],\n  \"explanation\": \"The provided SkyGraph curated academic flight-dispatch snapshot does not contain aircraft performance restrictions or runway requirement data to determine which airports can take an ATR 72 but not an A320.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 130,
+            "candidatesTokenCount": 62,
+            "totalTokenCount": 192,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 130
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 11.881
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which airports can take the ATR 72 but not the A320?\nCOLUMNS: [\"iata\", \"name\", \"longestRunway\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [],
+          "missing_rows": [
+            [
+              "CJL",
+              "Chitral Airport",
+              "1524"
+            ],
+            [
+              "GIL",
+              "Gilgit Airport",
+              "1.83E+3"
+            ]
+          ],
+          "generated_explanation": "The provided SkyGraph curated academic flight-dispatch snapshot does not contain aircraft performance restrictions or runway requirement data to determine which airports can take an ATR 72 but not an A320.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"CJL\", \"Chitral Airport\", \"1524\"],\n    [\"GIL\", \"Gilgit Airport\", \"1.83E+3\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\",\n    \"E2\"\n  ],\n  \"explanation\": \"Airports suitable for the ATR 72 but not the A320 based on the SkyGraph curated snapshot.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 520,
+            "candidatesTokenCount": 108,
+            "totalTokenCount": 628,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 520
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.045
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Which airports can take the ATR 72 but not the A320?\nCOLUMNS: [\"iata\", \"name\", \"longestRunway\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"2 result rows from q11_atr_only_airports.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"CJL\", \"Chitral Airport\", \"1524\"]}, {\"id\": \"E2\", \"kind\": \"query_result\", \"row\": [\"GIL\", \"Gilgit Airport\", \"1.83E+3\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ11 | INFERENCE (R1) + FILTER NOT EXISTS | Airports that can take the ATR 72 but NOT the A320 (runway between 1,333 m and 2,099 m)\nSELECT ?iata ?name ?longestRunway\nWHERE {\n  ?a fd:isSuitableFor fdr:aircraft-ATR72-600 ;\n     fd:iataCode ?iata ; rdfs:label ?name ; fd:longestRunwayM ?longestRunway .\n  FILTER NOT EXISTS { ?a fd:isSuitableFor fdr:aircraft-A320-200 }\n}\nORDER BY ?iata\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "Airports suitable for the ATR 72 but not the A320 based on the SkyGraph curated snapshot.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    },
+    {
+      "cq": "CQ13",
+      "question": "Is the direct Karachi-Dubai segment feasible for the B737-800, and if not, why?",
+      "columns": [
+        "reasonType",
+        "reason"
+      ],
+      "gold_rows": [
+        [
+          "blocked by active zone/hazard",
+          "Restricted Zone Alpha (fictional naval exercise area)"
+        ]
+      ],
+      "evidence": [
+        {
+          "id": "E0",
+          "kind": "query_result",
+          "claim": "1 result rows from q14_explain_blocked_segment.rq"
+        },
+        {
+          "id": "E1",
+          "kind": "query_result",
+          "row": [
+            "blocked by active zone/hazard",
+            "Restricted Zone Alpha (fictional naval exercise area)"
+          ]
+        }
+      ],
+      "sparql": "PREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ13 | EXPLAINABILITY | Why is the segment Karachi -> Dubai not feasible? Lists every blocking cause and range violation\nSELECT ?reasonType ?reason\nWHERE {\n  { fdr:segment-OPKC-OMDB fd:blockedBy ?r . ?r rdfs:label ?reason . BIND(\"blocked by active zone/hazard\" AS ?reasonType) }\n  UNION\n  { fdr:segment-OPKC-OMDB fd:exceedsRangeOf ?r . ?r rdfs:label ?reason . BIND(\"distance exceeds aircraft range\" AS ?reasonType) }\n}\n",
+      "llm_only": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"Range Exceeded\", \"The distance of the Karachi to Dubai segment exceeds the maximum operational range of the Boeing 737-800 under the given conditions.\"]\n  ],\n  \"evidence_ids\": [\n    \"flight_dispatch_snapshot_01\"\n  ],\n  \"explanation\": \"The direct Karachi-Dubai segment is not feasible for the B737-800 because the distance exceeds the aircraft's maximum range capability.\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 134,
+            "candidatesTokenCount": 109,
+            "totalTokenCount": 243,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 134
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 13.021
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Is the direct Karachi-Dubai segment feasible for the B737-800, and if not, why?\nCOLUMNS: [\"reasonType\", \"reason\"]",
+        "score": {
+          "parse_valid": true,
+          "correct": false,
+          "precision": 0.0,
+          "recall": 0.0,
+          "evidence_valid": false,
+          "unsupported_rows": [
+            [
+              "Range Exceeded",
+              "The distance of the Karachi to Dubai segment exceeds the maximum operational range of the Boeing 737-800 under the given conditions."
+            ]
+          ],
+          "missing_rows": [
+            [
+              "blocked by active zone/hazard",
+              "Restricted Zone Alpha (fictional naval exercise area)"
+            ]
+          ],
+          "generated_explanation": "The direct Karachi-Dubai segment is not feasible for the B737-800 because the distance exceeds the aircraft's maximum range capability.",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": false
+      },
+      "llm_plus_kg": {
+        "call": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "success",
+          "text": "{\n  \"rows\": [\n    [\"blocked by active zone/hazard\", \"Restricted Zone Alpha (fictional naval exercise area)\"]\n  ],\n  \"evidence_ids\": [\n    \"E0\",\n    \"E1\"\n  ],\n  \"explanation\": \"The direct Karachi-Dubai segment is not feasible for the B737-800 because it is blocked by an active zone/hazard (Restricted Zone Alpha).\"\n}",
+          "requested_model": "gemini-3.5-flash-lite",
+          "usage": {
+            "promptTokenCount": 478,
+            "candidatesTokenCount": 100,
+            "totalTokenCount": 578,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 478
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "stop_reason": "STOP",
+          "elapsed_seconds": 12.976
+        },
+        "system_prompt": "Answer the question for the SkyGraph curated academic flight-dispatch snapshot, not real-world aviation. Return ONLY JSON with rows (arrays, in the requested column order), evidence_ids (array of strings), and explanation (short string). Return the complete answer set. If unavailable, return rows: [] and explain the missing information. Do not invent data. Cite all evidence used, including the row count. Generated prose is kept for review, not treated as verified facts.",
+        "user_prompt": "QUESTION: Is the direct Karachi-Dubai segment feasible for the B737-800, and if not, why?\nCOLUMNS: [\"reasonType\", \"reason\"]\nKG EVIDENCE:\n[{\"id\": \"E0\", \"kind\": \"query_result\", \"claim\": \"1 result rows from q14_explain_blocked_segment.rq\"}, {\"id\": \"E1\", \"kind\": \"query_result\", \"row\": [\"blocked by active zone/hazard\", \"Restricted Zone Alpha (fictional naval exercise area)\"]}]\nSPARQL actually executed:\nPREFIX fd:   <https://krr.example.org/fd/ontology#>\nPREFIX fdr:  <https://krr.example.org/fd/data/>\nPREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# CQ13 | EXPLAINABILITY | Why is the segment Karachi -> Dubai not feasible? Lists every blocking cause and range violation\nSELECT ?reasonType ?reason\nWHERE {\n  { fdr:segment-OPKC-OMDB fd:blockedBy ?r . ?r rdfs:label ?reason . BIND(\"blocked by active zone/hazard\" AS ?reasonType) }\n  UNION\n  { fdr:segment-OPKC-OMDB fd:exceedsRangeOf ?r . ?r rdfs:label ?reason . BIND(\"distance exceeds aircraft range\" AS ?reasonType) }\n}\n",
+        "score": {
+          "parse_valid": true,
+          "correct": true,
+          "precision": 1.0,
+          "recall": 1.0,
+          "evidence_valid": true,
+          "unsupported_rows": [],
+          "missing_rows": [],
+          "generated_explanation": "The direct Karachi-Dubai segment is not feasible for the B737-800 because it is blocked by an active zone/hazard (Restricted Zone Alpha).",
+          "explanation_status": "unverified generated prose; excluded from factuality score and trusted answer"
+        },
+        "evidence_available": true
+      }
+    }
+  ],
+  "complete": true,
+  "experiment_complete": true,
+  "scoring": "Exact row-multiset match plus precision/recall; citation IDs must exactly match provided evidence. Free prose is not semantically scored.",
+  "summary": {
+    "llm_only": {
+      "successful_calls": 10,
+      "exact_correct": 0,
+      "accuracy": 0.0,
+      "evidence_valid": 0,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "statuses": {
+        "success": 10
+      }
+    },
+    "llm_plus_kg": {
+      "successful_calls": 10,
+      "exact_correct": 10,
+      "accuracy": 1.0,
+      "evidence_valid": 10,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "statuses": {
+        "success": 10
+      }
+    }
+  }
+}

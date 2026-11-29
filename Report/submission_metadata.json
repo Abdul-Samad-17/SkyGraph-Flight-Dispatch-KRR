@@ -1,17 +1,17 @@
 {
   "repository": "https://github.com/Abdul-Samad-17/SkyGraph-Flight-Dispatch-KRR",
   "instructor_github": "mehreenjavaid75-collab",
-  "instructor_invitation_sent": false,
+  "instructor_invitation_sent": true,
   "demo_video_url": "",
   "demo_duration_seconds": null,
   "team": {
     "Huzaifa Mudassar": "Huzaifa1102",
     "Abdul Samad": "Abdul-Samad-17",
-    "Shaheed Khan": ""
+    "Shaheed Khan": "MSK456"
   },
   "demo_video_required": false,
-  "live_demo_rehearsed": false,
-  "final_report_reviewed": false,
+  "live_demo_rehearsed": true,
+  "final_report_reviewed": true,
   "demo_instructions_updated": "2026-11-29",
   "preferred_llm_provider": "gemini"
 }

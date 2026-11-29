@@ -1,0 +1,1 @@
+Extracted the aircraft types, minimum required runway lengths, and the count of suitable airports from the query results.

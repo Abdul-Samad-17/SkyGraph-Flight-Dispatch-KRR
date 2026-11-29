@@ -12,7 +12,7 @@ The chosen Option D combines TransE embeddings with symbolic filtering. Both ori
 
 Typed negative corruption samples heads/tails from observed relation types and rejects known training triples and self-links. Held-out positives are not consulted by the sampler and can appear as unknown negatives. A fixed grid of dimensions 16/32 and epochs 150/300 is selected using validation MRR; no test-selected parameters or refit is used. Filtered test ranking covers both orientations with average ranks for ties. Three seeds measure split variation, not statistical confidence.
 
-Dataset and ontology SHA-256: `2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28`. Embedding results match this snapshot: **True**.
+Dataset and ontology SHA-256: `f6a642c8ae729a70ec1745f452d420f2b3205af4da354ec82e0e33db33bd8e9b`. Embedding results match this snapshot: **True**.
 
 | Method | Test MRR mean | Split std | Hits at 1 | Hits at 3 | Hits at 10 |
 |---|---|---|---|---|---|

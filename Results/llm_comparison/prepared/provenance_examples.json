@@ -189,25 +189,6 @@
                   "triple": [
                     "https://krr.example.org/fd/data/airport-OPKC",
                     "https://krr.example.org/fd/ontology#hasRunway",
-                    "https://krr.example.org/fd/data/runway-OPKC-07R-25L"
-                  ],
-                  "kind": "explicit"
-                },
-                {
-                  "triple": [
-                    "https://krr.example.org/fd/data/runway-OPKC-07R-25L",
-                    "https://krr.example.org/fd/ontology#runwayLengthM",
-                    {
-                      "value": "3200",
-                      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
-                    }
-                  ],
-                  "kind": "explicit"
-                },
-                {
-                  "triple": [
-                    "https://krr.example.org/fd/data/airport-OPKC",
-                    "https://krr.example.org/fd/ontology#hasRunway",
                     "https://krr.example.org/fd/data/runway-OPKC-07L-25R"
                   ],
                   "kind": "explicit"
@@ -218,6 +199,25 @@
                     "https://krr.example.org/fd/ontology#runwayLengthM",
                     {
                       "value": "3400",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+                    }
+                  ],
+                  "kind": "explicit"
+                },
+                {
+                  "triple": [
+                    "https://krr.example.org/fd/data/airport-OPKC",
+                    "https://krr.example.org/fd/ontology#hasRunway",
+                    "https://krr.example.org/fd/data/runway-OPKC-07R-25L"
+                  ],
+                  "kind": "explicit"
+                },
+                {
+                  "triple": [
+                    "https://krr.example.org/fd/data/runway-OPKC-07R-25L",
+                    "https://krr.example.org/fd/ontology#runwayLengthM",
+                    {
+                      "value": "3200",
                       "datatype": "http://www.w3.org/2001/XMLSchema#integer"
                     }
                   ],

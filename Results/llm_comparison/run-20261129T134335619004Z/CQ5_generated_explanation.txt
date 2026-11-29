@@ -1,0 +1,1 @@
+List of blocked route segments per active zone or hazard with their labels and segment counts, as retrieved from the knowledge graph.

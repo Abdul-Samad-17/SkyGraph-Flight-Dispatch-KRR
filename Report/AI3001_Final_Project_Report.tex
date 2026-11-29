@@ -1,0 +1,262 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{float}
+
+\begin{document}
+
+\title{SkyGraph: Knowledge-Grounded Flight Dispatch and Weather Routing System}
+
+\author{
+\IEEEauthorblockN{Huzaifa Mudassar (24i-0050), Abdul Samad (24i-0095), Shaheed Khan (24i-0037)}
+\IEEEauthorblockA{Department of Artificial Intelligence, FAST-NUCES, Islamabad, Pakistan\\
+Course: AI-3001 Knowledge Representation and Reasoning\\
+Repository: \url{https://github.com/Abdul-Samad-17/SkyGraph-Flight-Dispatch-KRR}}
+}
+
+\maketitle
+
+\begin{abstract}
+Flight dispatch requires checking many rules at the same time, including runway length, aircraft range, airport status, active airspace restrictions, and weather hazards. General language models often miss or invent local operational facts when asked about these constraints directly. This paper presents SkyGraph, a knowledge-grounded flight dispatch and routing system built for AI-3001. In Iteration 1, we built a curated aviation dataset, an OWL ontology with 259 schema triples, an RDF knowledge graph with 2,105 explicit instance triples, symbolic rules (R0 to R6) that derive 3,048 new triples, and 16 formal competency queries. In Iteration 2, we added TransE link prediction with symbolic constraint filtering, a retrieval-grounded question answering pipeline, an interactive web dashboard, and full cross-verification in GraphDB and Prot\'eg\'e. Across a 10-question paired evaluation using Gemini (\texttt{gemini-3.5-flash-lite}), the ungrounded model achieved 0/10 exact correctness, while the knowledge-grounded pipeline achieved 10/10 exact correctness and 10/10 valid evidence citations. All 16 SPARQL queries match across Python, OWL-RL, and GraphDB, and all 73 unit tests and 11 dashboard tests pass.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Knowledge Graphs, OWL 2, SPARQL, Symbolic Reasoning, GraphRAG, TransE, Flight Dispatch.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Planning a safe flight route is not just about finding the shortest distance on a map. A dispatcher must verify that both departure and arrival runways are long enough for the selected aircraft, that the aircraft range covers each flight leg, and that no route segment crosses an active restricted zone or severe weather hazard. Because these constraints interact across multiple entities, a small mistake in one fact can make an entire route invalid.
+
+SkyGraph solves this problem using an explicit Knowledge Representation and Reasoning (KRR) architecture. Instead of relying on unstructured text or unverified model memory, every airport, runway, aircraft type, route segment, airspace zone, and weather hazard is stored as typed RDF data governed by an OWL ontology. Symbolic rules compute suitability, blocked segments, and valid diversion options transparently. Modern neural components, including TransE link prediction and a retrieval-grounded language model, are kept strictly behind symbolic verification and abstention guards. The dataset used in this project is an academic snapshot with curated and fictional hazard scenarios for coursework evaluation, not real-world aviation clearance.
+
+\section{System Architecture}
+SkyGraph follows a layered pipeline that separates verified symbolic facts from neural proposals and natural language generation:
+\begin{enumerate}
+    \item \textbf{Data Validation and ETL:} CSV tables are checked for schema validity, identifier integrity, numeric ranges, and geometry before \texttt{src/build\_kg.py} builds the RDF graph.
+    \item \textbf{Ontology and A-Box Storage:} The OWL schema (\texttt{259} triples) and instance graph (\texttt{2,105} triples) use stable URIs under \texttt{https://krr.example.org/fd/}.
+    \item \textbf{Symbolic Reasoning:} Rules \texttt{R0} to \texttt{R6} derive \texttt{3,048} inferred triples with recursive provenance traces distinguishing explicit premises from derived conclusions.
+    \item \textbf{Multi-Engine Query Verification:} Sixteen SPARQL 1.1 queries (\texttt{q01} to \texttt{q16}) are cross-checked across Python materialisation, RDFLib with OWL-RL, and GraphDB 11.5.1.
+    \item \textbf{Hybrid Link Prediction:} A TransE model trained across three random seeds proposes candidate connections, which are filtered by symbolic runway, range, and airspace rules without inserting unverified links into the graph.
+    \item \textbf{Grounded LLM and Dashboard:} User questions retrieve structured SPARQL rows with evidence IDs (\texttt{E0} to \texttt{En}) before passing context to the configured language model, served through a local web dashboard.
+\end{enumerate}
+
+\section{Dataset, Ontology, and Source Traceability}
+The ontology defines core classes including \texttt{Airport}, \texttt{InternationalAirport}, \texttt{Runway}, \texttt{AircraftType}, \texttt{WidebodyAircraft}, \texttt{RouteSegment}, \texttt{Country}, \texttt{AirspaceZone}, \texttt{RestrictedZone}, \texttt{ProhibitedZone}, \texttt{WeatherHazard}, and \texttt{DispatchScenario}. Object properties such as \texttt{networkReachable} (symmetric and transitive) and \texttt{connectedTo} (symmetric) capture connectivity, while \texttt{hasRunway} and \texttt{runwayOf} form inverse pairs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Visualization/kg_network_overview.png}
+    \caption{Generated overview of the SkyGraph knowledge graph network.}
+    \label{fig:kg_overview}
+\end{figure}
+
+Every graph entity traces directly back to validated CSV source rows. Figure~\ref{fig:source_trace} shows the live trace for Islamabad International Airport (\texttt{OPIS}), mapping CSV latitude \texttt{33.5607}, longitude \texttt{72.8516}, and runway \texttt{15/33} (\texttt{3,658} m) into \texttt{fdr:airport-OPIS} inside the 2,105-triple A-Box. External consistency checks against OurAirports and OpenAP are recorded in \texttt{Results/source\_audit.json}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/14_source_to_graph.jpg}
+    \caption{Source CSV to RDF graph trace for OPIS showing the 2,105-triple A-Box.}
+    \label{fig:source_trace}
+\end{figure}
+
+\section{Symbolic Reasoning and Explainability}
+The rule engine executes rules \texttt{R0} through \texttt{R6} to infer aircraft-airport suitability (\texttt{R1}), airspace and weather segment blockers (\texttt{R2}), feasible two-leg diversion options (\texttt{R3}), closed-world route feasibility (\texttt{R4}), and transitive network reachability. Zero validation inconsistencies are reported.
+
+Figure~\ref{fig:inferred_facts} shows the structured proof output from \texttt{src/live\_demo.py proofs --compact}, separating explicit RDF premises (such as runway length \texttt{3,658} m and A380-800 minimum runway \texttt{3,000} m) from the newly inferred \texttt{isSuitableFor} conclusion.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/15_three_inferred_facts.jpg}
+    \caption{Recursive symbolic proof output distinguishing stored premises from inferred facts.}
+    \label{fig:inferred_facts}
+\end{figure}
+
+\section{Competency Questions and SPARQL Verification}
+Sixteen formal competency questions (\texttt{CQ1} to \texttt{CQ16}) cover airport filtering, runway suitability, weather and restricted-zone hazards, two-hop routing (\texttt{q09}, returning 12 feasible paths), and diversion planning. All 16 queries pass with identical result multisets in the Python verifier, the local RDFLib OWL-RL engine, and the GraphDB endpoint.
+
+To verify runtime adaptability, we modified \texttt{outputs/runtime\_practice.rq} by changing the runway length filter from \texttt{> 3500} m to \texttt{> 4000} m. As shown in Figure~\ref{fig:runtime_change}, the returned row count updated immediately from 37 rows to 14 rows.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/18_runtime_query_change.jpg}
+    \caption{Runtime SPARQL filter modification from 3,500 m (37 rows) to 4,000 m (14 rows).}
+    \label{fig:runtime_change}
+\end{figure}
+
+\section{TransE Link Prediction and Hybrid Filtering}
+We trained a TransE embedding model over the connectivity split across three random seeds (7, 17, and 27) using typed negative sampling. Table~\ref{tab:transe} summarizes the measured ranking performance.
+
+\begin{table}[H]
+\centering
+\caption{TransE Link Prediction Results (3 Seeds)}
+\label{tab:transe}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Model / Baseline & Average MRR & Notes \\
+\midrule
+Popularity Baseline & 0.503 & Strong frequency baseline \\
+TransE (Seeds 7, 17, 27) & 0.346 & 0.371 / 0.301 / 0.367 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We honestly report that TransE does not outperform the popularity baseline on this compact graph. However, the hybrid contribution lies in the symbolic safety filter: when TransE proposes candidate connections, the symbolic layer checks range and restricted airspace constraints and rejects 61.35\% of invalid proposals before any suggestion reaches the user (Figure~\ref{fig:hybrid}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/03_dashboard_hybrid.jpg}
+    \caption{Hybrid reasoning view showing accepted and symbolically rejected proposals.}
+    \label{fig:hybrid}
+\end{figure}
+
+\section{Grounded LLM Evaluation and Dashboard}
+We evaluated a 10-question paired benchmark (\texttt{CQ1}--{CQ7}, \texttt{CQ10}, \texttt{CQ11}, \texttt{CQ13}) using Gemini (\texttt{gemini-3.5-flash-lite}) at temperature 0 under two conditions: Condition A (LLM-only) and Condition B (LLM + KG evidence rows). Table~\ref{tab:llm_eval} and Figure~\ref{fig:llm_comp} show the measured results from run \texttt{run-20261129T134335619004Z}.
+
+\begin{table}[H]
+\centering
+\caption{Paired 10-CQ Evaluation (gemini-3.5-flash-lite)}
+\label{tab:llm_eval}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Setting & Calls & Exact Correct & Precision / Recall & Evidence Valid \\
+\midrule
+LLM Only (A) & 10/10 & 0/10 (0.0\%) & 0.000 / 0.000 & 0/10 \\
+LLM + KG (B) & 10/10 & 10/10 (100.0\%) & 1.000 / 1.000 & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/13_anthropic_comparison.png}
+    \caption{Evaluation Studio showing 0/10 LLM-only vs 10/10 KG-grounded accuracy.}
+    \label{fig:llm_comp}
+\end{figure}
+
+In the interactive Knowledge Explorer, unseen natural-language questions retrieve bounded entity neighbourhoods via SPARQL (Figure~\ref{fig:unseen}). When asked for unavailable data such as live fuel prices, the system detects missing graph evidence and abstains rather than fabricating values (Figure~\ref{fig:insufficient}). Figures~\ref{fig:dash_ops}, \ref{fig:dash_know}, and \ref{fig:dash_eval} illustrate the Operations, Knowledge Explorer, and Evaluation Studio views.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/16_unseen_question.jpg}
+    \caption{Unseen question retrieval and grounded answering in Knowledge Explorer.}
+    \label{fig:unseen}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/17_insufficient_evidence.jpg}
+    \caption{Insufficient-evidence handling for a query outside graph coverage (live fuel price).}
+    \label{fig:insufficient}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/01_dashboard_operations.jpg}
+    \caption{Operations view showing feasible KHI-UET-DXB routing and RZ-ALPHA blocker.}
+    \label{fig:dash_ops}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/02_dashboard_knowledge.jpg}
+    \caption{Knowledge Explorer executing formal competency question CQ7.}
+    \label{fig:dash_know}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/04_dashboard_evaluation.jpg}
+    \caption{Evaluation Studio displaying embedding metrics and model evaluation status.}
+    \label{fig:dash_eval}
+\end{figure}
+
+\section{External Tool Verification}
+To confirm standard semantic web interoperability, the ontology and instance graph were loaded into GraphDB 11.5.1 (OWL2-RL Optimized) and Prot\'eg\'e 5.6.9 (HermiT 1.4.3.456). Figures~\ref{fig:gdb_repo} through \ref{fig:gdb_vis} document repository creation, import, \texttt{q09} execution (12 rows), inferred \texttt{RZ-ALPHA} blocking, and the \texttt{OPIS} visual neighborhood. Figures~\ref{fig:prot_hier} through \ref{fig:prot_reas} show the class hierarchy, symmetric/transitive object properties, and HermiT classification. Figure~\ref{fig:github} shows the shared GitHub repository on \texttt{main}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/05_graphdb_repository.jpg}
+    \caption{GraphDB \texttt{flightdispatch} repository configured with OWL2-RL Optimized.}
+    \label{fig:gdb_repo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/06_graphdb_import.jpg}
+    \caption{Successful import of schema (259 triples) and A-Box (2,105 triples) in GraphDB.}
+    \label{fig:gdb_import}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/07_graphdb_query_q09.jpg}
+    \caption{GraphDB execution of query \texttt{q09} returning 12 feasible two-leg paths.}
+    \label{fig:gdb_q09}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/08_graphdb_inference.jpg}
+    \caption{GraphDB inferred \texttt{blockedBy} relationship for \texttt{RZ-ALPHA}.}
+    \label{fig:gdb_inf}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/09_graphdb_visual_graph.jpg}
+    \caption{GraphDB visual graph neighborhood around Islamabad (\texttt{OPIS}).}
+    \label{fig:gdb_vis}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/10_protege_hierarchy.png}
+    \caption{Prot\'eg\'e 5.6.9 ontology class hierarchy.}
+    \label{fig:prot_hier}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/11_protege_properties.png}
+    \caption{Prot\'eg\'e object property characteristics (\texttt{networkReachable}).}
+    \label{fig:prot_prop}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/12_protege_reasoner.png}
+    \caption{Prot\'eg\'e HermiT reasoner classification.}
+    \label{fig:prot_reas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{../Evidence/19_github_revision.jpg}
+    \caption{Shared GitHub repository showing the \texttt{main} branch and commit history.}
+    \label{fig:github}
+\end{figure}
+
+\section{Limitations, Team Contributions, and Conclusion}
+\textbf{Limitations:} The snapshot uses curated academic data and simplified straight-line geometry rather than live NOTAMs, wind, fuel reserves, or ETOPS rules. TransE underperforms the popularity baseline on this small graph, and entity-neighborhood retrieval is not a full natural-language SPARQL planner.
+
+\textbf{Team Contributions:}
+\begin{itemize}
+    \item \textbf{Huzaifa Mudassar (24i-0050, \texttt{Huzaifa1102}):} OWL ontology, inference rules \texttt{R0}--\texttt{R6}, GraphDB/Prot\'eg\'e verification, TransE hybrid filtering, and web dashboard.
+    \item \textbf{Abdul Samad (24i-0095, \texttt{Abdul-Samad-17}):} GitHub administration, CSV curation and RDF ETL, source provenance audit, grounded Gemini evaluation, and final IEEE report.
+    \item \textbf{Shaheed Khan (24i-0037, \texttt{MSK456}):} Competency questions, SPARQL query suite, RDFLib/OWL-RL parity checks, symbolic proofs, runtime query testing, and test suite verification.
+\end{itemize}
+
+\textbf{Conclusion:} SkyGraph demonstrates that combining explicit OWL/RDF modeling, deterministic symbolic rules, and retrieval-grounded language generation eliminates ungrounded hallucinations (0\% to 100\% accuracy on snapshot queries) while keeping every routing decision auditable.
+
+\begin{thebibliography}{9}
+\bibitem{bordes2013} A. Bordes, N. Usunier, A. Garcia-Duran, J. Weston, and O. Yakhnenko, ``Translating embeddings for modeling multi-relational data,'' in \textit{Proc. NeurIPS}, 2013.
+\bibitem{sparql2013} S. Harris and A. Seaborne, ``SPARQL 1.1 Query Language,'' W3C Recommendation, 2013.
+\bibitem{lewis2020} P. Lewis et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \textit{Proc. NeurIPS}, 2020.
+\bibitem{ourairports} OurAirports Open Data, \url{https://ourairports.com/data/}.
+\bibitem{openap} OpenAP Aircraft Performance Model, \url{https://github.com/TUDelft-CNS-ATM/openap}.
+\bibitem{naturalearth} Natural Earth Public Domain Basemap, \url{https://www.naturalearthdata.com/}.
+\end{thebibliography}
+
+\end{document}

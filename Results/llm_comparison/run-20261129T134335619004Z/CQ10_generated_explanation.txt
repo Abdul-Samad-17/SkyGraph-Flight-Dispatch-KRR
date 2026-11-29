@@ -1,0 +1,1 @@
+Valid diversion candidates for scenario S1 with 1,500 km remaining, ordered by distance.

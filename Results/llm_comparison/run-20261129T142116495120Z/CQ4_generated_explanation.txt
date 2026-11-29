@@ -1,0 +1,1 @@
+Retrieved the minimum runway and count of suitable airports for each aircraft type based on the query results.

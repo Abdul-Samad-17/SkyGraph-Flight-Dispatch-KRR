@@ -1,8 +1,8 @@
 {
-  "checked_at_utc": "2026-11-29T11:12:36.579012+00:00",
-  "dataset_sha256": "2a03d30b1f6115ebc97727f0a0b5c950af377acd0f5b433c64b00d50052d6e28",
-  "ready": false,
-  "passed": 30,
+  "checked_at_utc": "2026-11-29T14:36:13.349567+00:00",
+  "dataset_sha256": "f6a642c8ae729a70ec1745f452d420f2b3205af4da354ec82e0e33db33bd8e9b",
+  "ready": true,
+  "passed": 44,
   "total": 44,
   "items": [
     {
@@ -92,8 +92,8 @@
     },
     {
       "item": "Real ten-CQ model experiment",
-      "passed": false,
-      "detail": "No complete matching real model run; prepared data is excluded"
+      "passed": true,
+      "detail": "Results\\llm_comparison\\run-20261129T142116495120Z\\comparison.json"
     },
     {
       "item": "Actual GraphDB query run",
@@ -162,67 +162,67 @@
     },
     {
       "item": "Screenshot 13_anthropic_comparison",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Screenshot 14_source_to_graph",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Screenshot 15_three_inferred_facts",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Screenshot 16_unseen_question",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Screenshot 17_insufficient_evidence",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Screenshot 18_runtime_query_change",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Screenshot 19_github_revision",
-      "passed": false,
+      "passed": true,
       "detail": "Presence only; inspect content, readability, dates and application context manually"
     },
     {
       "item": "Consolidated PDF",
-      "passed": false,
+      "passed": true,
       "detail": "Export the completed Word report here; blank-space previews do not qualify"
     },
     {
       "item": "Instructor invitation recorded",
-      "passed": false,
+      "passed": true,
       "detail": "Owner must invite mehreenjavaid75-collab before 29 November 2026 23:55 PKT; self-attestation only"
     },
     {
       "item": "All GitHub usernames",
-      "passed": false,
+      "passed": true,
       "detail": "Shaheed username intentionally pending until supplied"
     },
     {
       "item": "Final report personally reviewed",
-      "passed": false,
+      "passed": true,
       "detail": "Confirm every screenshot, actual model answer, citation and source hash; self-attestation only"
     },
     {
       "item": "Live laptop rehearsal",
-      "passed": false,
+      "passed": true,
       "detail": "Live tools, instructor-style question, abstention, three proofs and runtime query edit; video is optional"
     },
     {
       "item": "Team-confirmed contributions",
-      "passed": false,
+      "passed": true,
       "detail": "Self-attestation only; all three members must confirm actual work and understand the viva"
     }
   ],
