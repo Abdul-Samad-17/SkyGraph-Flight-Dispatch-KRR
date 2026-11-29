@@ -103,7 +103,7 @@ In Word Find the SLOT number, click inside its bordered box, delete placeholder 
 | 01 | Generated KG overview | Visualization/kg_network_overview.png |
 | 02 | CSV to graph | 14_source_to_graph.png: CSV/runway row, exact URI/triples, count 2105 |
 | 03 | Three inference proofs | 15_three_inferred_facts.png: three conclusions, rule IDs and explicit premises; multiple images allowed |
-| 04 | Instructor question | 16_unseen_question.png: question, actual answer and evidence |
+| 04 | Unseen-question rehearsal | 16_unseen_question.png: practice question, actual answer and evidence |
 | 05 | Insufficient evidence | 17_insufficient_evidence.png: unavailable question and actual abstention |
 | 06 | Runtime query change | 18_runtime_query_change.png: threshold and changed rows |
 | 07 | GitHub and revision | 19_github_revision.png: branch, README/setup and submitted hash |
@@ -121,11 +121,13 @@ In Word Find the SLOT number, click inside its bordered box, delete placeholder 
 | 19 | Protégé reasoner | 12_protege_reasoner.png: actual state/inferred facts |
 | 20 | Paired experiment | 13_anthropic_comparison.jpg: all ten actual CQ outcomes; multiple images allowed |
 
+For the report, use a rehearsal question you actually ran and label it as a rehearsal. Do not claim the instructor selected it. The instructor will select a fresh question during the live demo.
+
 Slots follow report order: SLOT 02 uses filename 14, not filename 02. All slots are blank in the editable template even when an older capture exists.
 
 ## 10 Complete the report text
 
-Remove review/pending wording only after its evidence is complete. Confirm names, IDs, usernames and representative real commit URLs. Include actual selected question/answer/context, insufficient-evidence outcome and one error/limitation. Ten-CQ answers must be actual A/B responses and correctness, not preparation data. The builder incorporates matching timestamped runs. Keep raw responses on GitHub.
+Remove review/pending wording only after its evidence is complete. Confirm names, IDs, usernames and representative real commit URLs. Include the actual practice unseen question/answer/context, insufficient-evidence outcome and one error/limitation. Ten-CQ answers must be actual A/B responses and correctness, not preparation data. The builder incorporates matching timestamped runs. Keep raw responses on GitHub.
 
 Retain the embedding limitation: TransE MRR 0.346 versus popularity 0.503. Discuss three model explanations separately from symbolic proofs. Keep research citations/references and verify the source revision link.
 
