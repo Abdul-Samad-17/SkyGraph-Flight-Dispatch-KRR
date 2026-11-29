@@ -17,6 +17,8 @@ def reference_pdf(destination):
     report.story.clear()
     report.styles['CodeSmall'].fontSize=8.5
     report.styles['CodeSmall'].leading=10
+    report.styles['Heading1'].keepWithNext=True
+    report.styles['Heading2'].keepWithNext=True
     in_code=False
     block=[]
     for line in (ROOT/'DEMO_DESK_REFERENCE.md').read_text(encoding='utf-8-sig').splitlines():
