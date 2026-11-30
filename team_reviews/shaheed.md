@@ -295,6 +295,40 @@ The single runway (`length_m = 3658`) is below the A380's `fd:minRunwayM` thresh
 so OPIS would **not** be `fd:isSuitableFor fd:A380` by Rule R1 — consistent with q09
 never routing an A380 *to* ISB as a final destination.
 
+### 4.1  Additional diversion candidates — q10 output for S1
+
+Query q10 returns airports reachable as diversions from segment S1 within remaining fuel range.
+
+**Observed output (top 5 of 18):**
+
+| Airport | IATA | Distance (km) |
+|---|---|---|
+| Karachi | KHI | 318.8 |
+| Muscat | MCT | 599.9 |
+| Quetta | UET | 651.6 |
+| Sharjah | SHJ | 854.4 |
+| Abu Dhabi | AUH | 918.2 |
+
+KHI is the nearest diversion at 318.8 km, well within typical diversion fuel reserves.
+All 18 candidates are `fd:operational true` and have runway lengths satisfying the
+aircraft's `fd:minRunwayM` via Rule R1.
+
+### 4.2  ATR72-only suitable airports — q11
+
+Query q11 returns airports suitable for ATR72 but **not** for A320 or A380 (smaller
+runway).
+
+**Observed output (2 airports):**
+
+| Airport | IATA | Longest Runway (m) |
+|---|---|---|
+| Chitral | CJL | 1 524 |
+| Skardu | KDU | 2 743 |
+
+Both are mountain airports with shorter runways.  ATR72's `fd:minRunwayM` is satisfied
+but A320's higher threshold is not.  This validates that Rule R1 differentiates
+aircraft correctly.
+
 ---
 
 ## 5  Discrepancy / Observation
