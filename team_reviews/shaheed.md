@@ -395,3 +395,8 @@ propagates `rdfs:subClassOf` transitivity and `rdfs:subPropertyOf` inheritance,
 enabling concise property-path queries.  The one discrepancy found (TransE SHA mismatch)
 has been identified, explained, and fixed.  The knowledge graph, as of revision
 `62bff19f`, is internally consistent and passes all automated tests.
+
+---
+
+*Signed: Shaheed Khan (MSK456) — 30 November 2026*  
+*Branch: `codex/shaheed-review` | Base: `origin/main` @ `62bff19f`*
