@@ -183,6 +183,20 @@ segments appears.
 
 ## 3  Rule and Inference Trace Analysis
 
+### 3.0  Rules reference summary
+
+| Rule | Predicate asserted | Condition |
+|---|---|---|
+| R0 | `fd:longestRunwayM` | MAX runway length per airport |
+| R1 | `fd:isSuitableFor` | longestRunwayM ≥ aircraft minRunwayM |
+| R2 | `fd:blockedBy`, `a fd:BlockedSegment` | crosses active restricted zone OR hazard severity ≥ 3 |
+| R3 | `fd:exceedsRangeOf` | segment distance > aircraft rangeKm |
+| R4 | `fd:isFeasibleFor` | ¬blocked ∧ ¬exceedsRange ∧ both endpoints operational ∧ both suitable |
+| R5 | `fd:hasDiversionCandidate` | suitable, operational, distance ≤ remaining range |
+| R6 | `a fd:HubAirport` | ≥ 14 incident segments |
+
+---
+
 ### 3.1  Rule R4 — `fd:isFeasibleFor`
 
 Rule R4 (from `SPARQL_Queries/rules/README.md`) reads:
