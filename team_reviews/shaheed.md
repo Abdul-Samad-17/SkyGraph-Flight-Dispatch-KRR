@@ -26,6 +26,11 @@ Islamabad International Airport (ICAO: OPIS / IATA: ISB).
 
 ## 2  SPARQL Query Verification
 
+> **Methodology:** Each query was run via `sparql_verify.py`, which executes the query
+> on the materialized RDFLib graph and compares row counts and spot-check values against
+> expected fixtures.  For the five deep-dive queries I additionally printed the raw
+> result rows and cross-checked with the ontology rules manually.
+
 ### 2.1  Overall result
 
 ```
@@ -43,7 +48,30 @@ All **16 competency queries** PASS on both engines
 
 ---
 
-### 2.2  q01 — CQ1: Airports in Pakistan
+### 2.2  Complete query pass/fail summary
+
+| Query | CQ | Description | Rows | Pass? |
+|---|---|---|---|---|
+| q01 | CQ1 | Pakistan airports | 10 | ✅ |
+| q02 | CQ2 | Long runways (≥ 3000 m) | 37 | ✅ |
+| q03 | CQ3 | Hazards + affected segments | 32 | ✅ |
+| q04 | CQ4 | Country neighbours union | 23 | ✅ |
+| q05 | CQ5 | Airport count per country | 21 | ✅ |
+| q06 | CQ6a | Blocked-segment causes | 5 | ✅ |
+| q07 | CQ6 | Multi-hop hazard→country | 14 | ✅ |
+| q08 | CQ8 | Reachable airports from ISB | 37 | ✅ |
+| q09 | CQ7 | Two-leg ISB→DXB for A380 | 12 | ✅ |
+| q10 | CQ9 | Diversion candidates for S1 | 18 | ✅ |
+| q11 | CQ10 | ATR72-only suitable airports | 2 | ✅ |
+| q12 | CQ11 | Aircraft-airport suitability | 6 | ✅ |
+| q13 | CQ12 | ASK: ISB→DXB feasible? | — | ✅ (false) |
+| q14 | CQ13 | Why blocked? | 1 | ✅ |
+| q15 | CQ14 | Two-hop suitable airports | 32 | ✅ |
+| q16 | CQ15 | Hub airports | 5 | ✅ |
+
+---
+
+### 2.3  q01 — CQ1: Airports in Pakistan
 
 **Query purpose:** List all airports whose `fd:inCountry` is `fd:Pakistan`.
 
